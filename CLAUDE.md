@@ -76,8 +76,8 @@ The other files:
 
 Remove each item when it's done.
 
-1. **Verify through the Fusion MCP Server:** the API call that reads a design's units, and that the server works on a Personal licence (R1; `docs/index.md` and `docs/setup.md` claim it).
-2. **Decide the repo's visibility.** It's private. GitHub Pages on a private repo needs a paid GitHub plan, and while it's private, the docs' links to this repo and to `reid-sofa-frame` fail for other readers.
+1. **Verify through the Fusion MCP Server:** the units call (`fusionUnitsManager.defaultLengthUnits`), the Fusion version call, reading a board's extrude direction for the grain, the "tied to the layout" check, how a skill receives the `rounding` setting, and that the server works on a Personal licence (R1; `docs/index.md` and `docs/setup.md` claim it).
+2. **Make the repo public** when the owner says so. Decided on 2026-12-22 that it will be public, but not yet; it stays private until then. GitHub Pages on a private repo needs a paid GitHub plan, and while it's private, the docs' links to this repo and to `reid-sofa-frame` fail for other readers.
 3. **Push and turn on Pages:** in the repo's Settings → Pages, set the source to GitHub Actions. Then check the first workflow run and `https://brio50.github.io/fusion-workshop/`.
 4. **Test installing** with both install forms, from GitHub.
 5. **Release 0.1.0:** rename `[Unreleased]` to `[0.1.0] - <date>`, update the link at the bottom of `CHANGELOG.md`, and tag `v0.1.0`.
