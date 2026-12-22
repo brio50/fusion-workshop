@@ -1,0 +1,12 @@
+{
+  "name": "fusion-workshop",
+  "description": "The fusion-workshop plugin for Claude Code.",
+  "owner": { "name": "brio50", "url": "https://github.com/brio50" },
+  "plugins": [
+    {
+      "name": "fusion-workshop",
+      "source": "./",
+      "description": "Design woodworking projects in Autodesk Fusion."
+    }
+  ]
+}

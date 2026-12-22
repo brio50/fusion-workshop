@@ -1,0 +1,115 @@
+# Project notes for Claude
+
+fusion-workshop is a Claude Code plugin for designing woodworking projects in Autodesk Fusion through Autodesk's Fusion MCP Server. `docs/` is the user-facing specification, written before the plugin is built; where a skill and the docs disagree, the docs win. For the Fusion rules, read the `core` skill (`skills/core/SKILL.md`).
+
+## One audience per file
+
+**`README.md`, `CONTRIBUTING.md` and `CLAUDE.md` each have exactly one audience and one purpose. Before writing anything into one of them, check that it is for that file's audience. If it isn't, it goes in the right file.**
+
+| File | Audience | Purpose | Never put in it |
+|---|---|---|---|
+| `README.md` | **Users** of the plugin | What the plugin is for, its status, and a link to `docs/`. The bare minimum; the docs carry everything else, install steps included. | Setup for developers, tooling, previews, agent notes |
+| `CONTRIBUTING.md` | **Developers** changing the plugin or its docs | How to work on the repo: tools, the docs preview, how to check a change. | User instructions (they go in `docs/`), agent-only rules |
+| `CLAUDE.md` (this file) | **Agents** (Claude sessions) working in the repo | Where things live, status, open tasks, working rules and sources. | User or developer instructions; point to the file that has them instead |
+
+The other files:
+- `docs/` is the users' full documentation, published as the plugin's homepage.
+- `CHANGELOG.md` records releases of the plugin and its skills, not repo plumbing (workflows, tasks). It follows Keep a Changelog 1.1.0 and SemVer, in the same shape as `../reid-sofa-frame/CHANGELOG.md`.
+- All markdown uses nested sections (`##` → `###` → `####`), not long runs of sibling headings.
+
+## Project
+
+### Where things live
+
+#### The plugin
+
+- `.claude-plugin/plugin.json`: the plugin `fusion-workshop`, version `0.1.0`, homepage `https://brio50.github.io/fusion-workshop/`.
+- `.claude-plugin/marketplace.json`: a marketplace, also named `fusion-workshop`, listing this repo (`source: "./"`) as its one plugin.
+- `.mcp.json`: declares `autodesk-fusion` at `${FUSION_MCP_URL:-http://127.0.0.1:27182/mcp}`.
+- `skills/core/SKILL.md`: the `core` skill, the rules for any Fusion work. It is the only skill so far.
+- Install: `claude plugin marketplace add brio50/fusion-workshop`, then `claude plugin install fusion-workshop@fusion-workshop --scope project` (as in `docs/setup.md`). One step also works: `claude plugin install fusion-workshop --marketplace brio50/fusion-workshop`.
+- `../reid-sofa-frame` uses this plugin, installed at project scope from a local marketplace, and builds its own `fusion-mcp` skill on `core`. A change to `core` or the manifests reaches it.
+
+#### The docs site
+
+- `docs/` is a Jekyll site with the just-the-docs theme (`remote_theme: just-the-docs/just-the-docs@v0.12.0`), published to GitHub Pages by `.github/workflows/pages.yml` (GitHub's starter workflow, source `./docs`).
+- The pages follow the user's path: Home, Setup, Workflow (one page per stage: Concept → Prototype → Production), then Reference. Each top-level section's title matches its file or folder name (`setup.md` is Setup, `workflow/` is Workflow, `reference/` is Reference); keep it that way.
+- The owner's design decisions for 0.1.0 (2026-12-20), kept deliberately simple; ask before adding back anything dropped:
+  - Three stages, each one command: `/fusion-workshop:concept`, `prototype` and `production`. Each stage page says what the user does and what Claude does. One design model, no variants.
+  - Checking is automatic, after every change, so there is no check command.
+  - Terms (2026-12-22): Concept, Prototype and Production are the stages. Their outputs are the draft model (unsaved), the design model (saved) and the parts list. Say "model", not "design", in the docs, except for Fusion's own names (a Fusion design, Document Settings). The Prototype stage is the gate: Claude may rebuild a draft model from scratch, but edits the design model step by step and keeps the user's own edits. Claude never saves; the user does.
+  - Production writes the parts list to the project's `shop/` folder as a CSV file. A cut list, drawings and assembly steps are shown on Home as not built yet. Falls short, or a later change, goes back to the Prototype stage.
+  - Claude may run `/fusion-workshop:prototype` itself (not user-only); the gate holds because only the user saves.
+  - Fusion is the only record of the design: no `design.toml`, `params.toml` or `stock.toml`, no pull or push.
+  - Units come from each Fusion design. Rounding is one plugin `userConfig` setting, `rounding`: `standard` (1/16" or 1 mm) or `fine` (1/32" or 0.5 mm). It can't be per project, because Claude Code keeps plugin settings in user or managed settings only.
+  - Dropped: joinery, species, stock, cut lists, milling sizes, assembly, a limit on the number of parameters, and per-value source notes.
+- Use only what just-the-docs offers natively. No `_includes/`, custom CSS or JS, toggles or icons unless the owner asks. Images go in `docs/assets/images/`, the theme's own convention (just-the-docs v0.12.0 keeps its images there).
+  - Navigation is front matter: `title`, `parent` and `nav_order`; each section's `index.md` is its parent page.
+  - Mermaid is the theme's own (`mermaid.version` in `_config.yml`). Diagrams are `flowchart TD`, with no layout config.
+  - The one exception is Home's workflow diagram, `docs/assets/images/workflow.drawio.svg`, drawn in draw.io because Mermaid couldn't lay it out symmetrically with upward return arrows (2026-12-22). It is the picture and the editable drawing in one file; Home shows it as a plain image, so the stage links are in the line under it.
+    - Layout, kept mirrored: a centre column of "idea 💡" then the stages Concept → Prototype → Production (boxes). Between stages, the model on the left ("draft model 🖥️", "design model 🖥️") and the return on the right ("fails check", "falls short"), all the same pill shape; the models are solid, the returns dashed at 80% opacity (draw.io `opacity=80;textOpacity=80`) so they recede and don't read as outputs not built yet. Forward lines run down the left; return lines run up the right, with arrowheads pointing up on both segments. Loops "refine" and "iterate + check" on the stages' right sides. Below Production, one row of outputs: "parts list 📋" solid; "cut list 🪚", "drawings 📐" and "assembly steps 🔩" as dashed pills on dashed lines, because they aren't built yet.
+    - The owner restyled it in draw.io on 2026-12-22 (colours, Title Case labels, 🖥️ for the models). Change it by editing that file, in draw.io or as text inside it; never regenerate it from scratch, or those edits are lost.
+    - Edit it in draw.io Desktop and save, as `CONTRIBUTING.md` says. Export from the command line with `drawio -x -f svg -e -b 10 --embed-svg-fonts false`: `-e` keeps the drawing in the SVG, and without embedded fonts the file stays small (Arial is used).
+
+  - Leave a blank line between a heading and a table: without it, kramdown prints the table as a paragraph of text.
+- Link pages by their `.md` path; the build turns them into `.html` links.
+- Local preview: the "Preview docs" task in `.vscode/tasks.json` runs GitHub's own builder image (`ghcr.io/actions/jekyll-build-pages:v1.0.13`, the image the workflow uses) in Docker, then serves `docs/_site` at `http://localhost:4000/fusion-workshop/`. Without VS Code, run the same `docker` commands from the task's `args`.
+  - It never contacts GitHub's API: `--add-host api.github.com:127.0.0.1` makes the builder's GitHub lookups fail at once. The three "Failed to open TCP connection" warnings are expected. Without it, the build stops with `401 Bad credentials`, because the image sets an empty `JEKYLL_GITHUB_TOKEN` when no token is passed.
+  - `-e PAGES_ENV=dotcom` makes links come out under `/fusion-workshop/`, as on GitHub; without it they come out under `/pages/brio50/fusion-workshop/`.
+  - The theme is still downloaded from GitHub on each build, because of `remote_theme`.
+  - Docker is a dev-only dependency. Keep it out of the user requirements in `docs/index.md` and `docs/reference/requirements.md`.
+- `docs/_site/` is build output and git-ignored.
+
+### Status
+
+- Status: planning. Version `0.1.0`, unreleased.
+- The first commit was made on 2026-12-22, on `main`, before the skill port; it isn't pushed. Remote `origin` is `https://github.com/brio50/fusion-workshop.git`, a private repo with no commits yet. GitHub Pages isn't enabled.
+- Checked on 2026-12-20, and again on 2026-12-22 before the first commit:
+  - `claude plugin validate .` and `claude plugin validate .claude-plugin/marketplace.json` passed (Claude Code 2.1.330).
+  - The docs built without errors through the task commands. After the docs cleanup on 2026-12-22, in a headless browser: all 11 pages loaded with the theme's CSS, all 11 internal links and the `#units-and-rounding` anchor resolved, the sidebar sections expanded, search returned results, tables rendered, all 5 Mermaid diagrams rendered with no errors, and Home's diagram links opened the stage pages.
+  - The external links in the docs and repo files returned 200, except the github.com and github.io ones, which weren't checked.
+- Not yet tested: installing the plugin from GitHub, and the Pages workflow on GitHub.
+
+## Open tasks
+
+Remove each item when it's done.
+
+1. **Finish porting the `core` skill** into `skills/core/SKILL.md` and bring it in line with the simplified docs: no `params.toml` pull or push, no 8-parameter limit, no joinery step, the three stages and their terms (concept, prototype, production) in place of its prototype and project markers, the Prototype gate, units from the design, the `rounding` setting, the parts list (not a bill of materials), and its spec pointer (`docs/modeling/` is now `docs/reference/model-rules.md`). Then rewrite its `CHANGELOG.md` entry to match.
+2. **Build the three commands** the docs describe: `/fusion-workshop:concept`, `prototype` and `production`. None exists yet. All three stay model-invocable: the owner decided Claude may run `prototype` too (2026-12-22). Declare `rounding` in `.claude-plugin/plugin.json` as a `userConfig` string with `options` `standard` and `fine`, default `standard`, and change the manifest's description from "a shop packet" to "a parts list".
+3. **Verify through the Fusion MCP Server:** the API call that reads a design's units, and that the server works on a Personal licence (R1; `docs/index.md` and `docs/setup.md` claim it).
+4. **Decide the repo's visibility.** It's private. GitHub Pages on a private repo needs a paid GitHub plan, and while it's private, the docs' links to this repo and to `reid-sofa-frame` fail for other readers.
+5. **Push and turn on Pages:** in the repo's Settings → Pages, set the source to GitHub Actions. Then check the first workflow run and `https://brio50.github.io/fusion-workshop/`.
+6. **Test installing** with both install forms, from GitHub.
+7. **Release 0.1.0:** rename `[Unreleased]` to `[0.1.0] - <date>`, update the link at the bottom of `CHANGELOG.md`, and tag `v0.1.0`.
+8. **Owner's call:** `claude plugin validate` advises an install line in `README.md`; the README is kept to the minimum without one so far.
+
+## Working rules
+
+### Before reporting a change
+
+1. A plugin or skill change: `claude plugin validate .` must pass.
+2. A docs change: run the docs preview, then look at the changed pages. Tables must render as tables and diagrams as diagrams.
+3. Keep `CHANGELOG.md` in step. Until 0.1.0 is released, `[Unreleased]` has only `Added` and describes the plugin as it is now: rewrite the list instead of adding history entries.
+4. Update these notes and `CONTRIBUTING.md` if the layout changed, and strike done items from Open tasks.
+
+### Git
+
+- Commit and push only when the owner asks. Don't rewrite pushed history (no amend or force-push).
+- Other Claude sessions may be editing this repo at the same time. Check `git status` and re-read a file before changing it.
+
+### Dependencies
+
+Keep them minimal. Using the plugin needs Fusion and Claude Code (Git optional). Working on the repo adds only Docker, for the docs preview, and draw.io Desktop, to edit the Home diagram: no Python, scripts or devcontainer.
+
+### Sources
+
+Every fact gets a named source and its credibility, as in the `core` skill's tags. Unverified claims are marked as such.
+
+| Fact | Source | Credibility |
+|---|---|---|
+| Install syntax: `plugin@marketplace`, `--scope`, `--marketplace <source>`, `marketplace add <owner/repo>` | `claude plugin install --help` and `claude plugin marketplace add --help`, Claude Code 2.1.330 (2026-12-20) | Anthropic. Authoritative for that version |
+| One-step `--marketplace` install needs Claude Code 2.1.275 or later | `claude plugin validate .` advice (2026-12-20) | Anthropic. Authoritative |
+| The Pages workflow | `actions/starter-workflows`, `pages/jekyll-gh-pages.yml`; `actions/jekyll-build-pages` `action.yml` (image `v1.0.13`, `token` defaults to `github.token`) | GitHub. Authoritative |
+| The empty-token 401 and the `PAGES_ENV` path behaviour | The image's `/entrypoint.sh` and the jekyll-github-metadata 2.16.1 and Octokit 4.25.1 source inside it, plus local builds (2026-12-20) | Read from source and observed |
+| just-the-docs options: `remote_theme`, `mermaid.version`, `color_scheme`, `aux_links`, `header_custom.html` | just-the-docs v0.12.0 source: `_config.yml`, `_layouts/default.html`, `_includes/` | The theme's maintainers. Authoritative for that version |
+| GitHub Pages on a private repo needs a paid plan | GitHub Docs on Pages availability; not re-checked this session | GitHub. Authoritative, but re-check before relying on it |

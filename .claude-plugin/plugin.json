@@ -1,0 +1,10 @@
+{
+  "name": "fusion-workshop",
+  "version": "0.1.0",
+  "description": "Design woodworking projects in Autodesk Fusion: parametric, fully constrained models driven by a handful of key sizes, and a shop packet.",
+  "author": { "name": "brio50", "url": "https://github.com/brio50" },
+  "homepage": "https://brio50.github.io/fusion-workshop/",
+  "repository": "https://github.com/brio50/fusion-workshop",
+  "license": "MIT",
+  "keywords": ["fusion", "autodesk", "cad", "woodworking"]
+}

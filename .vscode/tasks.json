@@ -1,0 +1,55 @@
+{
+  // Preview the docs locally: Terminal > Run Task... > Preview docs. Needs Docker running.
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build docs",
+      "detail": "Build docs/ into docs/_site/fusion-workshop with GitHub's Pages builder (Jekyll in Docker)",
+      // Local only, no GitHub token or API: api.github.com points at the container itself, so the
+      // builder's GitHub lookups fail at once with "Failed to open TCP connection" warnings
+      // (expected). PAGES_ENV=dotcom makes it fall back to the brio50.github.io/fusion-workshop
+      // address, so links use /fusion-workshop/ as on GitHub. The just-the-docs theme is still
+      // downloaded, because docs/_config.yml uses remote_theme.
+      "type": "process",
+      "command": "docker",
+      "args": [
+        "run", "--rm", "--platform", "linux/amd64",
+        "-v", "${workspaceFolder}/docs:/github/workspace",
+        "-e", "GITHUB_WORKSPACE=/github/workspace",
+        "-e", "INPUT_SOURCE=.",
+        "-e", "INPUT_DESTINATION=_site/fusion-workshop",
+        "-e", "GITHUB_REPOSITORY=brio50/fusion-workshop",
+        "-e", "PAGES_ENV=dotcom",
+        "--add-host", "api.github.com:127.0.0.1",
+        "ghcr.io/actions/jekyll-build-pages:v1.0.13"
+      ],
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true }
+    },
+    {
+      "label": "Serve docs",
+      "detail": "Serve docs/_site at http://localhost:4000/fusion-workshop/ (stop with the trash icon or Ctrl-C)",
+      // Ruby's built-in web server, from the same image, so nothing but Docker is needed.
+      "type": "process",
+      "command": "docker",
+      "args": [
+        "run", "--rm", "--init", "--platform", "linux/amd64", "--name", "fusion-workshop-docs",
+        "-p", "127.0.0.1:4000:4000",
+        "-v", "${workspaceFolder}/docs/_site:/site:ro",
+        "--entrypoint", "ruby",
+        "ghcr.io/actions/jekyll-build-pages:v1.0.13",
+        "-run", "-e", "httpd", "--", "--bind-address=0.0.0.0", "--port=4000", "/site"
+      ],
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "Preview docs",
+      "detail": "Build docs, then serve them at http://localhost:4000/fusion-workshop/",
+      "dependsOrder": "sequence",
+      "dependsOn": ["Build docs", "Serve docs"],
+      "problemMatcher": []
+    }
+  ]
+}

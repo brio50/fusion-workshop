@@ -1,0 +1,10 @@
+title: fusion-workshop
+description: A Claude Code plugin for designing woodworking projects in Autodesk Fusion.
+remote_theme: just-the-docs/just-the-docs@v0.12.0
+plugins:
+  - jekyll-remote-theme
+search_enabled: true
+mermaid:
+  version: "13.0.0"
+aux_links:
+  GitHub: https://github.com/brio50/fusion-workshop
