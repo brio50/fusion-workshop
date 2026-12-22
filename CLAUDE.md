@@ -26,7 +26,8 @@ The other files:
 - `.claude-plugin/plugin.json`: the plugin `fusion-workshop`, version `0.1.0`, homepage `https://brio50.github.io/fusion-workshop/`.
 - `.claude-plugin/marketplace.json`: a marketplace, also named `fusion-workshop`, listing this repo (`source: "./"`) as its one plugin.
 - `.mcp.json`: declares `autodesk-fusion` at `${FUSION_MCP_URL:-http://127.0.0.1:27182/mcp}`.
-- `skills/core/SKILL.md`: the `core` skill, the rules for any Fusion work. It is the only skill so far.
+- `skills/core/SKILL.md`: the `core` skill, the rules for any Fusion work.
+- `skills/concept/`, `skills/prototype/` and `skills/production/`: the three commands, each a skill that builds on `core`. Still unverified against Fusion: the units call (`fusionUnitsManager.defaultLengthUnits`), how a skill receives the `rounding` setting, the Fusion version call, and the layout check.
 - Install: `claude plugin marketplace add brio50/fusion-workshop`, then `claude plugin install fusion-workshop@fusion-workshop --scope project` (as in `docs/setup.md`). One step also works: `claude plugin install fusion-workshop --marketplace brio50/fusion-workshop`.
 - `../reid-sofa-frame` uses this plugin, installed at project scope from a local marketplace, and builds its own `fusion-mcp` skill on `core`. A change to `core` or the manifests reaches it.
 
@@ -40,6 +41,7 @@ The other files:
   - Terms (2026-12-22): Concept, Prototype and Production are the stages. Their outputs are the draft model (unsaved), the design model (saved) and the parts list. Say "model", not "design", in the docs, except for Fusion's own names (a Fusion design, Document Settings). The Prototype stage is the gate: Claude may rebuild a draft model from scratch, but edits the design model step by step and keeps the user's own edits. Claude never saves; the user does.
   - Production writes the parts list to the project's `shop/` folder as a CSV file. A cut list, drawings and assembly steps are shown on Home as not built yet. Falls short, or a later change, goes back to the Prototype stage.
   - Claude may run `/fusion-workshop:prototype` itself (not user-only); the gate holds because only the user saves.
+  - The parts list (owner, 2026-12-22): `shop/<model name>-parts.csv`, columns `kind`, `name`, `count`, `thickness`, `width`, `length`, `units`. Inch sizes are fractions with a dash, such as `3/4` and `1-1/2`, never decimals; metric sizes are millimetres. The length is the direction the board was extruded; with no readable extrusion, Claude asks instead of guessing. Hardware is the components named `Hardware: ...`. A failing check: the list is written only if the user says so, and starts with `check` rows naming what failed (R18). A final `source` row gives the Fusion version (R17).
   - Fusion is the only record of the design: no `design.toml`, `params.toml` or `stock.toml`, no pull or push.
   - Units come from each Fusion design. Rounding is one plugin `userConfig` setting, `rounding`: `standard` (1/16" or 1 mm) or `fine` (1/32" or 0.5 mm). It can't be per project, because Claude Code keeps plugin settings in user or managed settings only.
   - Dropped: joinery, species, stock, cut lists, milling sizes, assembly, a limit on the number of parameters, and per-value source notes.
@@ -74,14 +76,12 @@ The other files:
 
 Remove each item when it's done.
 
-1. **Finish porting the `core` skill** into `skills/core/SKILL.md` and bring it in line with the simplified docs: no `params.toml` pull or push, no 8-parameter limit, no joinery step, the three stages and their terms (concept, prototype, production) in place of its prototype and project markers, the Prototype gate, units from the design, the `rounding` setting, the parts list (not a bill of materials), and its spec pointer (`docs/modeling/` is now `docs/reference/model-rules.md`). Then rewrite its `CHANGELOG.md` entry to match.
-2. **Build the three commands** the docs describe: `/fusion-workshop:concept`, `prototype` and `production`. None exists yet. All three stay model-invocable: the owner decided Claude may run `prototype` too (2026-12-22). Declare `rounding` in `.claude-plugin/plugin.json` as a `userConfig` string with `options` `standard` and `fine`, default `standard`, and change the manifest's description from "a shop packet" to "a parts list".
-3. **Verify through the Fusion MCP Server:** the API call that reads a design's units, and that the server works on a Personal licence (R1; `docs/index.md` and `docs/setup.md` claim it).
-4. **Decide the repo's visibility.** It's private. GitHub Pages on a private repo needs a paid GitHub plan, and while it's private, the docs' links to this repo and to `reid-sofa-frame` fail for other readers.
-5. **Push and turn on Pages:** in the repo's Settings → Pages, set the source to GitHub Actions. Then check the first workflow run and `https://brio50.github.io/fusion-workshop/`.
-6. **Test installing** with both install forms, from GitHub.
-7. **Release 0.1.0:** rename `[Unreleased]` to `[0.1.0] - <date>`, update the link at the bottom of `CHANGELOG.md`, and tag `v0.1.0`.
-8. **Owner's call:** `claude plugin validate` advises an install line in `README.md`; the README is kept to the minimum without one so far.
+1. **Verify through the Fusion MCP Server:** the API call that reads a design's units, and that the server works on a Personal licence (R1; `docs/index.md` and `docs/setup.md` claim it).
+2. **Decide the repo's visibility.** It's private. GitHub Pages on a private repo needs a paid GitHub plan, and while it's private, the docs' links to this repo and to `reid-sofa-frame` fail for other readers.
+3. **Push and turn on Pages:** in the repo's Settings → Pages, set the source to GitHub Actions. Then check the first workflow run and `https://brio50.github.io/fusion-workshop/`.
+4. **Test installing** with both install forms, from GitHub.
+5. **Release 0.1.0:** rename `[Unreleased]` to `[0.1.0] - <date>`, update the link at the bottom of `CHANGELOG.md`, and tag `v0.1.0`.
+6. **Owner's call:** `claude plugin validate` advises an install line in `README.md`; the README is kept to the minimum without one so far.
 
 ## Working rules
 

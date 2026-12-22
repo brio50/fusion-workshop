@@ -1,6 +1,6 @@
 ---
 name: core
-description: Rules for any work in Autodesk Fusion through Autodesk's Fusion MCP Server (the autodesk-fusion server). Covers document safety, connection checks, how a fusion-workshop design is organised (key sizes as user parameters, fully constrained sketches, one component per part, joints and patterns), script conventions, checks, and Fusion API facts and pitfalls. Read it before any Fusion work and before following any other fusion-workshop skill.
+description: Rules for any work in Autodesk Fusion through Autodesk's Fusion MCP Server (the autodesk-fusion server). Covers document safety, connection checks, the stages and the draft and design models, units and rounding, how a model is organised (main sizes as user parameters, fully constrained sketches, one component per part, joints and patterns), script conventions, checks, and Fusion API facts and pitfalls. Read it before any Fusion work and before following any other fusion-workshop skill.
 ---
 
 # Working in Fusion
@@ -72,29 +72,42 @@ The tool list can change between Fusion versions. If a call is rejected, read th
 ### Output quirk
 Lines that began or ended with a quote came back mangled **[observed 2026-12-19]**. Print plain `key=value | key=value` lines.
 
-## How a design is organised
+## Stages and models
 
-Spec: `docs/modeling/`. This section is how to do it through the API.
+Spec: `docs/workflow/`. Three stages, each with a command: Concept (`concept`), Prototype (`prototype`) and Production (`production`). Their outputs are the draft model (unsaved), the design model (saved) and the parts list. Say "model" to the user, not "design", except for Fusion's own names.
 
-### Fusion is the source of truth
-- The live sizes are Fusion's user parameters.
-- `params.toml` records them (pull) and can send them (push). It never silently wins.
-- A project design is changed feature by feature, never wiped and rebuilt: the user's own edits must survive. Before replacing a feature the user may have edited, show the user the change and ask.
+### Fusion is the only record
+- The live sizes are Fusion's user parameters. There is no `params.toml`, no pull and no push.
+- Read a model from its document, not from `app.activeProduct`: `adsk.fusion.Design.cast(doc.products.itemByProductType('DesignProductType'))` **[API docs]**.
+- Work only on the project's draft model or design model (R14). If it isn't clear which open document that is, ask the user.
 
-### Markers
-- **Project:** a document attribute, group `fusion-workshop`, name `project`. Only that document is the project.
-- **Prototype:** the same group with name `prototype`, for unsaved variants.
-- Work with `doc.attributes.add(group, name, value)` and `itemByName(group, name)` **[API docs]**. The marker survives save, close, reopen and rename **[observed 2026-12-19]**.
-- If more than one open document has the project marker, stop and ask.
-- Read a design from its document, not from `app.activeProduct`: `adsk.fusion.Design.cast(doc.products.itemByProductType('DesignProductType'))` **[API docs]**.
+### Draft model and design model
+- **Draft model:** a new, unsaved Fusion document (`doc.isSaved` is False). Claude may rebuild it from scratch as often as needed.
+- **Design model:** the same model once the user has saved it (`doc.isSaved` is True). Prototype is the gate between the two.
+- Claude never saves (R10). It asks the user to save, and then reads `doc.isSaved` and `doc.dataFile.versionNumber` to see that they did.
+- A design model is changed feature by feature, never wiped and rebuilt: the user's own edits must survive. Before replacing a feature the user may have edited, show them the change and ask (R13).
+- No marker or attribute tells the two apart. `doc.isSaved` does.
 
-### The design
+### Units and rounding
+- **Units come from each model.** Read them with `design.fusionUnitsManager.defaultLengthUnits` **[API docs, name not verified in this session: look it up with `apiDocumentation` before use]**. Tell the user which units the model has (R4).
+- **Rounding comes from the plugin's `rounding` setting,** `standard` or `fine`. Anything else counts as `standard`; say so.
+
+| `rounding` | Inches | Millimetres |
+|---|---|---|
+| `standard` | 1/16" | 1 mm |
+| `fine` | 1/32" | 0.5 mm |
+
+- Round the sizes Claude enters and the sizes it reports, the parts list included. A size derived from other sizes stays an exact expression in Fusion and is rounded only when shown, so the sizes stay linked.
+- How a skill receives the setting (the `${user_config.rounding}` substitution or the `CLAUDE_PLUGIN_OPTION_ROUNDING` variable) is **unverified**. Check on first use, and say so if neither works.
+
+### The model
 - Parametric, with Hybrid intent: `design.designType = ParametricDesignType`, then `design.designIntent = DesignIntentTypes.HybridDesignIntentType` **[API docs]**. New documents were already Hybrid **[observed 2026-12-20]**; set it anyway.
-- Hybrid holds components and modeling in one design; Part can't hold components, and Assembly can't model **[API docs: Programming for Design Intent]**.
+- Hybrid holds components and modeling in one model; Part can't hold components, and Assembly can't model **[API docs: Programming for Design Intent]**.
+- One Fusion design per project, one component per part (R5). The spec is `docs/reference/model-rules.md`; this skill is how to do it through the API.
 
 ### Key sizes (drivers)
-- A handful, at most 8 until the docs settle the limit.
-- Add each with `design.userParameters.add(name, ValueInput.createByString(expr), units, comment)`. Put the source in the comment **[API docs]**. A count is unitless: `units=''`.
+- The main sizes and the user's size limits are user parameters (R6), a handful. The docs set no limit on the count.
+- Add each with `design.userParameters.add(name, ValueInput.createByString(expr), units, comment)`. The comment says what the parameter is for **[API docs]**. A count is unitless: `units=''`.
 - Every other size is an expression of the drivers, set on the dimension or feature input, or a plain fixed value.
 
 ### Sketches: always fully constrained
@@ -138,7 +151,7 @@ A board's sketch is its cross-section (thickness × width), extruded along its l
 - **Never place by transform:** a copy positioned with `transform2` didn't hold its position **[observed 2026-12-20]**.
 
 ### Edges by rule
-- Pick chamfer and fillet edges by a named rule relative to the part. For example, `top_long` means the edges of the top face that run along the grain. The rule picked the same edges after size changes **[observed 2026-12-20]**.
+- Pick chamfer and fillet edges by a rule relative to the part (R9). How the user names those edges is an open question in the docs (`docs/reference/open-questions.md`); until it is settled, describe the rule in plain words, such as "the long top edges", and give it a name in the timeline step. For example, `top_long` means the edges of the top face that run along the grain. The rule picked the same edges after size changes **[observed 2026-12-20]**.
 - Chamfer: `chamferFeatures.createInput2()`, then `chamferEdgeSets.addEqualDistanceChamferEdgeSet(edges, ValueInput, isTangentChain)`.
 - Fillet: `fi.edgeSetInputs.addConstantRadiusEdgeSet(edges, radius, isTangentChain)`. The older `FilletFeatureInput.addConstantRadiusEdgeSet` is retired **[API docs]**.
 
@@ -148,9 +161,8 @@ Steps go in this order, each named for what it does ("Stretcher pattern", not "P
 2. layout sketch (construction only, centred on the origin);
 3. parts;
 4. copies, patterns and mirrors;
-5. joinery;
-6. edges;
-7. hardware.
+5. edges;
+6. hardware.
 
 ## Writing scripts
 
@@ -158,18 +170,22 @@ Steps go in this order, each named for what it does ("Stretcher pattern", not "P
 - No dialogs: `ui.messageBox` blocks the MCP call. Print a compact report.
 - Print the report first, then raise if a check failed. Let exceptions propagate.
 - The API works in centimetres **[API docs]**. Convert at the boundary, or pass expressions with units ("3/4 in").
-- Standard library only: the code runs in Fusion's bundled Python, which reads TOML with `tomllib` **[observed 2026-12-20]**.
+- Standard library only: the code runs in Fusion's bundled Python.
 - No fallbacks for other Fusion versions. Look a call up with `apiDocumentation` rather than wrapping it in `try`.
 - Fusion runs MCP scripts from a string, with no `__file__` and a working directory of `/` **[observed 2026-12-19]**. Pass paths in explicitly.
 
-## Checking a design
+## Checking a model
 
-### After every change
-- **Timeline health:** report every item whose `healthState` isn't `HealthyFeatureHealthState`, with its `errorOrWarningMessage` **[tools]**.
-- **Constraints:** report every sketch in every component that isn't fully constrained.
-- **Fit:** the root bounding box must sit inside the envelope.
-- **Bill of materials:** count bodies by component, and again by shape (sorted bounding-box sizes and volume). Report any disagreement. Volume matched exact values to 5e-14 relative **[observed 2026-12-19]**.
-- **Screenshots:** take them from the directions that show the change, and look at them.
+Spec: R15. Run it after every change to the design model, and before a draft model becomes the design model. If it fails before that step, the model goes back to Concept to be fixed.
+
+### What it checks
+- **Rebuild:** report every timeline item whose `healthState` isn't `HealthyFeatureHealthState`, with its `errorOrWarningMessage` **[tools]**.
+- **Constraints:** report every sketch in every component that isn't fully constrained (R7).
+- **Layout:** report every part not tied to the layout, meaning one placed at fixed coordinates (R8). How to test this through the API is **unverified**; for copies, check that each occurrence has a joint or is in a pattern.
+- **Size limits:** the root bounding box must sit inside the user's size limit parameters.
+- **Screenshots:** take them from the directions that show the change, and look at them. They aren't part of R15, but "report only what was checked" applies.
+
+Report what failed and what wasn't checked. Report nothing as passed that wasn't run.
 
 ### Document state
 - Report `doc.isSaved`, `doc.isModified` and `doc.dataFile.versionNumber`. `dataFile` is None until the first save **[observed]**.

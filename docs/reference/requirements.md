@@ -32,5 +32,6 @@ What the first release must do. A release is checked against this list; anything
 - **R15** After every change to the design model, and before a draft model becomes the design model, Claude checks for rebuild errors, sketches that aren't fully constrained, parts not tied to the layout, and a piece that exceeds its size limits, and reports any it finds.
 
 ## Production
-- **R16** `/fusion-workshop:production` writes a parts list to `shop/` as a CSV file, measured from the saved design model: each part's name, count and finished size (thickness × width × length, the length along the grain), plus hardware counts.
+- **R16** `/fusion-workshop:production` writes a parts list to `shop/` as a CSV file, measured from the saved design model: each part's name, count and finished size (thickness × width × length, the length along the grain), plus hardware counts. Inch sizes are fractions (3/4, 1-1/2); metric sizes are millimetres. Hardware is the components named "Hardware: ...". The length is the direction the board was extruded.
 - **R17** The parts list names the Fusion version it was made from.
+- **R18** If the model fails the check (R15), the parts list is written only if the user says so, and it starts with what failed.

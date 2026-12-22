@@ -1,10 +1,30 @@
 {
   "name": "fusion-workshop",
   "version": "0.1.0",
-  "description": "Design woodworking projects in Autodesk Fusion: parametric, fully constrained models driven by a handful of key sizes, and a shop packet.",
-  "author": { "name": "brio50", "url": "https://github.com/brio50" },
+  "description": "Design woodworking projects in Autodesk Fusion: parametric, fully constrained models you resize by changing a few parameters, and a parts list.",
+  "author": {
+    "name": "brio50",
+    "url": "https://github.com/brio50"
+  },
   "homepage": "https://brio50.github.io/fusion-workshop/",
   "repository": "https://github.com/brio50/fusion-workshop",
   "license": "MIT",
-  "keywords": ["fusion", "autodesk", "cad", "woodworking"]
+  "keywords": [
+    "fusion",
+    "autodesk",
+    "cad",
+    "woodworking"
+  ],
+  "userConfig": {
+    "rounding": {
+      "type": "string",
+      "title": "Rounding",
+      "description": "How finely Claude rounds the sizes it enters and reports: standard is 1/16\" or 1 mm, fine is 1/32\" or 0.5 mm.",
+      "options": [
+        "standard",
+        "fine"
+      ],
+      "default": "standard"
+    }
+  }
 }

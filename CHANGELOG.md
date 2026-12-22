@@ -17,8 +17,12 @@ The first release will be 0.1.0.
   - Ground rules: never save, close or open a document unless the user asks; never spend the user's AI allowance; report only what was checked.
   - Connecting: what to ask the user when a call fails, and the settings every changing script checks first (Z up, no command dialog open).
   - The server's tools, their options and their pitfalls.
-  - How a design is organised: Fusion as the source of truth, the project and prototype markers, a Parametric design with Hybrid intent, key sizes as user parameters, fully constrained sketches, one component per part, copies by joints, rows by patterns, edges picked by rule, and the timeline order.
-  - Script conventions, and the checks after every change: timeline health, constraints, fit, the bill of materials, and screenshots.
+  - The stages (Concept, Prototype, Production) and their outputs: the draft model (unsaved), the design model (saved) and the parts list. Fusion is the only record; Claude may rebuild a draft model but changes a design model step by step, and never saves.
+  - Units from each model, and the `rounding` setting: standard (1/16" or 1 mm) or fine (1/32" or 0.5 mm).
+  - How a model is organised: a Parametric design with Hybrid intent, main sizes as user parameters, fully constrained sketches, one component per part, copies by joints, rows by patterns, edges picked by rule, and the timeline order.
+  - Script conventions, and the check after every change and before a draft model becomes the design model: rebuild errors, constraints, layout, size limits, and screenshots.
+- **The three commands,** each a skill that builds on `core`: `/fusion-workshop:concept` drafts and rebuilds the draft model; `/fusion-workshop:prototype` moves it to the design model once it passes the check and the user saves it, then changes it step by step; `/fusion-workshop:production` writes the parts list to `shop/` as a CSV file. Claude can run any of them itself.
+- **The `rounding` setting:** a plugin option, `standard` (default) or `fine`.
 - **Docs:** the user-facing specification in `docs/`, published as the plugin's homepage.
 
 [Unreleased]: https://github.com/brio50/fusion-workshop/commits/main

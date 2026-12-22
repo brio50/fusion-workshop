@@ -32,6 +32,7 @@ A draft model, still unsaved. Once you've saved it, it's your design model: the 
 - **Repeated parts:** four identical legs are one part used four times, so a change to one changes all four, and the parts list says "Leg ×4".
 - **The layout:** every part is tied to the layout, so it moves when the sizes change.
 - **Edges:** chamfers and roundovers are chosen by description, such as "the long top edges", so they stay on the right edges.
+- **Hardware:** screws, inserts and brackets are components named "Hardware: ...", such as "Hardware: 1/4-20 insert", so the parts list counts them.
 
 If you edit in Fusion yourself, keep sketches fully constrained and parts tied to the layout; Claude's check tells you if one isn't. The details are in [Model rules](../reference/model-rules.md).
 
