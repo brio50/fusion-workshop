@@ -10,15 +10,15 @@ Spec: `docs/workflow/concept.md`. Read the `core` skill first; its rules apply t
 ## Steps
 
 1. **Check Fusion is ready** as the `core` skill says (connection, Z up, no command dialog). If not, stop with plain instructions (R3).
-2. **Read the brief,** `concept/brief.md` (R19; format in `docs/workflow/concept.md`): Intent, Requirements (demands, wishes, unknowns, each with a source) and Design (drivers). Then read every other file in `concept/` with the Read tool and look at every picture, including those the brief embeds.
-   - **No brief:** offer to write it with the user. If they accept, ask one question at a time, in order: what the piece is for and which pictures show it; the demands; the wishes; what is still unknown; the main sizes. Write `concept/brief.md` from the answers, numbering demands D1… and wishes W1…, show it, and ask the user to confirm it. If they decline, work from what they say.
+2. **Read the brief,** `concept/brief.md` (R19; format in `docs/workflow/concept.md`): Intent, Requirements (one table of requirements R-# and objectives O-#, each with a source, then the unknowns) and Design (drivers). Then read every other file in `concept/` with the Read tool and look at every picture, including those the brief embeds.
+   - **No brief:** offer to write it with the user. If they accept, ask one question at a time, in order: what the piece is for and which pictures show it; the requirements (must hold); the objectives (where possible); what is still unknown; the main sizes. Write `concept/brief.md` from the answers, with requirements R-1… and objectives O-1… in one table, show it, and ask the user to confirm it. If they decline, work from what they say.
 3. **Get the inputs.** If any is missing from the brief and the conversation, ask for it and wait; never invent a size:
    - the size limits: the largest width, depth and height the piece may be;
    - the board thickness, such as 3/4".
-4. **Take the sizes from the user.** Pictures set the arrangement and style, never the sizes: concept art makes those up. Sizes come from the brief's drivers and demands, the specs and measurements in `concept/`, and what the user says. Name the file each size came from. Where an unknown matters, use a placeholder, say so, and never present it as measured.
+4. **Take the sizes from the user.** Pictures set the arrangement and style, never the sizes: concept art makes those up. Sizes come from the brief's drivers and requirements, the specs and measurements in `concept/`, and what the user says. Name the file each size came from. Where an unknown matters, use a placeholder, say so, and never present it as measured.
 5. **Find the draft model.** If the user already has an unsaved draft model open (`doc.isSaved` is False), rebuild that one. Otherwise ask before creating a new document; never open a saved one for this stage.
 6. **Build or rebuild it from scratch,** following the `core` skill's rules for parameters, sketches, parts, copies and timeline order. The size limits and the main sizes are user parameters. Round the sizes you enter to the `rounding` setting; tell the user the model's units.
-7. **Check it** as the `core` skill describes, the brief's demands included, and report the result, with screenshots you have looked at.
+7. **Check it** as the `core` skill describes, the brief's requirements included, and report the result, with screenshots you have looked at.
 8. **Refine.** For each change the user asks for ("taller", "add a stretcher"), rebuild the draft model from scratch rather than patching it. Check and report again. If the change alters a requirement or a driver, update the brief and tell the user.
 9. **Finish.** When the user likes the draft model, point to Prototype: `/fusion-workshop:prototype`. Don't run it unasked. You may suggest it when the draft model is ready.
 

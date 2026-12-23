@@ -204,7 +204,7 @@ Spec: R15. Run it after every change to the design model, and before a draft mod
 - **Constraints:** report every sketch in every component that isn't fully constrained (R7).
 - **Layout:** report every occurrence not tied to the layout, meaning one placed at fixed coordinates (R8). See [The layout test](#the-layout-test).
 - **Size limits:** the bounding box of every occurrence except `Reference:` components must sit inside the user's size limit parameters.
-- **Demands:** each demand in `concept/brief.md` (R19), by its number: PASS or FAIL, measured from the model, or NOT CHECKED with the reason (for example, it depends on an unknown). Never mark one as passed from memory.
+- **The brief's requirements:** each R-# in `concept/brief.md` (R19), by its number: PASS or FAIL, measured from the model, or NOT CHECKED with the reason (for example, it depends on an unknown). Never mark one as passed from memory.
 - **Screenshots:** take them from the directions that show the change, and look at them. They aren't part of R15, but "report only what was checked" applies.
 
 Report what failed and what wasn't checked. Report nothing as passed that wasn't run.

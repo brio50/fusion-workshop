@@ -23,16 +23,16 @@ An idea.
 | Heading | What goes under it |
 |---|---|
 | **Intent** | What the piece is for, in a sentence or two. The pictures, shown with `![what it shows](file.jpg)`: your sketches, AI art, drawings of what it fits. What you took from each picture and what you didn't. |
-| **Requirements** | **Demands:** what must hold, such as "4\" from the floor to the sofa". **Wishes:** what you'd like where possible. **Unknowns:** what is still to measure. Give each one its source: you, a product spec or a picture. |
+| **Requirements** | One table: **requirements** (R-1, R-2, …), what must hold, such as "4\" from the floor to the sofa", and **objectives** (O-1, O-2, …), what you'd like where possible. Give each its source: you, a product spec or a picture. Then the **unknowns**: what is still to measure. |
 | **Design** | The drivers: the handful of main sizes that become Fusion parameters, with their values. The parts and any reference shapes, if you know them. |
 
-Number the demands and wishes (D1, W1) so checks and changes can name them.
+The numbers let checks and changes name them.
 
 ## Claude does
 - Makes a draft model: a new, unsaved Fusion design. Its main sizes and your size limits are Fusion parameters.
 - Reads the brief first, then everything else in `concept/`. With no brief, offers to write one with you.
 - Takes the sizes from your brief, the specs and measurements in `concept/`, and what you say. Pictures set the arrangement and style, never the sizes: concept art makes those up.
-- Checks every draft against the brief's demands, and reports each one as met, not met or not checked.
+- Checks every draft against the brief's requirements, and reports each one as met, not met or not checked.
 - Rebuilds the draft from scratch as often as needed while you refine it, and updates the brief when you change a requirement.
 
 ## Output
