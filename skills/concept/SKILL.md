@@ -16,7 +16,7 @@ Spec: `docs/workflow/concept.md`. Read the `core` skill first; its rules apply t
    - the concept: a sketch, photo or AI art, pasted or in `concept/`. Read it with the Read tool and look at it.
 3. **Take the sizes from the user.** The concept sets the arrangement and style, never the sizes: concept art makes those up. Sizes come from the size limits, the board thickness and what the user says.
 4. **Find the draft model.** If the user already has an unsaved draft model open (`doc.isSaved` is False), rebuild that one. Otherwise ask before creating a new document; never open a saved one for this stage.
-5. **Build or rebuild it from scratch,** following the `core` skill's rules for parameters, sketches, parts, copies, edges and timeline order. The size limits and the main sizes are user parameters. Round the sizes you enter to the `rounding` setting; tell the user the model's units.
+5. **Build or rebuild it from scratch,** following the `core` skill's rules for parameters, sketches, parts, copies and timeline order. The size limits and the main sizes are user parameters. Round the sizes you enter to the `rounding` setting; tell the user the model's units.
 6. **Check it** as the `core` skill describes and report the result, with screenshots you have looked at.
 7. **Refine.** For each change the user asks for ("taller", "add a stretcher"), rebuild the draft model from scratch rather than patching it. Check and report again.
 8. **Finish.** When the user likes the draft model, point to Prototype: `/fusion-workshop:prototype`. Don't run it unasked. You may suggest it when the draft model is ready.

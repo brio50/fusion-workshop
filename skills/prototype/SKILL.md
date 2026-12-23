@@ -17,7 +17,7 @@ Spec: `docs/workflow/prototype.md`. Read the `core` skill first; its rules apply
 
 ## B. Changing a design model
 
-For each change the user asks for ("add a stretcher", "chamfer the top"):
+For each change the user asks for ("add a stretcher", "add a shelf"):
 
 1. **Look for the user's own edits first.** Compare the model's timeline and parameters with what you last built or reported. Show the user any edit they made in Fusion that your change would replace, and ask before replacing it. If you can't tell what changed, say so rather than guess.
 2. **Edit step by step,** feature by feature, in the `core` skill's timeline order. Never wipe and rebuild a design model.

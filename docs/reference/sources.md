@@ -21,7 +21,7 @@ Where the modeling rules come from, and how far to trust each source.
 | Never ignore rebuild warnings | [Autodesk University handout MFG121944](https://static.au-uw2-prd.autodesk.com/Class_Handout_MFG121944_Fusion_360_Sketching_Tips_to_Get_the_Most_Out_of_Your_Sketch_Jeff_Strater.pdf), J. Strater | Autodesk staff guidance |
 
 ## Tested in Fusion
-Copies joined to the layout, patterns, rule-picked chamfers and fully constrained sketches were all tried in Fusion 2707.1.38 on 2026-12-19 and 2026-12-20, and held through size changes.
+Copies joined to the layout, patterns and fully constrained sketches were all tried in Fusion 2707.1.38 on 2026-12-19 and 2026-12-20, and held through size changes.
 
 ## Choices, not sources
 - One design, no separate part files.

@@ -12,6 +12,10 @@ Every fact carries its source:
 - **[tools]:** the server's own tool descriptions.
 - **[Autodesk Help]:** Autodesk's help pages.
 - **[observed]:** seen in Fusion 2707.1.38 on the date given, and not documented. Re-check after a Fusion update.
+- **[Claude Code docs]:** Anthropic's Claude Code documentation (code.claude.com/docs). Authoritative for the Claude Code version named.
+
+## Licence
+Fusion showed a Personal licence (`licensing`: `licenseTypeSummary` Personal, user type Hobbyist), and the server and every call in this skill marked 2026-12-22 worked on it **[observed 2026-12-22]**. That covers R1 for those calls only; check any new kind of call on a Personal licence before relying on it.
 
 ## Ground rules
 
@@ -43,6 +47,9 @@ Ask the user to check three things:
 ### Settings every changing script checks first
 - **Z up:** `app.preferences.generalPreferences.defaultModelingOrientation == adsk.core.DefaultModelingOrientations.ZUpModelingOrientation`. If not, stop with the menu path **[observed 2026-12-19]**.
 - **No command dialog open:** a script that changes the design fails while one is open **[tools]**. Check with `fusion_mcp_read` `activeCommand`.
+
+### The Fusion version
+This skill's Fusion facts were checked on **Fusion 2707.1.38**, by the repo's `tests/fusion/` (results in `tests/fusion/results/2707.1.38/`). On the first Fusion call of a session, read `adsk.core.Application.get().version`. If it isn't 2707.1.38, tell the user once that this skill was checked on 2707.1.38, so a call may behave differently. Report any call that doesn't do what this skill says.
 
 ## The MCP tools
 
@@ -78,7 +85,7 @@ Spec: `docs/workflow/`. Three stages, each with a command: Concept (`concept`), 
 
 ### Fusion is the only record
 - The live sizes are Fusion's user parameters. There is no `params.toml`, no pull and no push.
-- Read a model from its document, not from `app.activeProduct`: `adsk.fusion.Design.cast(doc.products.itemByProductType('DesignProductType'))` **[API docs]**.
+- Read a model from its document, not from `app.activeProduct`: `fd = adsk.fusion.FusionDocument.cast(doc)`, then `fd.design` **[API docs]**. The cast is None for a drawing document, so skip those. On a drawing, `doc.products.itemByProductType('DesignProductType')` raised `RuntimeError: 3 : failed to find product` instead of returning None **[observed 2026-12-22]**.
 - Work only on the project's draft model or design model (R14). If it isn't clear which open document that is, ask the user.
 
 ### Draft model and design model
@@ -89,8 +96,17 @@ Spec: `docs/workflow/`. Three stages, each with a command: Concept (`concept`), 
 - No marker or attribute tells the two apart. `doc.isSaved` does.
 
 ### Units and rounding
-- **Units come from each model.** Read them with `design.fusionUnitsManager.defaultLengthUnits` **[API docs, name not verified in this session: look it up with `apiDocumentation` before use]**. Tell the user which units the model has (R4).
-- **Rounding comes from the plugin's `rounding` setting,** `standard` or `fine`. Anything else counts as `standard`; say so.
+#### Units
+- **Units come from each model.** Read `design.fusionUnitsManager.distanceDisplayUnits`, a `DistanceUnits` value: `InchDistanceUnits` is inches, `MillimeterDistanceUnits` is millimetres. It "gets and sets the default distance units for this design" **[API docs]**. It is the design's setting, not the preference for new designs: set to mm, cm, ft and in in turn, it read back each, while the new-design preference stayed at inches **[observed 2026-12-22]**.
+- Don't match on `defaultLengthUnits`. It followed the design in the same test, but its text depends on the user's abbreviation preference: inches can come back as `inch`, `in` or a symbol **[API docs]**.
+- Tell the user which units the model has (R4). The docs cover inches and millimetres only; for any other unit, tell the user and ask before going on.
+
+#### Rounding
+- **Rounding comes from the plugin's `rounding` setting,** `standard` or `fine`. The value for this session: **${user_config.rounding}**.
+- Claude Code writes the saved value into this skill's text when it loads the skill **[Claude Code docs, plugins reference, 2.1.330]**. This plugin, installed from its marketplace, showed `fine` when that was saved. With no value saved, it showed the placeholder unreplaced: the manifest's `default` is not filled in **[observed 2026-12-22, Claude Code 2.1.330]**.
+- Installing doesn't save a value: `claude plugin install` reported "1 userConfig option not yet set", and nothing was written to `pluginConfigs` **[observed 2026-12-22]**. The user sets it with `/plugin configure`, in `/config`, or with `--config rounding=fine` when installing.
+- Anything other than `standard` or `fine`, an unreplaced placeholder included, counts as `standard`; say so, and say how to set it.
+- The value reaches only skill text that Claude Code loads (the Skill tool or a command). This file opened with the Read tool shows the placeholder. `CLAUDE_PLUGIN_OPTION_ROUNDING` goes only to hook processes, not to the Bash tool **[Claude Code docs]**.
 
 | `rounding` | Inches | Millimetres |
 |---|---|---|
@@ -98,7 +114,6 @@ Spec: `docs/workflow/`. Three stages, each with a command: Concept (`concept`), 
 | `fine` | 1/32" | 0.5 mm |
 
 - Round the sizes Claude enters and the sizes it reports, the parts list included. A size derived from other sizes stays an exact expression in Fusion and is rounded only when shown, so the sizes stay linked.
-- How a skill receives the setting (the `${user_config.rounding}` substitution or the `CLAUDE_PLUGIN_OPTION_ROUNDING` variable) is **unverified**. Check on first use, and say so if neither works.
 
 ### The model
 - Parametric, with Hybrid intent: `design.designType = ParametricDesignType`, then `design.designIntent = DesignIntentTypes.HybridDesignIntentType` **[API docs]**. New documents were already Hybrid **[observed 2026-12-20]**; set it anyway.
@@ -112,7 +127,8 @@ Spec: `docs/workflow/`. Three stages, each with a command: Concept (`concept`), 
 
 ### Sketches: always fully constrained
 The recipe below was tested on 2026-12-20 **[observed]**. `Sketch.isFullyConstrained` must be True after every sketch.
-1. **Anchor:** project the component's origin with `sk.project(comp.originConstructionPoint).item(0)`. Off-origin geometry hangs from a construction line drawn from that point, with an H/V constraint and a driver-expression length.
+1. **Anchor:** project the component's origin with `sk.project2([comp.originConstructionPoint], True)[0]`, a linked reference sketch point **[observed 2026-12-22]**. `Sketch.project` is retired in favour of `project2(entities, isLinked)` **[API docs]**. Off-origin geometry hangs from a construction line drawn from that point, with an H/V constraint and a driver-expression length.
+   - Tie your lines to a projected point with `addCoincident`. A line started at a projected point of the layout, by passing that point to `addByTwoPoints`, read fully constrained but came apart when the layout moved. With `addCoincident`, it followed **[observed 2026-12-22]**.
 2. **Lines, not helpers:** draw with `sketchLines.addByTwoPoints`, chaining end points. `addTwoPointRectangle` adds no constraints **[observed 2026-12-20]**.
 3. **Constraints before dimensions:** make each line horizontal or vertical by its direction in sketch space. Centre a rectangle by `addMidPoint(centre, diagonal)` on a construction diagonal.
 4. **Dimensions are expressions:** `addDistanceDimension(p1, p2, AlignedDimensionOrientation, textPoint)`, then `dim.parameter.expression = 'width - 2 * inset'`.
@@ -147,22 +163,17 @@ A board's sketch is its cross-section (thickness × width), extruded along its l
   ji = root.joints.createInput(g1, g2); ji.setAsRigidJointMotion(); root.joints.add(ji)
   ```
 - **Rows by pattern:** `rectangularPatternFeatures.createInput(ObjectCollection_of_occurrences, axis, ValueInput('count_driver'), ValueInput('spacing_expr'), SpacingPatternDistanceType)`. **Always set `pi.quantityTwo = ValueInput.createByString('1')`.** It defaults to the first quantity and stacks duplicates **[observed 2026-12-20]**.
-- **Mirrors only for handed parts:** mirroring an occurrence creates a new component, such as `Rail(Mirror)` **[observed 2026-12-20]**.
+- **Handed parts are two components:** left and right parts that differ are two parts, each jointed to the layout. Don't use Mirror: it isn't part of 0.1.0, and Fusion gives no API link from a mirrored copy back to its source **[observed 2026-12-22]**.
 - **Never place by transform:** a copy positioned with `transform2` didn't hold its position **[observed 2026-12-20]**.
-
-### Edges by rule
-- Pick chamfer and fillet edges by a rule relative to the part (R9). How the user names those edges is an open question in the docs (`docs/reference/open-questions.md`); until it is settled, describe the rule in plain words, such as "the long top edges", and give it a name in the timeline step. For example, `top_long` means the edges of the top face that run along the grain. The rule picked the same edges after size changes **[observed 2026-12-20]**.
-- Chamfer: `chamferFeatures.createInput2()`, then `chamferEdgeSets.addEqualDistanceChamferEdgeSet(edges, ValueInput, isTangentChain)`.
-- Fillet: `fi.edgeSetInputs.addConstantRadiusEdgeSet(edges, radius, isTangentChain)`. The older `FilletFeatureInput.addConstantRadiusEdgeSet` is retired **[API docs]**.
+- **Never hold a part with an as-built joint or a rigid group:** a part held that way to a jointed part didn't follow when the layout moved **[observed 2026-12-22]**. Use a joint to the layout or to the part.
 
 ### Timeline order
 Steps go in this order, each named for what it does ("Stretcher pattern", not "Pattern17"):
 1. drivers;
 2. layout sketch (construction only, centred on the origin);
 3. parts;
-4. copies, patterns and mirrors;
-5. edges;
-6. hardware.
+4. copies and patterns;
+5. hardware.
 
 ## Writing scripts
 
@@ -173,6 +184,8 @@ Steps go in this order, each named for what it does ("Stretcher pattern", not "P
 - Standard library only: the code runs in Fusion's bundled Python.
 - No fallbacks for other Fusion versions. Look a call up with `apiDocumentation` rather than wrapping it in `try`.
 - Fusion runs MCP scripts from a string, with no `__file__` and a working directory of `/` **[observed 2026-12-19]**. Pass paths in explicitly.
+- Read positions and bounding boxes in a separate read-only call after a change. In the same script, a new occurrence's `boundingBox` read as zeros, and a before-and-after comparison came out wrong **[observed 2026-12-22]**.
+- The Fusion version is `adsk.core.Application.get().version` **[API docs]**. It returned `2707.1.38` **[observed 2026-12-22]**.
 
 ## Checking a model
 
@@ -181,11 +194,26 @@ Spec: R15. Run it after every change to the design model, and before a draft mod
 ### What it checks
 - **Rebuild:** report every timeline item whose `healthState` isn't `HealthyFeatureHealthState`, with its `errorOrWarningMessage` **[tools]**.
 - **Constraints:** report every sketch in every component that isn't fully constrained (R7).
-- **Layout:** report every part not tied to the layout, meaning one placed at fixed coordinates (R8). How to test this through the API is **unverified**; for copies, check that each occurrence has a joint or is in a pattern.
+- **Layout:** report every occurrence not tied to the layout, meaning one placed at fixed coordinates (R8). See [The layout test](#the-layout-test).
 - **Size limits:** the root bounding box must sit inside the user's size limit parameters.
 - **Screenshots:** take them from the directions that show the change, and look at them. They aren't part of R15, but "report only what was checked" applies.
 
 Report what failed and what wasn't checked. Report nothing as passed that wasn't run.
+
+### The layout test
+The layout is the root component's sketches. An occurrence is tied when any of these holds. Repeat the test until nothing changes, because a part can be tied through another part. The reference code is `tied_occurrences()` in the repo's `tests/fusion/common.py`.
+1. **A joint:** go through `root.allJoints`, the design's joints in root context **[API docs]**, not `occ.joints`. `occ.joints` raised "object does not belong to the occurrence's component" for a part inside a subassembly jointed from the root, and lists no suppressed joints **[observed 2026-12-22]**. For each joint with a healthy `timelineObject.healthState`, each end is tied when the other end is on the layout or on a tied part.
+   - `occurrenceOne` pairs with the other end `geometryOrOriginTwo`, and `occurrenceTwo` with `geometryOrOriginOne`.
+   - The other end is on the layout when it is a `JointGeometry`, or a `JointOrigin` whose `geometry` is one, and its `entityOne` is a sketch entity with `parentSketch.parentComponent == root`.
+2. **A pattern:** it is in a healthy rectangular or circular pattern whose input is tied. `patternElements[i].occurrences` lists the members, and element 0 holds the input occurrence **[API docs; element 0 observed 2026-12-22]**.
+3. **A projection:** a sketch in its component has an entity with `isReference` True whose `referencedEntity` lies on a layout sketch, as a linked `project2` of layout geometry does. The part follows only if its sketch is constrained to that projection. One that isn't is still reported: its sketch isn't fully constrained, and once the layout moves its feature loses the profile **[observed 2026-12-22]**.
+4. **A subassembly:** it is inside a tied occurrence (`occ.assemblyContext`). A part inside a subassembly at fixed coordinates is still tied by its own joint to the layout **[observed 2026-12-22]**.
+
+Anything else is not tied: placed by transform, grounded, held by a suppressed joint, held only by an **as-built joint** or a **rigid group**, or a mirrored copy. Mirrors aren't part of 0.1.0: report a mirrored copy as not tied, and suggest a second part jointed to the layout. A part with a rigid as-built joint to a tied part, and a part in a rigid group with a tied part, both stayed put when the layout moved, even after `computeAll` and a full timeline replay **[observed 2026-12-22]**.
+
+Test a joint's health, never `Joint.isSuppressed`. Setting `Joint.isSuppressed = True` read back True in the same script but False in the next one. A joint suppressed with `joint.timelineObject.isSuppressed = True` stayed suppressed, but `Joint.isSuppressed` still read False and the health read `SuppressedFeatureHealthState` **[observed 2026-12-22]**.
+
+The repo's `tests/fusion/test_layout_*.py` check this against what really happens: they build one part per case, move the whole layout, and compare which parts moved with the test. On 2026-12-22 all 25 checks passed. The cases were joints to layout points, a joint to a jointed part, a joint to a joint origin, rectangular and circular patterns, a mirrored copy (reported as not tied), projected sketches with and without constraints, a part at fixed coordinates, a suppressed joint, as-built joints, rigid groups, and parts inside subassemblies **[observed 2026-12-22]**.
 
 ### Document state
 - Report `doc.isSaved`, `doc.isModified` and `doc.dataFile.versionNumber`. `dataFile` is None until the first save **[observed]**.

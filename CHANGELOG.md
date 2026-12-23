@@ -13,13 +13,13 @@ The first release will be 0.1.0.
 
 - **The plugin:** a Claude Code plugin and marketplace, both named `fusion-workshop`, installed with `claude plugin marketplace add brio50/fusion-workshop` and `claude plugin install fusion-workshop@fusion-workshop`.
 - **The Fusion connection:** the plugin declares Autodesk's Fusion MCP Server as `autodesk-fusion`, at Fusion's default address `http://127.0.0.1:27182/mcp`; a project can set another with `FUSION_MCP_URL`.
-- **The `core` skill:** the rules for any work in Fusion through that server, each fact marked with its source (Autodesk's API docs, the server's tool descriptions, Autodesk Help, or observed in Fusion with a date).
+- **The `core` skill:** the rules for any work in Fusion through that server, each fact marked with its source (Autodesk's API docs, the server's tool descriptions, Autodesk Help, Claude Code's docs, or observed in Fusion with a date).
   - Ground rules: never save, close or open a document unless the user asks; never spend the user's AI allowance; report only what was checked.
   - Connecting: what to ask the user when a call fails, and the settings every changing script checks first (Z up, no command dialog open).
   - The server's tools, their options and their pitfalls.
   - The stages (Concept, Prototype, Production) and their outputs: the draft model (unsaved), the design model (saved) and the parts list. Fusion is the only record; Claude may rebuild a draft model but changes a design model step by step, and never saves.
   - Units from each model, and the `rounding` setting: standard (1/16" or 1 mm) or fine (1/32" or 0.5 mm).
-  - How a model is organised: a Parametric design with Hybrid intent, main sizes as user parameters, fully constrained sketches, one component per part, copies by joints, rows by patterns, edges picked by rule, and the timeline order.
+  - How a model is organised: a Parametric design with Hybrid intent, main sizes as user parameters, fully constrained sketches, one component per part, copies by joints, rows by patterns, and the timeline order.
   - Script conventions, and the check after every change and before a draft model becomes the design model: rebuild errors, constraints, layout, size limits, and screenshots.
 - **The three commands,** each a skill that builds on `core`: `/fusion-workshop:concept` drafts and rebuilds the draft model; `/fusion-workshop:prototype` moves it to the design model once it passes the check and the user saves it, then changes it step by step; `/fusion-workshop:production` writes the parts list to `shop/` as a CSV file. Claude can run any of them itself.
 - **The `rounding` setting:** a plugin option, `standard` (default) or `fine`.

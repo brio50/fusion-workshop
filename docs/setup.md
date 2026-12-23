@@ -29,7 +29,7 @@ claude plugin install fusion-workshop@fusion-workshop --scope project
 Units come from each model, so they can differ by project. Rounding is a plugin setting, so it applies to all your projects: Claude Code keeps plugin settings per user, not per project.
 
 - **Units:** inches or millimetres, from the model's own setting (Document Settings → Units in Fusion's browser). Set them before you save your draft model as your design model, in the [Prototype](workflow/prototype.md) stage.
-- **Rounding:** the plugin's `rounding` setting. Claude Code asks for it when the plugin is enabled; change it later in `/config`.
+- **Rounding:** the plugin's `rounding` setting. It is `standard` until you change it: run `/config` in Claude Code, or add `--config rounding=fine` to the install command.
 
 | `rounding` | Inches | Millimetres |
 |---|---|---|

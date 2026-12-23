@@ -19,7 +19,7 @@ What the first release must do. A release is checked against this list; anything
 - **R6** The main sizes and the size limits are Fusion user parameters; every other size is a formula of them or a fixed value.
 - **R7** Every sketch fully constrained.
 - **R8** Every part tied to the layout; none placed at fixed coordinates.
-- **R9** Changing any parameter rebuilds without errors, and edges keep their treatments.
+- **R9** Changing any parameter rebuilds without errors.
 
 ## Working with you
 - **R10** Never saves, closes or opens a design without asking.

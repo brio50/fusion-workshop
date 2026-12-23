@@ -26,7 +26,7 @@ In Fusion's timeline, every step depends only on earlier ones:
 
 ```mermaid
 flowchart TD
-  params["Parameters"] --> layout["Layout"] --> parts["Parts"] --> copies["Copies"] --> edges["Edges"] --> hardware["Hardware"]
+  params["Parameters"] --> layout["Layout"] --> parts["Parts"] --> copies["Copies"] --> hardware["Hardware"]
 ```
 
 ## Sketches
@@ -48,14 +48,11 @@ A repeated part is one component used several times.
 flowchart TD
   many{"More than one?"}
   many -- no --> one["One part"]
-  many -- yes --> handed{"Left and right differ?"}
-  handed -- yes --> mirror["Mirrored pair"]
-  handed -- no --> row{"Evenly spaced row?"}
+  many -- yes --> row{"Evenly spaced row?"}
   row -- yes --> pattern["Pattern"]
   row -- no --> joints["Copies joined<br>to the layout"]
 ```
 
-Nothing is placed at fixed coordinates; every part is tied to the layout, so it moves when the sizes change.
+Left and right parts that differ, such as a pair of sides with dados facing in, are two parts, each tied to the layout.
 
-## Edges
-Chamfers and roundovers are chosen by description, such as "the long top edges", so they stay on the right edges after any size change.
+Nothing is placed at fixed coordinates; every part is tied to the layout, so it moves when the sizes change.
