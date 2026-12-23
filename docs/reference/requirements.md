@@ -15,7 +15,7 @@ What the first release must do. A release is checked against this list; anything
 - **R4** Uses each model's own units. Rounds the sizes it enters and reports, the parts list included, to the `rounding` setting for those units; sizes the model works out from others stay exact in Fusion.
 
 ## The model
-- **R5** One Fusion design per project, one component per part.
+- **R5** One Fusion design per project, one component per part. Shapes the piece is built around but isn't made of are components named "Reference: ...": see-through, tied to the layout, and left out of the parts list and the size limits.
 - **R6** The main sizes and the size limits are Fusion user parameters; every other size is a formula of them or a fixed value.
 - **R7** Every sketch fully constrained.
 - **R8** Every part tied to the layout; none placed at fixed coordinates.
@@ -29,9 +29,9 @@ What the first release must do. A release is checked against this list; anything
 - **R14** Changes only the project's draft model or design model.
 
 ## Check
-- **R15** After every change to the design model, and before a draft model becomes the design model, Claude checks for rebuild errors, sketches that aren't fully constrained, parts not tied to the layout, and a piece that exceeds its size limits, and reports any it finds.
+- **R15** After every change to the design model, and before a draft model becomes the design model, Claude checks for rebuild errors, sketches that aren't fully constrained, parts not tied to the layout, and a piece that exceeds its size limits, and reports any it finds. Each check of the design model is written to `prototype/<model name>-check.md`, with the screenshots Claude looked at.
 
 ## Production
-- **R16** `/fusion-workshop:production` writes a parts list to `shop/` as a CSV file, measured from the saved design model: each part's name, count and finished size (thickness × width × length, the length along the grain), plus hardware counts. Inch sizes are fractions (3/4, 1-1/2); metric sizes are millimetres. Hardware is the components named "Hardware: ...". The length is the direction the board was extruded.
+- **R16** `/fusion-workshop:production` writes a parts list to `production/<model name>-parts.csv`, measured from the saved design model: each part's name, count and finished size (thickness × width × length, the length along the grain), plus hardware counts. Inch sizes are fractions (3/4, 1-1/2); metric sizes are millimetres. Hardware is the components named "Hardware: ...". Components named "Reference: ..." are left out. The length is the direction the board was extruded.
 - **R17** The parts list names the Fusion version it was made from.
 - **R18** If the model fails the check (R15), the parts list is written only if the user says so, and it starts with what failed.

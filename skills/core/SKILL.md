@@ -1,6 +1,6 @@
 ---
 name: core
-description: Rules for any work in Autodesk Fusion through Autodesk's Fusion MCP Server (the autodesk-fusion server). Covers document safety, connection checks, the stages and the draft and design models, units and rounding, how a model is organised (main sizes as user parameters, fully constrained sketches, one component per part, joints and patterns), script conventions, checks, and Fusion API facts and pitfalls. Read it before any Fusion work and before following any other fusion-workshop skill.
+description: Rules for any work in Autodesk Fusion through Autodesk's Fusion MCP Server (the autodesk-fusion server). Covers document safety, connection checks, the stages and the draft and design models, units and rounding, how a model is organised (main sizes as user parameters, fully constrained sketches, one component per part, joints and patterns, hardware and reference shapes), the project folder, script conventions, checks and the check file, and Fusion API facts and pitfalls. Read it before any Fusion work and before following any other fusion-workshop skill.
 ---
 
 # Working in Fusion
@@ -82,6 +82,12 @@ Lines that began or ended with a quote came back mangled **[observed 2026-12-19]
 ## Stages and models
 
 Spec: `docs/workflow/`. Three stages, each with a command: Concept (`concept`), Prototype (`prototype`) and Production (`production`). Their outputs are the draft model (unsaved), the design model (saved) and the parts list. Say "model" to the user, not "design", except for Fusion's own names.
+
+### The project folder
+One folder per stage, in the user's project folder, the folder Claude Code runs in (spec: `docs/workflow/index.md`, "Where things live"):
+- `concept/`: everything the concept comes from: sketches, photos, AI art, product specs, measurements. The user puts it there; read it all.
+- `prototype/`: the latest check of the design model and its screenshots (see [Writing the check](#writing-the-check)).
+- `production/`: the parts list.
 
 ### Fusion is the only record
 - The live sizes are Fusion's user parameters. There is no `params.toml`, no pull and no push.
@@ -165,6 +171,7 @@ A board's sketch is its cross-section (thickness × width), extruded along its l
 - **Rows by pattern:** `rectangularPatternFeatures.createInput(ObjectCollection_of_occurrences, axis, ValueInput('count_driver'), ValueInput('spacing_expr'), SpacingPatternDistanceType)`. **Always set `pi.quantityTwo = ValueInput.createByString('1')`.** It defaults to the first quantity and stacks duplicates **[observed 2026-12-20]**.
 - **Handed parts are two components:** left and right parts that differ are two parts, each jointed to the layout. Don't use Mirror: it isn't part of 0.1.0, and Fusion gives no API link from a mirrored copy back to its source **[observed 2026-12-22]**.
 - **Never place by transform:** a copy positioned with `transform2` didn't hold its position **[observed 2026-12-20]**.
+- **Reference shapes:** a shape the piece is built around but isn't made of, such as the sofa a base sits under, is a component named `Reference: <what>`, such as `Reference: Sofa`. Tie it to the layout like a part, and make its bodies see-through with `body.opacity = 0.35` (0 is transparent, 1 opaque) **[API docs]**. Set in one call, it read back 0.35 in the next, and the saved image showed the body see-through **[observed 2026-12-22]**. Read what is shown from the body in its occurrence, `body.createForAssemblyContext(occ).visibleOpacity`: on the component's own body it raised `InternalValidationError` **[observed 2026-12-22]**. Its sizes come from `concept/` like any other.
 - **Never hold a part with an as-built joint or a rigid group:** a part held that way to a jointed part didn't follow when the layout moved **[observed 2026-12-22]**. Use a joint to the layout or to the part.
 
 ### Timeline order
@@ -173,7 +180,8 @@ Steps go in this order, each named for what it does ("Stretcher pattern", not "P
 2. layout sketch (construction only, centred on the origin);
 3. parts;
 4. copies and patterns;
-5. hardware.
+5. hardware;
+6. reference shapes.
 
 ## Writing scripts
 
@@ -195,10 +203,15 @@ Spec: R15. Run it after every change to the design model, and before a draft mod
 - **Rebuild:** report every timeline item whose `healthState` isn't `HealthyFeatureHealthState`, with its `errorOrWarningMessage` **[tools]**.
 - **Constraints:** report every sketch in every component that isn't fully constrained (R7).
 - **Layout:** report every occurrence not tied to the layout, meaning one placed at fixed coordinates (R8). See [The layout test](#the-layout-test).
-- **Size limits:** the root bounding box must sit inside the user's size limit parameters.
+- **Size limits:** the bounding box of every occurrence except `Reference:` components must sit inside the user's size limit parameters.
 - **Screenshots:** take them from the directions that show the change, and look at them. They aren't part of R15, but "report only what was checked" applies.
 
 Report what failed and what wasn't checked. Report nothing as passed that wasn't run.
+
+### Writing the check
+Write every check of a design model to the user's project folder (R15); a draft model's checks are only reported. In Prototype, write the first once the user has saved, so the model has a name.
+- `prototype/<model name>-check.md`, `<model name>` being `doc.dataFile.name` **[API docs]**. Replace the last one; tell the user the first time. It gives the date, the model's version number (`doc.dataFile.versionNumber`), the Fusion version, then each check with PASS, FAIL or NOT RUN and what failed, then the screenshots, each linked.
+- Screenshots beside it, `prototype/<model name>-<direction>.png`, such as `-iso-top-right.png`. Save each from a read-only script: set the camera, then `app.activeViewport.saveAsImageFile(path, width, height)`, with an absolute path because scripts run from `/` **[API docs]**. Setting `camera.viewOrientation` and `isFitView`, then `vp.camera = cam`, worked in a read-only script and saved the expected view **[observed 2026-12-22]**. Look at each file with the Read tool before describing it. Remove last time's screenshots that this check didn't replace.
 
 ### The layout test
 The layout is the root component's sketches. An occurrence is tied when any of these holds. Repeat the test until nothing changes, because a part can be tied through another part. The reference code is `tied_occurrences()` in the repo's `tests/fusion/common.py`.

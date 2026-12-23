@@ -17,16 +17,19 @@ flowchart TD
   design --> layout["Layout sketch"]
   design --> parts["Parts"]
   design --> hardware["Hardware"]
+  design --> reference["Reference shapes"]
   params -. set .-> layout
   layout -. places .-> parts
 ```
+
+Reference shapes are things the piece is built around but you don't make, such as the sofa a base sits under. They are components named "Reference: ...", see-through and tied to the layout like a part, so they move when the sizes change. The parts list and the size limits leave them out.
 
 ## Build order
 In Fusion's timeline, every step depends only on earlier ones:
 
 ```mermaid
 flowchart TD
-  params["Parameters"] --> layout["Layout"] --> parts["Parts"] --> copies["Copies"] --> hardware["Hardware"]
+  params["Parameters"] --> layout["Layout"] --> parts["Parts"] --> copies["Copies"] --> hardware["Hardware"] --> reference["Reference shapes"]
 ```
 
 ## Sketches
