@@ -25,7 +25,8 @@ A draft model, still unsaved. Once you've saved it, it's your design model: the 
   - the model rebuilt without errors;
   - every sketch is fully constrained;
   - every part is tied to the layout;
-  - the piece fits your size limits.
+  - the piece fits your size limits;
+  - each demand in your brief holds.
 - Writes each check to `prototype/<model name>-check.md`, with the screenshots it looked at beside it, replacing the last one. If your project uses git, its history shows how each change checked out.
 
 ## How your model handles changes

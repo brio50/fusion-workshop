@@ -29,9 +29,12 @@ What the first release must do. A release is checked against this list; anything
 - **R14** Changes only the project's draft model or design model.
 
 ## Check
-- **R15** After every change to the design model, and before a draft model becomes the design model, Claude checks for rebuild errors, sketches that aren't fully constrained, parts not tied to the layout, and a piece that exceeds its size limits, and reports any it finds. Each check of the design model is written to `prototype/<model name>-check.md`, with the screenshots Claude looked at.
+- **R15** After every change to the design model, and before a draft model becomes the design model, Claude checks for rebuild errors, sketches that aren't fully constrained, parts not tied to the layout, a piece that exceeds its size limits, and demands in the brief (R19) that don't hold, and reports any it finds. Each check of the design model is written to `prototype/<model name>-check.md`, with the screenshots Claude looked at.
 
 ## Production
 - **R16** `/fusion-workshop:production` writes a parts list to `production/<model name>-parts.csv`, measured from the saved design model: each part's name, count and finished size (thickness × width × length, the length along the grain), plus hardware counts. Inch sizes are fractions (3/4, 1-1/2); metric sizes are millimetres. Hardware is the components named "Hardware: ...". Components named "Reference: ..." are left out. The length is the direction the board was extruded.
 - **R17** The parts list names the Fusion version it was made from.
 - **R18** If the model fails the check (R15), the parts list is written only if the user says so, and it starts with what failed.
+
+## The brief
+- **R19** The Concept stage works from `concept/brief.md`, with three headings: Intent, Requirements (demands, wishes and unknowns, each with a source) and Design (the drivers). With no brief, Claude offers to write it with the user by asking questions.

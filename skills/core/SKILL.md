@@ -85,7 +85,7 @@ Spec: `docs/workflow/`. Three stages, each with a command: Concept (`concept`), 
 
 ### The project folder
 One folder per stage, in the user's project folder, the folder Claude Code runs in (spec: `docs/workflow/index.md`, "Where things live"):
-- `concept/`: everything the concept comes from: sketches, photos, AI art, product specs, measurements. The user puts it there; read it all.
+- `concept/`: everything the concept comes from: the brief (`brief.md`: Intent, Requirements, Design; R19), sketches, photos, AI art, product specs, measurements. Read the brief first, then the rest.
 - `prototype/`: the latest check of the design model and its screenshots (see [Writing the check](#writing-the-check)).
 - `production/`: the parts list.
 
@@ -204,6 +204,7 @@ Spec: R15. Run it after every change to the design model, and before a draft mod
 - **Constraints:** report every sketch in every component that isn't fully constrained (R7).
 - **Layout:** report every occurrence not tied to the layout, meaning one placed at fixed coordinates (R8). See [The layout test](#the-layout-test).
 - **Size limits:** the bounding box of every occurrence except `Reference:` components must sit inside the user's size limit parameters.
+- **Demands:** each demand in `concept/brief.md` (R19), by its number: PASS or FAIL, measured from the model, or NOT CHECKED with the reason (for example, it depends on an unknown). Never mark one as passed from memory.
 - **Screenshots:** take them from the directions that show the change, and look at them. They aren't part of R15, but "report only what was checked" applies.
 
 Report what failed and what wasn't checked. Report nothing as passed that wasn't run.
