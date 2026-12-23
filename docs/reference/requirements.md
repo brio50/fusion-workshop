@@ -37,4 +37,4 @@ What the first release must do. A release is checked against this list; anything
 - **R18** If the model fails the check (R15), the parts list is written only if the user says so, and it starts with what failed.
 
 ## The brief
-- **R19** The Concept stage works from `concept/brief.md`, with three headings: Intent, Requirements (one table of requirements R-# and objectives O-#, each with a source, then the unknowns) and Design (the drivers). With no brief, Claude offers to write it with the user by asking questions.
+- **R19** The Concept stage works from `concept/brief.md`, with three headings: Intent, Requirements (one table of requirements R-# ("shall") and objectives O-# ("should"), then the unknowns) and Design (the drivers). With no brief, Claude offers to write it with the user by asking questions.

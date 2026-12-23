@@ -23,7 +23,7 @@ An idea.
 | Heading | What goes under it |
 |---|---|
 | **Intent** | What the piece is for, in a sentence or two. The pictures, shown with `![what it shows](file.jpg)`: your sketches, AI art, drawings of what it fits. What you took from each picture and what you didn't. |
-| **Requirements** | One table: **requirements** (R-1, R-2, …), what must hold, such as "4\" from the floor to the sofa", and **objectives** (O-1, O-2, …), what you'd like where possible. Give each its source: **Customer** (what the piece must do or look like), **Designer** (a choice made to meet that) or **Derived** (fixed by something the piece fits, or by another row: name it). Then the **unknowns**: what is still to measure. |
+| **Requirements** | One table: **requirements** (R-1, R-2, …) say what the piece **shall** do, such as "The base shall hold the sofa 4\" above the floor"; **objectives** (O-1, O-2, …) say what it **should** do, where possible. Then the **unknowns**: what is still to measure. |
 | **Design** | The drivers: the handful of main sizes that become Fusion parameters, with their values. The parts and any reference shapes, if you know them. |
 
 The numbers let checks and changes name them.
