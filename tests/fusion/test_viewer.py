@@ -82,7 +82,7 @@ def main():
     back = json.loads(blob)
     results.append((back['parts'] == data['parts'] and back['model'] == 'Test </script> & co',
                     'page data reads back unchanged | bytes=%d | bodies=%d | triangles=%d' % (size, bodies, triangles)))
-    results.append(('<title>Test &lt;/script&gt; &amp; co: 3D view</title>' in text, 'title escaped in the page'))
+    results.append(('<title>Test &lt;/script&gt; &amp; co</title>' in text, 'title escaped in the page'))
 
     # main() finds the model by its saved file's name among the open documents, never by which one is active.
     # The scratch design is active and unsaved, so neither its tab name nor a name that isn't open may be drawn.

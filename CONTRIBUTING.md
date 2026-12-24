@@ -9,6 +9,15 @@ The one dependency is [Docker Desktop](https://www.docker.com/products/docker-de
 
 In VS Code, start Docker, then run **Terminal → Run Task… → Preview docs** and open http://localhost:4000/fusion-workshop/. It builds with GitHub's own Pages builder, so the result matches the published site. The build's "Failed to open TCP connection" warnings are expected: the local build doesn't contact GitHub. The commands are in [.vscode/tasks.json](.vscode/tasks.json).
 
+## Lint the code
+
+Every pull request into `main` runs [.github/workflows/lint.yml](.github/workflows/lint.yml): [ruff](https://docs.astral.sh/ruff/) checks the Python and [ESLint](https://eslint.org/) the JavaScript in `skills/`, with the rules in [eslint.config.mjs](eslint.config.mjs). To run the same checks before pushing, with [uv](https://docs.astral.sh/uv/) and [Node](https://nodejs.org/) installed:
+
+```sh
+uvx ruff@0.17.8 check skills/
+npx eslint@10.17.0 skills/
+```
+
 ## Test the skills in Fusion
 [`tests/fusion/`](tests/fusion/) holds tests for the Fusion facts the skills rely on: reading a model's units and the Fusion version, rounding, measuring a board along its grain, telling whether a part is tied to the layout, writing the parts list, the 3D view of a model, and materials. They run inside Fusion, in Fusion's own Python, through the Fusion MCP Server, so they need nothing beyond Fusion with the server turned on (Preferences → General → API → "Fusion MCP Server").
 

@@ -10,6 +10,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Pull requests check that the docs build (`pages.yml`).
+- Pull requests lint the plugin's Python with ruff and its JavaScript with ESLint (`lint.yml`, `eslint.config.mjs`).
+
+### Changed
+
+- A redesigned 3D view: a header bar, separate panels for components, view and display, and buttons and arrow keys to move it without a mouse (`viewer.html`, `viewer.js`).
+- Each component in the 3D view can be shown or hidden, and the colour key is gone (`viewer.js`).
+- The 3D view's styles and script are their own files, put inline when the page is written (`viewer.css`, `viewer.js`, `viewer.py`).
 
 ## [0.1.0] - 2026-12-24
 

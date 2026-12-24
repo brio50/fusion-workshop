@@ -24,9 +24,10 @@ fusion-workshop is a Claude Code plugin for designing woodworking projects in Au
 - `.claude-plugin/marketplace.json`: a marketplace, also named `fusion-workshop`, listing this repo (`source: "./"`) as its one plugin.
 - `.mcp.json`: declares `autodesk-fusion` at `${FUSION_MCP_URL:-http://127.0.0.1:27182/mcp}`.
 - `skills/core/SKILL.md`: the rules for any Fusion work. `skills/concept/`, `skills/prototype/` and `skills/production/`: the three commands, each building on `core`.
-- `skills/core/viewer.py`: writes the 3D view, `prototype/<model name>-3d.html`, from inside Fusion (standard library only). It is loaded with `exec` and `__file__` set, so it finds `skills/core/viewer.html`, a plain WebGL page whose placeholders (`__TITLE__`, `__INFO__`, `__MESH__`) are filled by `str.replace`. No templating engine. Screenshots go in `prototype/` only if the view fails.
+- `skills/core/viewer.py`: writes the 3D view, `prototype/<model name>-3d.html`, from inside Fusion (standard library only). It is loaded with `exec` and `__file__` set, so it finds the page beside it: `viewer.html` (layout), `viewer.css` (styles) and `viewer.js` (the plain WebGL viewer). It puts the CSS and JS inline and fills the placeholders (`__TITLE__`, `__INFO__`, `__MESH__`) with `str.replace`, so the page written is one offline file. No templating engine, no framework. Screenshots go in `prototype/` only if the view fails.
 - `tests/fusion/`: tests run inside Fusion through the MCP server, one file per step. `common.py` holds the reference code for the layout test, the grain read, rounding and the parts list; keep the skills in step with it.
 - `.github/workflows/pages.yml`: builds `docs/` on every push and pull request to `main`, and deploys it on a push to `main`.
+- `.github/workflows/lint.yml`: on every pull request, ruff checks the Python and ESLint the JavaScript in `skills/`, with the rules in `eslint.config.mjs`. `tests/fusion/` isn't linted: ruff can't follow its `exec` loading.
 - `../fusion-workshop-sofa-base` (GitHub `brio50/fusion-workshop-sofa-base`): the first example project. It installs this plugin from the GitHub marketplace, so a change reaches it once it is merged to `main`.
 
 ### Owner decisions
@@ -80,7 +81,7 @@ Third person in the files people read (README, docs, CONTRIBUTING, CHANGELOG): t
 
 ### Before reporting a change
 
-1. A plugin or skill change: `claude plugin validate .` must pass.
+1. A plugin or skill change: `claude plugin validate .` must pass. A change to Python or JavaScript in `skills/`: `uvx ruff@0.17.8 check skills/` and `npx eslint@10.17.0 skills/` must pass, as the pull request check runs them.
 2. A change to a skill's Fusion facts, the layout test, the grain read, rounding or the parts list: run the matching tests in `tests/fusion/` (see `CONTRIBUTING.md`) and report their PASS and FAIL lines. After a Fusion update, rerun them all, `diff -r` the new results folder against the last, and update the version in the core skill's "The Fusion version".
 3. A docs change: run the docs preview and look at the changed pages. Tables must render as tables and diagrams as diagrams.
 4. Add a line to `CHANGELOG.md`, and bump `plugin.json`'s version with each release.
@@ -94,7 +95,7 @@ Third person in the files people read (README, docs, CONTRIBUTING, CHANGELOG): t
 
 ### Dependencies
 
-Using the plugin needs Fusion and Claude Code (Git optional). Working on the repo adds only Docker (docs preview) and draw.io Desktop (Home diagram): no Python, scripts or devcontainer. `tests/fusion/` runs inside Fusion and installs nothing.
+Using the plugin needs Fusion and Claude Code (Git optional). Working on the repo adds only Docker (docs preview) and draw.io Desktop (Home diagram): no Python, scripts or devcontainer. The lint runs on GitHub; running it locally first is optional and needs uv and Node. `tests/fusion/` runs inside Fusion and installs nothing.
 
 ### Sources
 

@@ -3,10 +3,12 @@
 Runs inside Fusion, in Fusion's own Python, with the standard library only (see SKILL.md, "Writing the check").
 It reads the visible bodies of the named design model as triangle meshes and edges, and writes them into a page
 with a small WebGL viewer: turn, zoom and pan; Iso, Front, Side, Top and Bottom views; shaded, shaded with
-edges, hidden line and wireframe; perspective or orthographic; reference shapes see-through, and switchable.
+edges, hidden line and wireframe; perspective or orthographic; each component shown or hidden, reference
+shapes see-through.
 
-The page itself is viewer.html, beside this file. Load this file with exec, setting __file__ to its path so it finds
-viewer.html, then call main() with the project's prototype folder, as an absolute path, and the design
+The page is viewer.html, beside this file, with its styles in viewer.css and its script in viewer.js; the page
+written puts both inline, so it is one file. Load this file with exec, setting __file__ to its path so it finds
+them, then call main() with the project's prototype folder, as an absolute path, and the design
 model's name (doc.dataFile.name). It finds that model among the open documents, so it needn't be the active one:
 
     def run(_context: str):
@@ -18,6 +20,7 @@ model's name (doc.dataFile.name). It finds that model among the open documents, 
 It changes nothing in the design, so run it with readOnly: true.
 """
 import html
+import itertools
 import json
 import os
 
@@ -32,9 +35,10 @@ DEFAULT = {'part': (0.70, 0.55, 0.38), 'hardware': (0.60, 0.63, 0.65), 'referenc
 # Appearance properties that hold a flat colour, in the order they are tried. Seen in Fusion 2707.1.38:
 # "Leather - Green" has opaque_albedo, "Steel - Satin" has metal_f0, "Walnut" has neither.
 COLOUR_PROPS = ('opaque_albedo', 'metal_f0', 'generic_diffuse', 'transparent_color')
-# The page: HTML, CSS and the WebGL viewer, with __TITLE__, __INFO__ and __MESH__ filled in by page_of().
-# __file__ is this file's path: the caller sets it when it loads this file with exec, as the docstring shows.
-PAGE = os.path.join(os.path.dirname(__file__), 'viewer.html')
+# The page, its styles and its WebGL viewer. page_of() puts the last two inline and fills in __TITLE__, __INFO__
+# and __MESH__. __file__ is this file's path: the caller sets it when it loads this file with exec.
+HERE = os.path.dirname(__file__)
+PAGE, STYLES, SCRIPT = (os.path.join(HERE, 'viewer.' + ext) for ext in ('html', 'css', 'js'))
 SCALE = {adsk.fusion.DistanceUnits.InchDistanceUnits: (1 / 2.54, 'inches'),
          adsk.fusion.DistanceUnits.MillimeterDistanceUnits: (10.0, 'millimetres')}
 
@@ -80,8 +84,8 @@ def mesh_of(body, scale):
         ok, t0, t1 = e.evaluator.getParameterExtents()
         ok2, pts = e.evaluator.getStrokes(t0, t1, 0.01)
         if not (ok and ok2):
-            raise Exception('could not read an edge of ' + body.name)
-        for a, b in zip(pts, pts[1:]):
+            raise RuntimeError('could not read an edge of ' + body.name)
+        for a, b in itertools.pairwise(pts):
             edges += [round(v * scale, 4) for v in (a.x, a.y, a.z, b.x, b.y, b.z)]
     return pos, nrm, idx, edges
 
@@ -117,10 +121,13 @@ def model_data(design, title, version, fusion):
 def page_of(data):
     """The HTML page, the data embedded in it."""
     blob = json.dumps(data, separators=(',', ':')).replace('</', '<\\/')
-    with open(PAGE, encoding='utf-8') as f:
-        page = f.read()
-    return (page.replace('__TITLE__', html.escape(data['model'] + ': 3D view'))
-            .replace('__INFO__', html.escape('Version %s · Fusion %s · %s' % (data['version'], data['fusion'], data['units'])))
+    def read(path):
+        with open(path, encoding='utf-8') as f:
+            return f.read()
+    page = (read(PAGE).replace('<link rel="stylesheet" href="viewer.css">', '<style>\n' + read(STYLES) + '</style>')
+            .replace('<script src="viewer.js"></script>', '<script>\n' + read(SCRIPT) + '</script>'))
+    return (page.replace('__TITLE__', html.escape(data['model']))
+            .replace('__INFO__', html.escape(f"Version {data['version']} · Fusion {data['fusion']} · {data['units']}"))
             .replace('__MESH__', blob))
 
 
@@ -140,12 +147,12 @@ def find_model(app, model):
         if doc.dataFile is not None and doc.dataFile.name == model:
             found.append(doc)
     if not found:
-        raise Exception('no saved model named %r is open: open it in Fusion, or save it first' % model)
+        raise LookupError(f'no saved model named {model!r} is open: open it in Fusion, or save it first')
     if len(found) > 1:
-        raise Exception('%d open documents are named %r: ask the user which one' % (len(found), model))
+        raise LookupError(f'{len(found)} open documents are named {model!r}: ask the user which one')
     fd = adsk.fusion.FusionDocument.cast(found[0])
     if fd is None:
-        raise Exception('%r is not a Fusion design' % model)
+        raise TypeError(f'{model!r} is not a Fusion design')
     return found[0], fd
 
 
@@ -156,5 +163,4 @@ def main(folder, model):
     name = doc.dataFile.name
     path = os.path.join(folder, name + '-3d.html')
     size, bodies, triangles = write(fd.design, path, name, doc.dataFile.versionNumber, app.version)
-    print('viewer | %s | bytes=%d | bodies=%d | triangles=%d | modified=%s'
-          % (path, size, bodies, triangles, doc.isModified))
+    print(f'viewer | {path} | bytes={size} | bodies={bodies} | triangles={triangles} | modified={doc.isModified}')

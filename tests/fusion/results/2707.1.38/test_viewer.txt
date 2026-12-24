@@ -9,6 +9,6 @@ PASS | millimetres | bodies and kinds | [('Cushion', ('reference', 1)), ('Drawer
 PASS | millimetres | positions match Fusion bounding boxes | worst=0.0311 | tolerance=0.2500
 PASS | millimetres | triangles, normals and edges well formed
 PASS | name not open | refused | no saved model named 'fusion_workshop_no_such_model' is open: open it in Fusion, or save it first
-PASS | page data reads back unchanged | bytes=37787 | bodies=11 | triangles=336
+PASS | page data reads back unchanged | bytes=45969 | bodies=11 | triangles=336
 PASS | title escaped in the page
 summary | passed=12 | failed=0
