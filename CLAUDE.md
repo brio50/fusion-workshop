@@ -27,7 +27,7 @@ fusion-workshop is a Claude Code plugin for designing woodworking projects in Au
 - `skills/core/viewer.py`: writes the 3D view, `prototype/<model name>-3d.html`, from inside Fusion (standard library only). It is loaded with `exec` and `__file__` set, so it finds `skills/core/viewer.html`, a plain WebGL page whose placeholders (`__TITLE__`, `__INFO__`, `__MESH__`) are filled by `str.replace`. No templating engine. Screenshots go in `prototype/` only if the view fails.
 - `tests/fusion/`: tests run inside Fusion through the MCP server, one file per step. `common.py` holds the reference code for the layout test, the grain read, rounding and the parts list; keep the skills in step with it.
 - `.github/workflows/pages.yml`: builds `docs/` on every push and pull request to `main`, and deploys it on a push to `main`.
-- `../fusion-workshop-sofa-base` (GitHub `brio50/fusion-workshop-sofa-base`): the first example project. It installs this plugin from a local marketplace, so a change here reaches it.
+- `../fusion-workshop-sofa-base` (GitHub `brio50/fusion-workshop-sofa-base`): the first example project. It installs this plugin from the GitHub marketplace, so a change reaches it once it is merged to `main`.
 
 ### Owner decisions
 
