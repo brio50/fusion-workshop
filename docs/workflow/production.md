@@ -22,7 +22,7 @@ Writes a parts list to `production/<model name>-parts.csv`, measured from your d
 
 Reference shapes, the components named "Reference: ...", are left out.
 
-Sizes are in the model's units, rounded by the `rounding` setting (see [Setup](../setup.md#units-and-rounding)). Inch sizes are shop fractions, such as 3/4 and 1-1/2; metric sizes are millimetres. The list names the Fusion version it was made from.
+Sizes are in the model's units, rounded up by the `rounding` setting (see [Setup](../setup.md#units-and-rounding)). Inch sizes are shop fractions, such as 3/4 and 1-1/2; metric sizes are millimetres. The list names the Fusion version it was made from.
 
 If your model fails its check, Claude shows what failed and writes the list only if you say so. The list then starts with what failed.
 

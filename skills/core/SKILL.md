@@ -119,7 +119,7 @@ One folder per stage, in the user's project folder, the folder Claude Code runs 
 | `standard` | 1/16" | 1 mm |
 | `fine` | 1/32" | 0.5 mm |
 
-- Round to the nearest step, a size exactly halfway rounding up: with `standard`, 0.03125" (1/32") becomes 1/16", and 0.5 mm becomes 1 mm. Never round every size up: that makes every part oversize. The reference code is `shop_size()` in `tests/fusion/common.py`, checked by `test_rounding.py` (21 cases) **[observed 2026-12-23]**.
+- **Round up** to the next step, never down (owner's decision, 2026-12-23): with `standard`, 3.53" becomes 3-9/16" and 19.05 mm becomes 20 mm. A size already on a step stays; one within 1/10000 of a step counts as on it, so float noise doesn't add a step. The reference code is `shop_size()` in `tests/fusion/common.py`, checked by `test_rounding.py`.
 - Round the sizes Claude enters and the sizes it reports, the parts list included. A size derived from other sizes stays an exact expression in Fusion and is rounded only when shown, so the sizes stay linked.
 
 ### The model

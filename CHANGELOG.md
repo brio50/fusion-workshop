@@ -23,7 +23,7 @@ The first release will be 0.1.0.
   - How a model is organised: a Parametric design with Hybrid intent, main sizes as user parameters, fully constrained sketches, one component per part, copies by joints, rows by patterns, hardware (`Hardware: ...`) and see-through reference shapes (`Reference: ...`), and the timeline order.
   - Script conventions, and the check after every change and before a draft model becomes the design model: rebuild errors, constraints, layout, size limits, the brief's requirements, and screenshots. Each check of a design model is written to `prototype/<model name>-check.md`, with its screenshots.
 - **The three commands,** each a skill that builds on `core`: `/fusion-workshop:concept` works from the project's brief (`concept/brief.md`: intent, requirements, design), writing it with the user by asking questions if there is none, then drafts and rebuilds the draft model; `/fusion-workshop:prototype` moves it to the design model once it passes the check and the user saves it, then changes it step by step; `/fusion-workshop:production` writes the parts list to `production/<model name>-parts.csv`. Claude can run any of them itself.
-- **The `rounding` setting:** a plugin option, `standard` (default) or `fine`. Sizes round to the nearest step, halfway up.
+- **The `rounding` setting:** a plugin option, `standard` (default) or `fine`. Sizes round up to the next step.
 - **Fusion tests** in `tests/fusion/`, run inside Fusion through the server: units, rounding, the grain read, the layout test and the parts list.
 - **Docs:** the user-facing specification in `docs/`, published as the plugin's homepage.
 

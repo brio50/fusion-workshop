@@ -36,6 +36,6 @@ Units come from each model, so they can differ by project. Rounding is a plugin 
 | `standard` (default) | 1/16" | 1 mm |
 | `fine` | 1/32" | 0.5 mm |
 
-Claude reads the model's units and uses the matching column: with `standard`, an inch model rounds to 1/16" and a metric model to 1 mm. The sizes Claude enters and the sizes it reports, the parts list included, are rounded. A size your model works out from other sizes, such as a leg spacing that follows from the width, stays exact in Fusion and is rounded only when shown, so the sizes stay linked.
+Claude reads the model's units and uses the matching column: with `standard`, an inch model rounds up to the next 1/16" and a metric model to the next 1 mm. Sizes always round up, never down: 3.53" becomes 3-9/16". A size already on a step, such as 3/4", stays. The sizes Claude enters and the sizes it reports, the parts list included, are rounded. A size your model works out from other sizes, such as a leg spacing that follows from the width, stays exact in Fusion and is rounded only when shown, so the sizes stay linked.
 
 Next: [Workflow](workflow/index.md).

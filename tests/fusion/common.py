@@ -272,22 +272,26 @@ def measure_board(comp, body):
 
 # ---------- the parts list ----------
 
+SNAP = 1e-4  # in steps: 1/10000 of a step
+
+
 def shop_size(inches, units, rounding):
-    """A size written the shop way, rounded to the plugin's rounding setting.
+    """A size written the shop way, rounded up to the plugin's rounding setting.
 
     units: 'in' gives fractions with a dash ('3/4', '1-1/2', '18'); 'mm' gives millimetres ('19', '18.5').
-    rounding: 'fine' rounds to 1/32" or 0.5 mm; anything else, an unreplaced placeholder included,
-    counts as 'standard': 1/16" or 1 mm. A size exactly halfway between two steps rounds up.
+    rounding: 'fine' rounds up to the next 1/32" or 0.5 mm; anything else, an unreplaced placeholder
+    included, counts as 'standard': the next 1/16" or 1 mm. A size already on a step stays; within
+    SNAP of a step counts as on it, so float noise (0.7500000001") doesn't add a step.
     """
     import math
     fine = rounding == 'fine'
     if units == 'mm':
         step = 0.5 if fine else 1.0
-        n = math.floor(inches * 25.4 / step + 0.5 + 1e-9)
+        n = math.ceil(inches * 25.4 / step - SNAP)
         return '%d' % (n * step) if n * step == int(n * step) else '%.1f' % (n * step)
     from fractions import Fraction
     den = 32 if fine else 16
-    n = math.floor(inches * den + 0.5 + 1e-9)
+    n = math.ceil(inches * den - SNAP)
     whole, rest = divmod(n, den)
     if rest == 0:
         return str(whole)

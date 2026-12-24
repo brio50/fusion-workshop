@@ -47,7 +47,7 @@ The other files:
   - Claude may run `/fusion-workshop:prototype` itself (not user-only); the gate holds because only the user saves.
   - The parts list (owner, 2026-12-22): `production/<model name>-parts.csv`, columns `kind`, `name`, `count`, `thickness`, `width`, `length`, `units`. Inch sizes are fractions with a dash, such as `3/4` and `1-1/2`, never decimals; metric sizes are millimetres. The length is the direction the board was extruded; with no readable extrusion, Claude asks instead of guessing. Hardware is the components named `Hardware: ...`. Reference shapes, the components named `Reference: ...` (owner, 2026-12-22), are see-through, tied to the layout, and left out of the parts list and the size limits. A failing check: the list is written only if the user says so, and starts with `check` rows naming what failed (R-18). A final `source` row gives the Fusion version (R-17).
   - Fusion is the only record of the design: no `design.toml`, `params.toml` or `stock.toml`, no pull or push.
-  - Units come from each Fusion design. Rounding is one plugin `userConfig` setting, `rounding`: `standard` (1/16" or 1 mm) or `fine` (1/32" or 0.5 mm). It can't be per project, because Claude Code keeps plugin settings in user or managed settings only.
+  - Units come from each Fusion design. Rounding is one plugin `userConfig` setting, `rounding`: `standard` (1/16" or 1 mm) or `fine` (1/32" or 0.5 mm). Sizes round up to the next step, never down (owner, 2026-12-23). It can't be per project, because Claude Code keeps plugin settings in user or managed settings only.
   - Dropped: joinery, species, stock, cut lists, milling sizes, assembly, a limit on the number of parameters, and per-value source notes. Dropped on 2026-12-22: mirrored parts (handed parts are two components, each jointed to the layout) and chamfers or roundovers made by Claude.
 - Use only what just-the-docs offers natively. No `_includes/`, custom CSS or JS, toggles or icons unless the owner asks. Images go in `docs/assets/images/`, the theme's own convention (just-the-docs v0.12.0 keeps its images there).
   - Navigation is front matter: `title`, `parent` and `nav_order`; each section's `index.md` is its parent page.
@@ -79,7 +79,7 @@ The other files:
   - `Application.version` returned `2707.1.38`.
   - The grain read passed all 10 cases in `tests/fusion/test_grain_*.py`. A board sketched on its face reads with the extrusion as its length, as the docs say.
   - The layout test passed all 25 checks in `tests/fusion/test_layout_*.py`, checked against which parts really moved with the layout. As-built joints and rigid groups don't make a part follow, so they don't count as ties. Mirrored copies have no API link to their source, so a mirrored copy is reported as not tied.
-- Checked on 2026-12-23 in the same Fusion: rounding passed 21 of 21 cases (`test_rounding.py`), and the parts list 8 of 8 (`test_parts_*.py`): inches and millimetres, `standard` and `fine`, halfway rounding up.
+- Checked on 2026-12-23 in the same Fusion: rounding passed 24 of 24 cases (`test_rounding.py`), and the parts list 8 of 8 (`test_parts_*.py`): inches and millimetres, `standard` and `fine`, rounding up.
   - `${user_config.rounding}` is substituted into skill text, in the plugin installed from its marketplace too, when a value is saved. With none saved it is left unreplaced, and `claude plugin install` saves none ("1 userConfig option not yet set").
 - Not yet tested: installing the plugin from GitHub, and the Pages workflow on GitHub.
 

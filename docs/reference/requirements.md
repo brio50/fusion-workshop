@@ -13,7 +13,7 @@ What the first release must do: the plugin's own requirements, not those in a pr
 | R-1 | The plugin shall work with a Personal Fusion licence, using no feature that licence lacks. | All tests ran on a Personal licence |
 | R-2 | The plugin shall need nothing installed besides Fusion and Claude Code; git is optional. | None yet |
 | R-3 | Claude shall stop with plain instructions when Fusion isn't ready. | None yet |
-| R-4 | Claude shall use each model's own units, and round the sizes it enters and reports, the parts list included, to the `rounding` setting for those units. Sizes the model works out from others shall stay exact in Fusion. | `test_units`: the units read. `test_rounding`: rounding |
+| R-4 | Claude shall use each model's own units, and round the sizes it enters and reports, the parts list included, up to the next step of the `rounding` setting for those units. Sizes the model works out from others shall stay exact in Fusion. | `test_units`: the units read. `test_rounding`: rounding |
 | R-5 | A project shall be one Fusion design, with one component per part. Shapes the piece is built around but isn't made of shall be components named "Reference: ...": see-through, tied to the layout, and left out of the parts list and the size limits. | `test_parts_*`: reference shapes left out |
 | R-6 | The main sizes and the size limits shall be Fusion user parameters; every other size shall be a formula of them or a fixed value. | None yet |
 | R-7 | Every sketch shall be fully constrained. | `test_layout_*`: one unconstrained sketch, reported |
