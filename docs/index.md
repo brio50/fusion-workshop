@@ -26,4 +26,4 @@ What the designer does and what Claude does at each phase: [Concept](workflow/co
 The first step is [Setup](setup.md).
 
 ## Example
-[fusion-workshop-sofa-base](https://github.com/brio50/fusion-workshop-sofa-base): a walnut leg base for an 86" sofa.
+[fusion-workshop-sofa-base](https://github.com/brio50/fusion-workshop-sofa-base): a walnut leg base for an 86" sofa. Its [3D view](https://brio50.github.io/fusion-workshop-sofa-base/prototype/reid-sofa-base-3d.html) opens live in the browser.
