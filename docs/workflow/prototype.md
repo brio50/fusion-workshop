@@ -12,7 +12,7 @@ The designer runs `/fusion-workshop:prototype` once the draft model is right, or
 A draft model, still unsaved. Once saved, it's the design model: the one Claude changes carefully.
 
 ## The designer does
-- Saves it in Fusion when Claude asks. It's now the design model, version 1.
+- Saves it in Fusion when Claude asks, under the name Claude suggests or another. It's now the design model, version 1.
 - Asks for changes, such as "add a stretcher" or "add a shelf", or changes a size directly in Fusion (Modify → Change Parameters).
 - Saves in Fusion after each change worth keeping.
 
@@ -27,13 +27,13 @@ A draft model, still unsaved. Once saved, it's the design model: the one Claude 
   - every part is tied to the layout;
   - the piece fits its size limits;
   - each requirement in the brief holds.
-- Writes each check to `prototype/<model name>-check.md`, replacing the last one, with a 3D view of the model beside it, `prototype/<model name>-3d.html`. It opens in any web browser, offline, and can be turned, zoomed and panned, set to a standard view, and switched between shaded, hidden line and wireframe, and between perspective and orthographic. If the 3D view can't be written, Claude says why and puts the screenshots it looked at there instead. If the project uses git, its history shows how each change checked out.
+- Writes each check to `prototype/<model name>-check.md`, replacing the last one, with a 3D view of the model beside it, `prototype/<model name>-3d.html`. It opens in any web browser, offline, and can be turned, zoomed and panned, set to a standard view, and switched between shaded, hidden line and wireframe, and between perspective and orthographic. The check also says where to change the sizes. If the 3D view can't be written, Claude says why and puts the screenshots it looked at there instead. If the project uses git, its history shows how each change checked out.
 
 ## How a model handles changes
 - **Parameters:** the main sizes are Fusion parameters. Every other size is a formula of them, such as `width - 2 * inset`, or a fixed detail such as a 1/2" overhang. Change a parameter and everything follows.
 - **Repeated parts:** four identical legs are one part used four times, so a change to one changes all four, and the parts list says "Leg ×4".
 - **The layout:** every part is tied to the layout, so it moves when the sizes change.
-- **Hardware:** screws, inserts and brackets are components named "Hardware: ...", such as "Hardware: 1/4-20 insert", so the parts list counts them.
+- **Hardware:** screws, inserts and brackets are components named "Hardware: ...", such as "Hardware: 1/4-20 insert", so the parts list counts them. They are left out of the size limits, so a bolt can reach into what it holds.
 - **Reference shapes:** things the piece is built around but that aren't part of it, such as the sofa a base sits under, are components named "Reference: ...", such as "Reference: Sofa". They are see-through, tied to the layout like any part, and left out of the parts list and the size limits.
 
 Edits made directly in Fusion should keep sketches fully constrained and parts tied to the layout; Claude's check reports any that aren't. The details are in [Model rules](../reference/model-rules.md).

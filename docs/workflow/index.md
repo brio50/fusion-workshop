@@ -5,9 +5,9 @@ nav_order: 3
 
 # Workflow
 
-Three stages, shown on [Home](../index.md). Each stage has a command, but asking in plain words works too.
+Three phases, shown on [Home](../index.md). Each phase has a command, but asking in plain words works too.
 
-Each stage's output is the next stage's input.
+Each phase's output is the next phase's input. In every phase, Claude asks one question at a time and keeps its reports short.
 
 |  | [Concept](concept.md) | [Prototype](prototype.md) | [Production](production.md) |
 |---|---|---|---|
@@ -19,7 +19,7 @@ Each stage's output is the next stage's input.
 
 ## Where things live
 - **Fusion** holds the model: its parts, its parameters and its units.
-- **The project folder** has one folder per stage:
+- **The project folder** has one folder per phase:
   - `concept/`: everything the concept comes from, such as sketches, photos, AI art, product specs and the designer's measurements;
   - `prototype/`: the latest check of the design model, with a 3D view that opens in a web browser (or, if that can't be written, the screenshots Claude looked at);
   - `production/`: the parts list, as a CSV file.

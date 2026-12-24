@@ -30,7 +30,7 @@ Until the plugin is published, add the marketplace from a local clone instead: `
 ## Units and rounding
 Units come from each model, so they can differ by project. Rounding is a plugin setting, so it applies to all of the designer's projects: Claude Code keeps plugin settings per user, not per project.
 
-- **Units:** inches or millimetres, from the model's own setting (Document Settings → Units in Fusion's browser). Set them before saving the draft model as the design model, in the [Prototype](workflow/prototype.md) stage.
+- **Units:** inches or millimetres, from the model's own setting (Document Settings → Units in Fusion's browser). Set them before saving the draft model as the design model, in the [Prototype](workflow/prototype.md) phase.
 - **Rounding:** the plugin's `rounding` setting. It is `standard` until changed: run `/config` in Claude Code, or add `--config rounding=fine` (or `coarse`) to the install command.
 
 | `rounding` | Inches | Millimetres |

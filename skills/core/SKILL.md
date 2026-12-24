@@ -1,6 +1,6 @@
 ---
 name: core
-description: Rules for any work in Autodesk Fusion through Autodesk's Fusion MCP Server (the autodesk-fusion server). Covers document safety, connection checks, the stages and the draft and design models, units and rounding, how a model is organised (main sizes as user parameters, fully constrained sketches, one component per part, joints and patterns, hardware and reference shapes), the project folder, script conventions, checks and the check file, and Fusion API facts and pitfalls. Read it before any Fusion work and before following any other fusion-workshop skill.
+description: Rules for any work in Autodesk Fusion through Autodesk's Fusion MCP Server (the autodesk-fusion server). Covers document safety, connection checks, the phases and the draft and design models, units and rounding, how a model is organised (main sizes as user parameters, fully constrained sketches, one component per part, joints and patterns, hardware and reference shapes), the project folder, script conventions, checks and the check file, and Fusion API facts and pitfalls. Read it before any Fusion work and before following any other fusion-workshop skill.
 ---
 
 # Working in Fusion
@@ -24,6 +24,10 @@ Fusion showed a Personal licence (`licensing`: `licenseTypeSummary` Personal, us
 - Never close one with unsaved changes without the user's explicit OK.
 - Never open a document unless the user asks.
 - Never use `purchase` or `editImage`: `editImage` spends the user's monthly AI allowance **[tools]**.
+
+### One question at a time
+- Ask one question at a time and wait for the answer.
+- Keep reports short: the result first, and offer the details rather than pasting them all. A designer in the 2026-12-23 run asked for this ("please go slowly, ask one question at a time").
 
 ### Report only what was checked
 - Read the whole script output.
@@ -79,12 +83,12 @@ The tool list can change between Fusion versions. If a call is rejected, read th
 ### Output quirk
 Lines that began or ended with a quote came back mangled **[observed 2026-12-19]**. Print plain `key=value | key=value` lines.
 
-## Stages and models
+## Phases and models
 
-Spec: `docs/workflow/`. Three stages, each with a command: Concept (`concept`), Prototype (`prototype`) and Production (`production`). Their outputs are the draft model (unsaved), the design model (saved) and the parts list. Say "model" to the user, not "design", except for Fusion's own names.
+Spec: `docs/workflow/`. Three phases, each with a command: Concept (`concept`), Prototype (`prototype`) and Production (`production`). Their outputs are the draft model (unsaved), the design model (saved) and the parts list. Say "model" to the user, not "design", except for Fusion's own names.
 
 ### The project folder
-One folder per stage, in the user's project folder, the folder Claude Code runs in (spec: `docs/workflow/index.md`, "Where things live"):
+One folder per phase, in the user's project folder, the folder Claude Code runs in (spec: `docs/workflow/index.md`, "Where things live"):
 - `concept/`: everything the concept comes from: the brief (`brief.md`: Intent, Requirements, Design; R-19), sketches, photos, AI art, product specs, measurements. Read the brief first, then the rest.
 - `prototype/`: the latest check of the design model and its 3D view, or its screenshots if the view can't be written (see [Writing the check](#writing-the-check)).
 - `production/`: the parts list.
@@ -96,6 +100,8 @@ One folder per stage, in the user's project folder, the folder Claude Code runs 
 
 ### Draft model and design model
 - **Draft model:** a new, unsaved Fusion document (`doc.isSaved` is False). Claude may rebuild it from scratch as often as needed.
+  - A new document becomes the active tab, named "Untitled", and so is the empty document Fusion opens at start. Tell the user the draft model is the tab Claude just made, the active one, and leave the other alone.
+  - To rebuild it, empty it first: `design.timeline.moveToBeginning()`, then `design.timeline.deleteAllAfterMarker()`, then delete each user parameter. The repo's `tests/fusion/cleanup.py` empties its scratch design this way before each test **[observed]**. Never do this to a design model.
 - **Design model:** the same model once the user has saved it (`doc.isSaved` is True). Prototype is the gate between the two.
 - Claude never saves (R-10). It asks the user to save, and then reads `doc.isSaved` and `doc.dataFile.versionNumber` to see that they did.
 - A design model is changed feature by feature, never wiped and rebuilt: the user's own edits must survive. Before replacing a feature the user may have edited, show them the change and ask (R-13).
@@ -173,7 +179,7 @@ A board's sketch is its cross-section (thickness × width), extruded along its l
 - **Rows by pattern:** `rectangularPatternFeatures.createInput(ObjectCollection_of_occurrences, axis, ValueInput('count_driver'), ValueInput('spacing_expr'), SpacingPatternDistanceType)`. **Always set `pi.quantityTwo = ValueInput.createByString('1')`.** It defaults to the first quantity and stacks duplicates **[observed 2026-12-20]**.
 - **Handed parts are two components:** left and right parts that differ are two parts, each jointed to the layout. Don't use Mirror: it isn't part of 0.1.0, and Fusion gives no API link from a mirrored copy back to its source **[observed 2026-12-22]**.
 - **Never place by transform:** a copy positioned with `transform2` didn't hold its position **[observed 2026-12-20]**.
-- **Reference shapes:** a shape the piece is built around but isn't made of, such as the sofa a base sits under, is a component named `Reference: <what>`, such as `Reference: Sofa`. Tie it to the layout like a part, and make its bodies see-through with `body.opacity = 0.35` (0 is transparent, 1 opaque) **[API docs]**. Set in one call, it read back 0.35 in the next, and the saved image showed the body see-through **[observed 2026-12-22]**. Read what is shown from the body in its occurrence, `body.createForAssemblyContext(occ).visibleOpacity`: on the component's own body it raised `InternalValidationError` **[observed 2026-12-22]**. Its sizes come from `concept/` like any other.
+- **Reference shapes:** a shape the piece is built around but isn't made of, such as the sofa a base sits under, is a component named `Reference: <what>`, such as `Reference: Sofa`. Tie it to the layout like a part, and make its bodies see-through with `body.opacity = 0.35` (0 is transparent, 1 opaque) **[API docs]**. Set in one call, it read back 0.35 in the next, and the saved image showed the body see-through **[observed 2026-12-22]**. Read what is shown from the body in its occurrence, `body.createForAssemblyContext(occ).visibleOpacity`: on the component's own body it raised `InternalValidationError` **[observed 2026-12-22]**. Its sizes come from `concept/` like any other. Give it the look the brief names, such as green leather, from the `Fusion Appearance Library`; if none matches, use the nearest and say which. If the brief doesn't say, ask.
 - **Never hold a part with an as-built joint or a rigid group:** a part held that way to a jointed part didn't follow when the layout moved **[observed 2026-12-22]**. Use a joint to the layout or to the part.
 
 ### Materials
@@ -208,6 +214,8 @@ Steps go in this order, each named for what it does ("Stretcher pattern", not "P
 - No fallbacks for other Fusion versions. Look a call up with `apiDocumentation` rather than wrapping it in `try`.
 - Fusion runs MCP scripts from a string, with no `__file__` and a working directory of `/` **[observed 2026-12-19]**. Pass paths in explicitly.
 - Read positions and bounding boxes in a separate read-only call after a change. In the same script, a new occurrence's `boundingBox` read as zeros, and a before-and-after comparison came out wrong **[observed 2026-12-22]**.
+- A script that raises is undone: a user parameter and a part added before the error were gone afterwards **[observed 2026-12-24]**. After a failure, fix the script and run it again; there is nothing to clean up.
+- `root.allJoints` is a `JointVector`, and `project2` returns a vector too: use `len()` and `[i]`, not `.count` or `.item()` **[observed 2026-12-24]**.
 - The Fusion version is `adsk.core.Application.get().version` **[API docs]**. It returned `2707.1.38` **[observed 2026-12-22]**.
 
 ## Checking a model
@@ -218,15 +226,15 @@ Spec: R-15. Run it after every change to the design model, and before a draft mo
 - **Rebuild:** report every timeline item whose `healthState` isn't `HealthyFeatureHealthState`, with its `errorOrWarningMessage` **[tools]**.
 - **Constraints:** report every sketch in every component that isn't fully constrained (R-7).
 - **Layout:** report every occurrence not tied to the layout, meaning one placed at fixed coordinates (R-8). See [The layout test](#the-layout-test).
-- **Size limits:** the bounding box of every occurrence except `Reference:` components must sit inside the user's size limit parameters.
-- **The brief's requirements:** each requirement in `concept/brief.md` (R-19), high- and low-level (R-1, R-1.1, …), by its id: PASS or FAIL, measured from the model, or NOT CHECKED with the reason (for example, it depends on an unknown). Never mark one as passed from memory.
+- **Size limits:** the bounding box of the parts must sit inside the size limits the user gave. Hardware and `Reference:` components are left out: a bolt may reach into the sofa it holds (owner's decision, 2026-12-23: "4\" for wood, not hardware"). A limit the user didn't give isn't checked: report it as NOT RUN, never invent one.
+- **The brief's requirements:** each requirement in `concept/brief.md` (R-19), high- and low-level (R-1, R-1.1, …), by its id. Report every item, the high-level ones included, each judged on its own words; a high-level one was once left out because it had sub-items: PASS or FAIL, measured from the model, or NOT CHECKED with the reason (for example, it depends on an unknown). Never mark one as passed from memory.
 - **Screenshots:** take them from the directions that show the change, and look at them. They aren't part of R-15, but "report only what was checked" applies. They are for you: save them in the session's scratchpad, not in `prototype/`, unless the 3D view can't be written (see [Writing the check](#writing-the-check)).
 
 Report what failed and what wasn't checked. Report nothing as passed that wasn't run.
 
 ### Writing the check
 Write every check of a design model to the user's project folder (R-15); a draft model's checks are only reported. In Prototype, write the first once the user has saved, so the model has a name.
-- `prototype/<model name>-check.md`, `<model name>` being `doc.dataFile.name` **[API docs]**. Replace the last one; tell the user the first time. It gives the date, the model's version number (`doc.dataFile.versionNumber`), the Fusion version, then each check with PASS, FAIL or NOT RUN and what failed, then a link to the 3D view, or to the screenshots if there is none.
+- `prototype/<model name>-check.md`, `<model name>` being `doc.dataFile.name` **[API docs]**. Replace the last one; tell the user the first time. It gives the date, the model's version number (`doc.dataFile.versionNumber`), the Fusion version, then each check with PASS, FAIL or NOT RUN and what failed, then one line saying the sizes are changed in Fusion under Modify → Change Parameters, then a link to the 3D view, or to the screenshots if there is none.
 - **The 3D view, first:** `prototype/<model name>-3d.html`, one file that opens in any web browser, offline, on any system. The user can turn, zoom and pan it, pick a view, switch between shaded, shaded with edges, hidden line and wireframe, and between perspective and orthographic, and hide the reference shapes. `viewer.py`, in this skill's folder, writes it from inside Fusion with the standard library only, filling in the page `viewer.html` beside it. It draws every visible body as Fusion meshes it, in the model's units, coloured by its appearance (wood textures by a table of approximate colours), reference shapes see-through. It changes nothing, so run it read-only, with this skill's folder and the project's `prototype/` folder as absolute paths, and the design model's name (`doc.dataFile.name`). It finds that model among the open documents, so another document may be active:
   ```python
   def run(_context: str):

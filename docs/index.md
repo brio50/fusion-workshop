@@ -11,7 +11,7 @@ A Claude Code plugin for woodworking in Autodesk Fusion. The designer describes 
 
 ![How it works: an idea goes through Concept, Prototype and Production to a parts list](assets/images/workflow.drawio.svg)
 
-What the designer does and what Claude does at each stage: [Concept](workflow/concept.md), [Prototype](workflow/prototype.md) and [Production](workflow/production.md).
+What the designer does and what Claude does at each phase: [Concept](workflow/concept.md), [Prototype](workflow/prototype.md) and [Production](workflow/production.md).
 
 ## What the designer gets
 - **A draft model to refine,** drafted from the designer's size limits and a sketch or picture.

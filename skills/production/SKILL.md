@@ -1,11 +1,11 @@
 ---
 name: production
-description: Production stage of fusion-workshop. Writes a parts list, a CSV file in the project's production/ folder, measured from the saved design model, with each part's name, count and finished size plus hardware counts. Use when the user asks for the parts list.
+description: Production phase of fusion-workshop. Writes a parts list, a CSV file in the project's production/ folder, measured from the saved design model, with each part's name, count and finished size plus hardware counts. Use when the user asks for the parts list.
 ---
 
 # Production
 
-Spec: `docs/workflow/production.md`. Read the `core` skill first; its rules apply to everything here. Command: `/fusion-workshop:production`. Input: a design model, saved. Output: a parts list in `production/`. This stage reads the model and changes nothing in Fusion (use `readOnly: true`).
+Spec: `docs/workflow/production.md`. Read the `core` skill first; its rules apply to everything here. Command: `/fusion-workshop:production`. Input: a design model, saved. Output: a parts list in `production/`. This phase reads the model and changes nothing in Fusion (use `readOnly: true`).
 
 ## Steps
 

@@ -1,18 +1,18 @@
 ---
 name: prototype
-description: Prototype stage of fusion-workshop. Moves a draft model to the design model after it passes the check and the user saves it, then changes the saved design model step by step, checking after every change and showing the user's own edits before replacing them. Use when the user says to keep the draft model, or asks for changes to a saved model.
+description: Prototype phase of fusion-workshop. Moves a draft model to the design model after it passes the check and the user saves it, then changes the saved design model step by step, checking after every change and showing the user's own edits before replacing them. Use when the user says to keep the draft model, or asks for changes to a saved model.
 ---
 
 # Prototype
 
-Spec: `docs/workflow/prototype.md`. Read the `core` skill first; its rules apply to everything here. Command: `/fusion-workshop:prototype`. Input: a draft model. Output: a design model, saved and ready for the shop, and its latest check in `prototype/`. You may run this stage yourself when the draft model is ready (R-12), but you never save.
+Spec: `docs/workflow/prototype.md`. Read the `core` skill first; its rules apply to everything here. Command: `/fusion-workshop:prototype`. Input: a draft model. Output: a design model, saved and ready for the shop, and its latest check in `prototype/`. You may run this phase yourself when the draft model is ready (R-12), but you never save.
 
 ## A. Moving a draft model to the design model
 
 1. **Find the draft model:** the project's unsaved document (`doc.isSaved` is False). If it isn't clear which, ask.
 2. **Read its units** and tell the user which they are, so they can change them before saving (Document Settings → Units in Fusion's browser).
 3. **Run the check** from the `core` skill (R-15). If it fails, report each failure and send the model back to Concept (`/fusion-workshop:concept`) to fix. Go no further.
-4. **Ask the user to save it in Fusion.** Say it is now their design model, version 1. Never save it yourself. Wait.
+4. **Ask the user to save it in Fusion,** and suggest a name: the piece in a few words, lowercase with dashes, such as `reid-sofa-base`. Say it is now their design model, version 1. Never save it yourself. Wait.
 5. **Confirm:** read `doc.isSaved` and `doc.dataFile.versionNumber`. If it isn't saved, say so and ask again.
 6. **Write the check** to `prototype/` as the `core` skill describes, now that the model has a name.
 
