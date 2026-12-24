@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The docs show the example project's 3D view as a screenshot that opens it live in the browser, and the README links to it (`index.md`, `prototype.md`, `README.md`, `reid-sofa-3d-viewer.png`).
 - A merge to main tags the newest version in the changelog (`tag.yml`).
 
+### Changed
+
+- The docs leave out the theme's "This site uses Just the Docs" line (`nav_footer_custom.html`).
+
 ## [0.1.1] - 2026-12-24
 
 ### Added

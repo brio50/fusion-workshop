@@ -51,7 +51,7 @@ Kept deliberately simple. Ask before changing one or adding back anything droppe
 ### The docs site
 
 - A Jekyll site with just-the-docs (`remote_theme: just-the-docs/just-the-docs@v0.12.0`). Pages follow the user's path: Home, Setup, Workflow (one page per phase), Reference. Each section's title matches its file or folder name.
-- Use only what just-the-docs offers: no `_includes/`, custom CSS or JS, toggles or icons unless the owner asks. Images go in `docs/assets/images/`. Navigation is front matter (`title`, `parent`, `nav_order`). Link pages by their `.md` path.
+- Use only what just-the-docs offers: no `_includes/`, custom CSS or JS, toggles or icons unless the owner asks. The one include, `_includes/nav_footer_custom.html`, holds only a comment: the theme prints its "This site uses Just the Docs" line when that file is empty, and the owner wants it hidden. No `_config.yml` setting does this in v0.12.0. Images go in `docs/assets/images/`. Navigation is front matter (`title`, `parent`, `nav_order`). Link pages by their `.md` path.
 - Mermaid is the theme's own; diagrams are `flowchart TD` with no layout config.
 - Leave a blank line between a heading and a table, or kramdown prints the table as text.
 - **Home's diagram,** `docs/assets/images/workflow.drawio.svg`, is the one exception: drawn in draw.io because Mermaid couldn't lay it out symmetrically. It is both the picture and the editable drawing. The owner restyled it; edit that file in draw.io Desktop, never regenerate it. Export with `drawio -x -f svg -e -b 10 --embed-svg-fonts false`.
