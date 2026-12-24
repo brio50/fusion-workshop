@@ -97,11 +97,7 @@ The other files:
 
 ## Open tasks
 
-Remove each item when it's done, in order.
-
-1. **Merge pull request #5** from `verify-in-fusion` to `main`; the issues it waited on are open. Merging deploys the docs: then check `https://brio50.github.io/fusion-workshop/`.
-2. **Test installing** with both install forms, from GitHub. Then move `fusion-workshop-sofa-base` from the local marketplace to the GitHub one, and update its README's install step. Remove the local-clone line from `docs/setup.md`.
-3. **Release 0.1.0:** `CHANGELOG.md` already has `[0.1.0] - 2026-12-24` and its link (owner, 2026-12-24). Left: tag `v0.1.0`, and update the date if the release is later.
+None. To be used for local development. 
 
 ## Working rules
 

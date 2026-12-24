@@ -1,6 +1,6 @@
 {
   "name": "fusion-workshop",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Design woodworking projects in Autodesk Fusion: parametric, fully constrained models you resize by changing a few parameters, and a parts list.",
   "author": {
     "name": "brio50",
