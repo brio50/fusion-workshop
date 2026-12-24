@@ -6,7 +6,7 @@ nav_order: 2
 
 # Model rules
 
-How the plugin builds and changes a design, so that it resizes without breaking. The rules follow Autodesk's own guidance; see [Sources](sources.md). The `core` skill carries out these rules, and Claude's check after every change verifies them (R7–R9 and R15 in [Requirements](requirements.md)).
+How the plugin builds and changes a design, so that it resizes without breaking. The rules follow Autodesk's own guidance; see [Sources](sources.md). The `core` skill carries out these rules, and Claude's check after every change verifies them (R7-R9 and R15 in [Requirements](requirements.md)).
 
 ## One design
 A project is one Fusion design. Each part is a component inside it, so the parts all share the same parameters. There are no separate part files.
