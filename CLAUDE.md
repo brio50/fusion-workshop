@@ -46,6 +46,7 @@ The other files:
   - Production writes the parts list to the project's `production/` folder as a CSV file. A cut list, drawings and assembly steps are shown on Home as not built yet. Falls short, or a later change, goes back to the Prototype stage.
   - Claude may run `/fusion-workshop:prototype` itself (not user-only); the gate holds because only the user saves.
   - The parts list (owner, 2026-12-22): `production/<model name>-parts.csv`, columns `kind`, `name`, `count`, `thickness`, `width`, `length`, `units`. Inch sizes are fractions with a dash, such as `3/4` and `1-1/2`, never decimals; metric sizes are millimetres. The length is the direction the board was extruded; with no readable extrusion, Claude asks instead of guessing. Hardware is the components named `Hardware: ...`. Reference shapes, the components named `Reference: ...` (owner, 2026-12-22), are see-through, tied to the layout, and left out of the parts list and the size limits. A failing check: the list is written only if the user says so, and starts with `check` rows naming what failed (R-18). A final `source` row gives the Fusion version (R-17).
+  - Decided on 2026-12-23: `coarse` rounding is 1/8" or 2 mm. `README.md` gets no install line, despite `claude plugin validate`'s advice: the install steps live in `docs/setup.md` only.
   - Fusion is the only record of the design: no `design.toml`, `params.toml` or `stock.toml`, no pull or push.
   - Units come from each Fusion design. Rounding is one plugin `userConfig` setting, `rounding`: `coarse` (1/8" or 2 mm), `standard` (1/16" or 1 mm) or `fine` (1/32" or 0.5 mm). Sizes round up to the next step, never down (owner, 2026-12-23). It can't be per project, because Claude Code keeps plugin settings in user or managed settings only.
   - Dropped: joinery, species, stock, cut lists, milling sizes, assembly, a limit on the number of parameters, and per-value source notes. Dropped on 2026-12-22: mirrored parts (handed parts are two components, each jointed to the layout) and chamfers or roundovers made by Claude.
@@ -85,14 +86,21 @@ The other files:
 
 ## Open tasks
 
-Remove each item when it's done.
+Remove each item when it's done. In order: nothing is pushed until step 1 works (owner, 2026-12-23).
 
-1. **Still to verify, left from the 2026-12-22 checks:** units changed through Fusion's Document Settings → Units dialog (only the API setter was used; needs a person at the dialog). The layout and grain tests ran only through the API, not with sizes changed in Fusion's own dialogs.
-2. **Make the repo public** when the owner says so. Decided on 2026-12-22 that it will be public, but not yet; it stays private until then. GitHub Pages on a private repo needs a paid GitHub plan, and while it's private, the docs' links to this repo and to `reid-sofa-frame` fail for other readers.
-3. **Push and turn on Pages:** in the repo's Settings → Pages, set the source to GitHub Actions. Then check the first workflow run and `https://brio50.github.io/fusion-workshop/`.
-4. **Test installing** with both install forms, from GitHub.
-5. **Release 0.1.0:** rename `[Unreleased]` to `[0.1.0] - <date>`, update the link at the bottom of `CHANGELOG.md`, and tag `v0.1.0`.
-6. **Owner's call:** `claude plugin validate` advises an install line in `README.md`; the README is kept to the minimum without one so far.
+1. **Run the workflow locally in `../reid-sofa-frame`** (branch `migrate-to-fusion-workshop`), with this repo on `verify-in-fusion`:
+   1. `/fusion-workshop:concept` from its `concept/brief.md`. The insert positions are placeholders.
+   2. The owner saves the draft model under a new name; record it in reid's `CLAUDE.md`.
+   3. `/fusion-workshop:prototype`: the check writes `prototype/<model name>-check.md`, reporting each R- and O- item of the brief.
+   4. Compare the new design model with the old saved design `reid-sofa-frame`, part by part (size and position). Read the old one only, and only when the owner opens it.
+   5. `/fusion-workshop:production`: the parts list in `production/`.
+   6. Fix what the run shows here, on `verify-in-fusion`, with tests where possible.
+2. **Still to verify, left from the 2026-12-22 checks:** units changed through Fusion's Document Settings → Units dialog (only the API setter was used; needs a person at the dialog). The layout and grain tests ran only through the API, not with sizes changed in Fusion's own dialogs. The owner can do both during step 1.
+3. **A GitHub issue and pull request for each branch,** once step 1 works and the owner approves pushing.
+4. **Make the repo public** at that push (decided 2026-12-23): GitHub Pages on a private repo needs a paid GitHub plan, and while it's private, the docs' links to this repo and to `reid-sofa-frame` fail for other readers.
+5. **Push and turn on Pages:** in the repo's Settings → Pages, set the source to GitHub Actions. Then check the first workflow run and `https://brio50.github.io/fusion-workshop/`.
+6. **Test installing** with both install forms, from GitHub. Then move `reid-sofa-frame` from the local marketplace to the GitHub one, and update its README's install step.
+7. **Release 0.1.0:** rename `[Unreleased]` to `[0.1.0] - <date>`, update the link at the bottom of `CHANGELOG.md`, and tag `v0.1.0`.
 
 ## Working rules
 
