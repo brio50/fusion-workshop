@@ -27,7 +27,7 @@ fusion-workshop is a Claude Code plugin for designing woodworking projects in Au
 - `skills/core/viewer.py`: writes the 3D view, `prototype/<model name>-3d.html`, from inside Fusion (standard library only). It is loaded with `exec` and `__file__` set, so it finds the page beside it: `viewer.html` (layout), `viewer.css` (styles) and `viewer.js` (the plain WebGL viewer). It puts the CSS and JS inline and fills the placeholders (`__TITLE__`, `__INFO__`, `__MESH__`) with `str.replace`, so the page written is one offline file. No templating engine, no framework. Screenshots go in `prototype/` only if the view fails.
 - `tests/fusion/`: tests run inside Fusion through the MCP server, one file per step. `common.py` holds the reference code for the layout test, the grain read, rounding and the parts list; keep the skills in step with it.
 - `.github/workflows/pages.yml`: builds `docs/` on every push and pull request to `main`, and deploys it on a push to `main`.
-- `.github/workflows/tag.yml`: on a push to `main`, tags it with the newest version in `CHANGELOG.md` if that tag doesn't exist yet. The same file is in `../fusion-workshop-sofa-base`.
+- `.github/workflows/tag.yml`: on a push to `main`, tags it with the newest version in `CHANGELOG.md` if that tag doesn't exist yet, and makes that version's GitHub release with generated notes. `../fusion-workshop-sofa-base` has the same file without the release.
 - `.github/workflows/lint.yml`: on every pull request, ruff checks the Python and ESLint the JavaScript in `skills/`, with the rules in `eslint.config.mjs`. `tests/fusion/` isn't linted: ruff can't follow its `exec` loading.
 - `../fusion-workshop-sofa-base` (GitHub `brio50/fusion-workshop-sofa-base`): the first example project. It installs this plugin from the GitHub marketplace, so a change reaches it once it is merged to `main`.
 
@@ -90,8 +90,8 @@ Third person in the files people read (README, docs, CONTRIBUTING, CHANGELOG): t
 
 ### Git
 
-- Commit only when the owner asks. Never push: the owner pushes, opens pull requests, merges and makes releases. Don't rewrite pushed history.
-- Tags and releases are named without "v" (`0.1.0`). `tag.yml` makes the tag when a merge brings a new version heading to the changelog.
+- Commit only when the owner asks. Never push: the owner pushes, opens pull requests and merges; `tag.yml` makes the tags and releases. Don't rewrite pushed history.
+- Tags and releases are named without "v" (`0.1.0`). `tag.yml` makes the tag and the release when a merge brings a new version heading to the changelog.
 - Other Claude sessions may edit this repo at the same time: check `git status` and re-read a file before changing it.
 
 ### Dependencies

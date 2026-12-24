@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - The docs show the example project's 3D view as a screenshot that opens it live in the browser, and the README links to it (`index.md`, `prototype.md`, `README.md`, `reid-sofa-3d-viewer.png`).
-- A merge to main tags the newest version in the changelog (`tag.yml`).
+- A merge to main tags the newest version in the changelog and makes its release (`tag.yml`).
 
 ### Changed
 
