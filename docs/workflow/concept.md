@@ -23,7 +23,7 @@ An idea.
 | Heading | What goes under it |
 |---|---|
 | **Intent** | What the piece is for, in a sentence or two. The pictures, shown with `![what it shows](file.jpg)`: your sketches, AI art, drawings of what it fits. What you took from each picture and what you didn't. |
-| **Requirements** | One table with the columns **Id**, **Level** and **Description**. Requirements (R-1, R-2, …) say what the piece **shall** do, such as "The base shall hold the sofa 4\" above the floor"; objectives (O-1, O-2, …) say what it **should** do, where possible. The level is **High** for what the piece is for, **Low** for specific sizes and fits. Then the **unknowns**: what is still to measure. |
+| **Requirements** | One table with the columns **Id** and **Description**. Requirements (R-) say what the piece **shall** do, such as "The base shall hold the sofa 4\" above the floor"; objectives (O-) say what it **should** do, where possible. Number them as a hierarchy: a high-level one (R-1) says what the piece is for, and the low-level ones under it (R-1.1, R-1.2) give its specific sizes and fits. Then the **unknowns**: what is still to measure. |
 | **Design** | The drivers: the handful of main sizes that become Fusion parameters, with their values. The parts and any reference shapes, if you know them. |
 
 The numbers let checks and changes name them.
