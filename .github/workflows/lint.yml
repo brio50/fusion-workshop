@@ -1,0 +1,30 @@
+# Lints the plugin's own code on every pull request into main: ruff for the Python, ESLint for the JavaScript.
+# Only skills/ is linted. tests/fusion/ runs inside Fusion with common.py loaded into each test by exec, which
+# ruff can't follow. Both tools come from their package registries at pinned versions; nothing is installed in the repo.
+name: Lint
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ruff:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Ruff
+        run: pip install ruff==0.17.8 && ruff check skills/
+
+  eslint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: ESLint
+        run: npx --yes eslint@10.17.0 skills/

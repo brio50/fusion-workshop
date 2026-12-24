@@ -1,13 +1,18 @@
 # Builds docs/ and deploys it to GitHub Pages.
 # GitHub's starter workflow "Deploy Jekyll with GitHub Pages dependencies preinstalled"
-# (actions/starter-workflows, pages/jekyll-gh-pages.yml), with the branch set to main and the
-# source set to ./docs. jekyll-build-pages@v1 runs ghcr.io/actions/jekyll-build-pages:v1.0.13,
-# the same image the "Preview docs" task in .vscode/tasks.json uses locally.
+# (actions/starter-workflows, pages/jekyll-gh-pages.yml), with the branch set to main, the
+# source set to ./docs, and a build-only run for pull requests into main. jekyll-build-pages@v1
+# runs ghcr.io/actions/jekyll-build-pages:v1.0.13, the same image the "Preview docs" task in
+# .vscode/tasks.json uses locally.
 name: Deploy Jekyll with GitHub Pages dependencies preinstalled
 
 on:
   # Runs on pushes targeting the default branch
   push:
+    branches: [main]
+
+  # Builds every pull request into main without deploying it, so the pull request shows whether the docs build
+  pull_request:
     branches: [main]
 
   # Allows you to run this workflow manually from the Actions tab
@@ -42,8 +47,9 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
 
-  # Deployment job
+  # Deployment job, skipped for pull requests
   deploy:
+    if: github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
