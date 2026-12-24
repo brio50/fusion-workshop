@@ -87,17 +87,11 @@ The other files:
 
 ## Open tasks
 
-Remove each item when it's done. In order: nothing is pushed until step 1 works (owner, 2026-12-23).
+Remove each item when it's done. In order: nothing is pushed until step 1 is done (owner, 2026-12-23).
 
-1. **Run the workflow locally in `../reid-sofa-frame`** (branch `migrate-to-fusion-workshop`), with this repo on `verify-in-fusion`:
-   1. `/fusion-workshop:concept` from its `concept/brief.md`. The insert positions are placeholders.
-   2. The owner saves the draft model under a new name; record it in reid's `CLAUDE.md`.
-   3. `/fusion-workshop:prototype`: the check writes `prototype/<model name>-check.md`, reporting each R- and O- item of the brief.
-   4. Compare the new design model with the old saved design `reid-sofa-frame`, part by part (size and position). Read the old one only, and only when the owner opens it.
-   5. `/fusion-workshop:production`: the parts list in `production/`.
-   6. Fix what the run shows here, on `verify-in-fusion`, with tests where possible.
+1. **Fix what the local run showed,** here on `verify-in-fusion`, with tests where possible. The run in `../reid-sofa-frame` (branch `migrate-to-fusion-workshop`) went through Concept, Prototype, the part-by-part comparison with the old design `reid-sofa-frame`, and Production on 2026-12-23; its design model is `reid-sofa-frame-demo`, and its outputs are committed there. Fixed so far: the 3D view (`skills/core/viewer.py`). The other plugin problems from the run aren't written down yet: go through them with the owner, one at a time.
 2. **Still to verify, left from the 2026-12-22 checks:** units changed through Fusion's Document Settings → Units dialog (only the API setter was used; needs a person at the dialog). The layout and grain tests ran only through the API, not with sizes changed in Fusion's own dialogs. The owner can do both during step 1.
-3. **A GitHub issue and pull request for each branch,** once step 1 works and the owner approves pushing.
+3. **A GitHub issue and pull request for each branch,** once step 1 is done and the owner approves pushing.
 4. **Make the repo public** at that push (decided 2026-12-23): GitHub Pages on a private repo needs a paid GitHub plan, and while it's private, the docs' links to this repo and to `reid-sofa-frame` fail for other readers.
 5. **Push and turn on Pages:** in the repo's Settings → Pages, set the source to GitHub Actions. Then check the first workflow run and `https://brio50.github.io/fusion-workshop/`.
 6. **Test installing** with both install forms, from GitHub. Then move `reid-sofa-frame` from the local marketplace to the GitHub one, and update its README's install step.
