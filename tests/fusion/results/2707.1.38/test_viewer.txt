@@ -1,5 +1,6 @@
 fusion=2707.1.38
 PASS | active unsaved scratch, by its tab name | refused | no saved model named 'Untitled' is open: open it in Fusion, or save it first
+PASS | component paths | ['Drawer / Drawer side', 'Hardware: 1/4-20 insert', 'Knob', 'Rail', 'Reference: Sofa', 'Reference: Sofa / Cushion', 'Shelf']
 PASS | hidden part left out | bodies=10
 PASS | inches | bodies and kinds | [('Cushion', ('reference', 1)), ('Drawer side', ('part', 2)), ('Hardware: 1/4-20 insert', ('hardware', 3)), ('Knob', ('part', 1)), ('Rail', ('part', 2)), ('Reference: Sofa', ('reference', 1)), ('Shelf', ('part', 1))]
 PASS | inches | positions match Fusion bounding boxes | worst=0.0012 | tolerance=0.0100
@@ -9,6 +10,8 @@ PASS | millimetres | bodies and kinds | [('Cushion', ('reference', 1)), ('Drawer
 PASS | millimetres | positions match Fusion bounding boxes | worst=0.0311 | tolerance=0.2500
 PASS | millimetres | triangles, normals and edges well formed
 PASS | name not open | refused | no saved model named 'fusion_workshop_no_such_model' is open: open it in Fusion, or save it first
-PASS | page data reads back unchanged | bytes=45969 | bodies=11 | triangles=336
+PASS | opacity as Fusion shows it | [('Cushion', 1.0), ('Drawer side', 1.0), ('Hardware: 1/4-20 insert', 1.0), ('Knob', 1.0), ('Rail', 1.0), ('Reference: Sofa', 0.35), ('Shelf', 1.0)]
+PASS | page data reads back unchanged | bytes=54576 | bodies=11 | triangles=336
 PASS | title escaped in the page
-summary | passed=12 | failed=0
+PASS | two drawer side occurrences told apart | ['Drawer:1/Drawer side:1', 'Drawer:1/Drawer side:2']
+summary | passed=15 | failed=0

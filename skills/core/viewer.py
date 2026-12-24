@@ -3,8 +3,8 @@
 Runs inside Fusion, in Fusion's own Python, with the standard library only (see SKILL.md, "Writing the check").
 It reads the visible bodies of the named design model as triangle meshes and edges, and writes them into a page
 with a small WebGL viewer: turn, zoom and pan; Iso, Front, Side, Top and Bottom views; shaded, shaded with
-edges, hidden line and wireframe; perspective or orthographic; each component shown or hidden, reference
-shapes see-through.
+edges, hidden line and wireframe; perspective or orthographic; the model's components listed as in Fusion's
+browser, each shown or hidden; each body as see-through as it is in Fusion.
 
 The page is viewer.html, beside this file, with its styles in viewer.css and its script in viewer.js; the page
 written puts both inline, so it is one file. Load this file with exec, setting __file__ to its path so it finds
@@ -44,7 +44,8 @@ SCALE = {adsk.fusion.DistanceUnits.InchDistanceUnits: (1 / 2.54, 'inches'),
 
 
 def kind_of(occ):
-    """'reference', 'hardware' or 'part', from the occurrence's component and the ones it sits inside."""
+    """'reference', 'hardware' or 'part', from the occurrence's component and the ones it sits inside. Only picks
+    a default colour: the page lists components as Fusion does."""
     while occ:
         name = occ.component.name
         if name.startswith('Reference:'):
@@ -90,14 +91,24 @@ def mesh_of(body, scale):
     return pos, nrm, idx, edges
 
 
+def path_of(occ):
+    """The component names from the top of the design down to the occurrence's, and the occurrence names."""
+    comps, occs = [], []
+    while occ:
+        comps.insert(0, occ.component.name)
+        occs.insert(0, occ.name)
+        occ = occ.assemblyContext
+    return comps, occs
+
+
 def bodies_of(design):
-    """(kind, component name, body) for every visible body, root bodies first, in root context."""
+    """(kind, component path, occurrence path, body) for every visible body, root bodies first, in root context."""
     root = design.rootComponent
-    out = [('part', root.name, b) for b in root.bRepBodies if b.isVisible]
+    out = [('part', [root.name], [root.name], b) for b in root.bRepBodies if b.isVisible]
     for occ in root.allOccurrences:
         for b in occ.bRepBodies:
             if b.isVisible:
-                out.append((kind_of(occ), occ.component.name, b))
+                out.append((kind_of(occ), *path_of(occ), b))
     return out
 
 
@@ -108,10 +119,12 @@ def model_data(design, title, version, fusion):
         raise ValueError('the design uses units other than inches or millimetres: ask the user')
     scale, unit_name = SCALE[units]
     parts = []
-    for kind, name, body in bodies_of(design):
+    for kind, comps, occs, body in bodies_of(design):
         pos, nrm, idx, edges = mesh_of(body, scale)
         appearance, colour = colour_of(body, kind)
-        parts.append({'name': name, 'kind': kind, 'appearance': appearance, 'color': colour,
+        # visibleOpacity: what Fusion shows, read from the body in its occurrence (see SKILL.md, reference shapes).
+        parts.append({'name': comps[-1], 'path': comps, 'occs': occs, 'kind': kind, 'appearance': appearance,
+                      'color': colour, 'opacity': round(body.visibleOpacity, 3),
                       'pos': pos, 'nrm': nrm, 'idx': idx, 'edges': edges})
     if not parts:
         raise ValueError('the design has no visible bodies')

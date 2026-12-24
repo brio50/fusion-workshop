@@ -7,9 +7,13 @@
            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
   header h1 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
   header p { margin: 0; color: var(--muted); font-size: 12px; }
-  header a { margin-left: auto; color: var(--muted); font-size: 11px; text-decoration: none; opacity: 0.6; transition: opacity .15s; }
-  header a:hover, header a:focus-visible { opacity: 1; }
-  main { flex: 1; min-height: 0; display: grid; grid-template-columns: 240px 1fr; }
+  header .tools { margin-left: auto; align-self: center; display: flex; align-items: center; gap: 12px; }
+  .round { width: 22px; height: 22px; padding: 0; flex: none; border: 1px solid var(--line); border-radius: 50%; background: #fff;
+           color: var(--muted); font: inherit; font-size: 12px; font-weight: 600; line-height: 1; cursor: pointer; }
+  .round.pill { display: inline-flex; align-items: center; gap: 5px; width: auto; padding: 0 10px; border-radius: 11px;
+                font-size: 11px; text-decoration: none; }
+  .round:hover, .round:focus-visible { color: var(--ink); border-color: rgba(31,27,24,0.25); outline: none; }
+  main { flex: 1; min-height: 0; display: grid; grid-template-columns: var(--nav-w, 240px) 6px 1fr; }
   .viewport { position: relative; min-width: 0; min-height: 0; }
   canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
   .panel { background: var(--glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
@@ -20,25 +24,40 @@
   .panel summary::after { content: "\2212"; font-size: 12px; }
   .panel:not([open]) summary::after { content: "+"; }
   .panel .body { padding: 0 14px 14px; display: grid; gap: 8px; }
-  #nav-left { overflow: auto; padding: 4px 10px 16px; background: rgba(255,255,255,0.55); border-right: 1px solid var(--line); }
-  #nav-left h2 { position: sticky; top: 0; margin: 0 -10px 4px; padding: 12px 16px 8px; background: inherit;
-                 backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-                 font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  #nav-left { overflow: auto; padding: 4px 10px 16px; background: rgba(255,255,255,0.55); }
+  #resize { cursor: col-resize; touch-action: none; background: linear-gradient(var(--line), var(--line)) center / 1px 100% no-repeat; }
+  body.dragging { user-select: none; -webkit-user-select: none; cursor: col-resize; }
+  #resize:hover, #resize:focus-visible, #resize.dragging { background-color: rgba(31,27,24,0.08); outline: none; }
+  .navhead { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+             margin: 0 -10px 4px; padding: 10px 12px 8px 16px; background: rgba(250,249,247,0.9);
+             backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  .navhead h2 { margin: 0; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
   .stack { position: absolute; top: 16px; right: 16px; width: 212px; display: grid; gap: 12px; }
   .stack .seg button, .stack .seg span { padding: 5px 2px; font-size: 11px; }
   .stack .panel summary { padding: 10px 12px; }
   .stack .panel .body { padding: 0 10px 10px; }
+  dialog { width: min(520px, calc(100% - 32px)); max-height: calc(100% - 32px); padding: 20px 24px; border: 1px solid var(--line);
+           border-radius: 16px; background: #fff; color: var(--ink); box-shadow: 0 24px 64px rgba(31,27,24,0.25); }
+  dialog::backdrop { background: rgba(31,27,24,0.25); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
+  dialog h2 { margin: 0 0 4px; font-size: 16px; }
+  dialog h3 { margin: 14px 0 4px; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  dialog ul { margin: 0; padding-left: 18px; }
+  dialog li { margin: 3px 0; }
+  dialog .made { margin: 16px 0 0; color: var(--muted); font-size: 11px; }
+  dialog .made a { color: inherit; }
+  dialog kbd { padding: 0 4px; border: 1px solid var(--line); border-radius: 4px; font: inherit; }
+  dialog form { margin: 16px 0 0; text-align: right; }
+  dialog .close { padding: 6px 14px; border: 0; border-radius: 8px; background: var(--ink); color: #fff; font: inherit; cursor: pointer; }
   @media (max-width: 640px) {
     main { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
-    #nav-left { max-height: 30vh; border-right: 0; border-bottom: 1px solid var(--line); }
+    #nav-left { max-height: 30vh; border-bottom: 1px solid var(--line); }
+    #resize { display: none; }
     header { padding: 10px 14px; }
     .stack { top: 10px; right: 10px; width: 180px; }
-    .hint { display: none; }
     .dock { bottom: 10px; }
     .dock > button { width: 28px; }
   }
-  .group { display: grid; gap: 1px; }
-  .group + .group { margin-top: 6px; }
+  .kids { padding-left: 14px; }
   .row { display: flex; align-items: center; gap: 8px; padding: 3px 6px; border-radius: 6px; font-size: 12px; cursor: pointer; }
   .row:hover { background: rgba(31,27,24,0.05); }
   .row input { accent-color: var(--ink); margin: 0; }
@@ -46,10 +65,7 @@
   .row .n { color: var(--muted); font-size: 11px; }
   .row.head { font-weight: 600; }
   .row.head .n { font-weight: 400; }
-  .group .row:not(.head) { padding-left: 22px; }
   .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.15); }
-  .hint { position: absolute; bottom: 62px; left: 50%; transform: translateX(-50%); margin: 0; width: max-content; max-width: 90%;
-          text-align: center; color: var(--muted); font-size: 11px; }
   fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
   legend { padding: 0; }
   .seg label { position: relative; }

@@ -1,7 +1,7 @@
 """The 3D view (skills/core/viewer.py), run on the parts-list model: after test_parts_build.py and test_parts_check.py.
 
 Checks which bodies it draws and as what kind, their positions against Fusion's own bounding boxes in inches and
-in millimetres, that a hidden part is left out, that the page's data reads back unchanged, and that main() refuses
+in millimetres, each body's component path and Fusion opacity, that a hidden part is left out, that the page's data reads back unchanged, and that main() refuses
 the active unsaved scratch design and a name that isn't open: it finds the model by name, not by the active tab. It sets the units and hides a part for a moment, so it isn't read-only; it puts both back.
 """
 import os
@@ -66,6 +66,21 @@ def main():
     mm = v['model_data'](design, 'Test', 'unsaved', app().version)
     _check_parts(results, 'millimetres', mm, _boxes(design, 10), 0.25)
     design.fusionUnitsManager.distanceDisplayUnits = D.InchDistanceUnits
+
+    # Component paths as in Fusion's browser, and opacity as Fusion shows it: the sofa see-through for a moment.
+    sofa = [o for o in design.rootComponent.allOccurrences if o.component.name == 'Reference: Sofa'][0]
+    sofa.component.bRepBodies.item(0).opacity = 0.35
+    seen = v['model_data'](design, 'Test', 'unsaved', app().version)
+    sofa.component.bRepBodies.item(0).opacity = 1.0
+    paths = sorted({' / '.join(p['path']) for p in seen['parts']})
+    want = ['Drawer / Drawer side', 'Hardware: 1/4-20 insert', 'Knob', 'Rail', 'Reference: Sofa',
+            'Reference: Sofa / Cushion', 'Shelf']
+    results.append((paths == want, 'component paths | %s' % paths))
+    sides = {'/'.join(p['occs']) for p in seen['parts'] if p['name'] == 'Drawer side'}
+    results.append((len(sides) == 2, 'two drawer side occurrences told apart | %s' % sorted(sides)))
+    opac = {p['name']: p['opacity'] for p in seen['parts']}
+    results.append((opac['Reference: Sofa'] == 0.35 and all(o == 1 for n, o in opac.items() if n != 'Reference: Sofa'),
+                    'opacity as Fusion shows it | %s' % sorted(opac.items())))
 
     knob = [o for o in design.rootComponent.allOccurrences if o.component.name == 'Knob'][0]
     knob.isLightBulbOn = False

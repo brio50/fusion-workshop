@@ -14,8 +14,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- A redesigned 3D view: a header bar, separate panels for components, view and display, and buttons and arrow keys to move it without a mouse (`viewer.html`, `viewer.js`).
-- Each component in the 3D view can be shown or hidden, and the colour key is gone (`viewer.js`).
+- A redesigned 3D view: a header bar, a resizable components column, separate View and Display panels, buttons and arrow keys to move it without a mouse, and a Help box (`viewer.html`, `viewer.js`).
+- The 3D view lists the model's components as Fusion's browser does, each shown or hidden, and draws each body as see-through as it is in Fusion; the colour key is gone (`viewer.py`, `viewer.js`).
 - The 3D view's styles and script are their own files, put inline when the page is written (`viewer.css`, `viewer.js`, `viewer.py`).
 
 ## [0.1.0] - 2026-12-24

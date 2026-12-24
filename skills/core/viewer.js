@@ -39,36 +39,46 @@ const parts = data.parts.map(part => {
     lo[k] = Math.min(lo[k], v); hi[k] = Math.max(hi[k], v);
   }
   const buf = (target, arr) => { const b = gl.createBuffer(); gl.bindBuffer(target, b); gl.bufferData(target, arr, gl.STATIC_DRAW); return b; };
-  return { name: part.name, kind: part.kind, color: part.color, show: true, plo, phi, line: dark(part.color), count: part.idx.length, ecount: part.edges.length / 3,
+  return { name: part.name, path: part.path, occs: part.occs, opacity: part.opacity, color: part.color, show: true, plo, phi, line: dark(part.color), count: part.idx.length, ecount: part.edges.length / 3,
            p: buf(gl.ARRAY_BUFFER, new Float32Array(part.pos)), n: buf(gl.ARRAY_BUFFER, new Float32Array(part.nrm)),
            i: buf(gl.ELEMENT_ARRAY_BUFFER, new IDX(part.idx)), e: buf(gl.ARRAY_BUFFER, new Float32Array(part.edges)) };
 });
-const base = parts.filter(p => p.kind !== 'reference'), refs = parts.filter(p => p.kind === 'reference');
+// Bodies that are see-through in Fusion are drawn see-through here, after the solid ones.
+const solid = parts.filter(p => p.opacity >= 0.99), clear = parts.filter(p => p.opacity < 0.99);
 
-// The components panel: one group per kind, one row per component, each shown or hidden.
-const GROUPS = [['part', 'Parts'], ['hardware', 'Hardware'], ['reference', 'Reference (see-through)']];
+// The components panel: the model's components as in Fusion's browser. Components of the same name side by side
+// share a row (Rail x2); a row shows or hides everything inside it.
 const tree = document.getElementById('tree');
-function row(cls, color, name, n, members) {
+function row(cls, color, name, n) {
   const label = document.createElement('label'), box = document.createElement('input');
   label.className = 'row ' + cls; box.type = 'checkbox'; box.checked = true; label.appendChild(box);
   if (color) { const d = document.createElement('span'); d.className = 'dot'; d.style.background = 'rgb(' + color.map(v => Math.round(v * 255)).join(',') + ')'; label.appendChild(d); }
   const t = document.createElement('span'); t.className = 'name'; t.textContent = name; label.appendChild(t);
   if (n > 1) { const c = document.createElement('span'); c.className = 'n'; c.textContent = '\u00d7' + n; label.appendChild(c); }
-  box.members = members;
   return label;
 }
-for (const [kind, title] of GROUPS) {
-  const mine = parts.filter(p => p.kind === kind);
-  if (!mine.length) continue;
-  const group = document.createElement('div'); group.className = 'group';
-  const head = row('head', null, title, mine.length, mine); group.appendChild(head);
-  const names = [...new Set(mine.map(p => p.name))];
-  const rows = names.map(name => { const m = mine.filter(p => p.name === name); const r = row('', m[0].color, name, m.length, m); group.appendChild(r); return r.firstChild; });
-  const sync = () => { const on = rows.filter(b => b.checked).length; head.firstChild.checked = on === rows.length; head.firstChild.indeterminate = on > 0 && on < rows.length; };
-  head.firstChild.addEventListener('change', () => { rows.forEach(b => { b.checked = head.firstChild.checked; b.members.forEach(p => p.show = b.checked); }); sync(); draw(); });
-  rows.forEach(b => b.addEventListener('change', () => { b.members.forEach(p => p.show = b.checked); sync(); draw(); }));
-  tree.appendChild(group);
+const design = { kids: new Map() };
+for (const p of parts) {
+  let node = design;
+  p.path.forEach((name, i) => {
+    if (!node.kids.has(name)) node.kids.set(name, { name, kids: new Map(), all: [], occs: new Set(), color: null });
+    node = node.kids.get(name);
+    node.all.push(p); node.occs.add(p.occs.slice(0, i + 1).join('/'));
+  });
+  node.color = node.color || p.color;
 }
+const boxes = [];
+function sync() {
+  boxes.forEach(b => { const on = b.node.all.filter(p => p.show).length; b.checked = on === b.node.all.length; b.indeterminate = on > 0 && on < b.node.all.length; });
+}
+(function list(node, into) {
+  for (const n of node.kids.values()) {
+    const r = row(n.kids.size ? 'head' : '', n.color, n.name, n.occs.size); into.appendChild(r);
+    const box = r.firstChild; box.node = n; boxes.push(box);
+    box.addEventListener('change', () => { n.all.forEach(p => { p.show = box.checked; }); sync(); draw(); });
+    if (n.kids.size) { const kids = document.createElement('div'); kids.className = 'kids'; into.appendChild(kids); list(n, kids); }
+  }
+})(design, tree);
 
 // Camera: orbit about a target, Z up.
 const state = { mode: 'shaded', ortho: false };
@@ -135,7 +145,7 @@ function draw() {
   gl.clearColor(BG[0], BG[1], BG[2], 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
   gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.disable(gl.BLEND); gl.depthMask(true);
   gl.uniformMatrix4fv(uMVP, false, matrix());
-  const mode = state.mode, piece = base.filter(p => p.show), see = refs.filter(p => p.show);
+  const mode = state.mode, piece = solid.filter(p => p.show), see = clear.filter(p => p.show);
 
   // The piece: filled first (pushed back a little so its own edges draw on top), then its edges.
   if (mode !== 'wire') {
@@ -150,12 +160,12 @@ function draw() {
   }
   if (mode !== 'shaded') piece.forEach(p => lines(p, p.line));
 
-  // Reference shapes: see-through, so they never hide the piece.
+  // See-through bodies, at their Fusion opacity: drawn last, so they never hide the rest.
   if (see.length) {
     gl.depthMask(false);
     if (mode === 'shaded' || mode === 'edges') {
       gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-      see.forEach(p => fill(p, p.color, 0.3, true));
+      see.forEach(p => fill(p, p.color, p.opacity, true));
       gl.disable(gl.BLEND);
     }
     if (mode !== 'shaded') see.forEach(p => lines(p, p.line));
@@ -211,15 +221,45 @@ document.querySelectorAll('[data-move]').forEach(b => hold(b, n => step(b.datase
 document.querySelectorAll('[data-zoom]').forEach(b => hold(b, n => { zoom((b.dataset.zoom === 'in' ? -0.03 : 0.03) * n); draw(); }));
 const KEYS = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' };
 window.addEventListener('keydown', e => {
-  if (e.target.tagName === 'INPUT') return;
+  if (e.target.tagName === 'INPUT' || e.target === resizer || help.open) return;
   if (KEYS[e.key]) { e.preventDefault(); step(KEYS[e.key], 2, e.shiftKey || panMode()); }
   else if (e.key === '+' || e.key === '=') { zoom(-0.1); draw(); }
   else if (e.key === '-' || e.key === '_') { zoom(0.1); draw(); }
+  else if (e.key === '?') help.showModal();
 });
 document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
 document.querySelectorAll('input[name=mode]').forEach(r => r.addEventListener('change', () => { state.mode = r.value; draw(); }));
 document.querySelectorAll('input[name=proj]').forEach(r => r.addEventListener('change', () => { state.ortho = r.value === 'ortho'; draw(); }));
 window.addEventListener('resize', draw);
+
+// The components column: drag its edge, or focus it and use the arrow keys; double-click resets it.
+const resizer = document.getElementById('resize');
+function navWidth(w) {
+  w = Math.max(160, Math.min(w, window.innerWidth * 0.5));
+  document.documentElement.style.setProperty('--nav-w', Math.round(w) + 'px');
+  draw();
+}
+// While dragging, the page selects no text and keeps the resize cursor.
+const dragging = on => [resizer, document.body].forEach(n => n.classList.toggle('dragging', on));
+resizer.addEventListener('pointerdown', e => { e.preventDefault(); resizer.setPointerCapture(e.pointerId); dragging(true); });
+resizer.addEventListener('pointermove', e => { if (resizer.hasPointerCapture(e.pointerId)) navWidth(e.clientX); });
+['pointerup', 'pointercancel'].forEach(ev => resizer.addEventListener(ev, () => dragging(false)));
+resizer.addEventListener('dblclick', () => navWidth(240));
+// Fit: as wide as the longest name, up to half the window.
+document.getElementById('fit').addEventListener('click', () => {
+  document.documentElement.style.setProperty('--nav-w', 'fit-content(50vw)');
+  draw();
+});
+resizer.addEventListener('keydown', e => {
+  const now = document.getElementById('nav-left').getBoundingClientRect().width;
+  if (e.key === 'ArrowLeft') navWidth(now - 16); else if (e.key === 'ArrowRight') navWidth(now + 16);
+});
+
+// Help: the ? button or key opens it; Esc, Close or a click outside the box closes it.
+const help = document.getElementById('help');
+document.getElementById('helpbtn').addEventListener('click', () => help.showModal());
+help.addEventListener('click', e => { if (e.target === help) help.close(); });
+
 // On a narrow screen the View and Display panels start closed, so the model has room.
 if (window.matchMedia && window.matchMedia('(max-width: 640px)').matches) document.querySelectorAll('.stack details').forEach(el => { el.open = false; });
 setView(location.hash.slice(1) in VIEWS ? location.hash.slice(1) : 'iso');
