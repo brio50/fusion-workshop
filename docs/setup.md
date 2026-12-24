@@ -5,8 +5,6 @@ nav_order: 2
 
 # Setup
 
-> The plugin isn't published yet. These are the steps it will need.
-
 ## Install
 - **Autodesk Fusion,** the desktop app. A Personal licence is enough.
 - **Claude Code:** the terminal, desktop app or VS Code extension.
@@ -24,8 +22,6 @@ In the project folder:
 claude plugin marketplace add brio50/fusion-workshop
 claude plugin install fusion-workshop@fusion-workshop --scope project
 ```
-
-Until the plugin is published, add the marketplace from a local clone instead: `claude plugin marketplace add <path to a fusion-workshop clone>`.
 
 ## Units and rounding
 Units come from each model, so they can differ by project. Rounding is a plugin setting, so it applies to all of the designer's projects: Claude Code keeps plugin settings per user, not per project.
