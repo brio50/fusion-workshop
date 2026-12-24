@@ -10,7 +10,7 @@ The one dependency is [Docker Desktop](https://www.docker.com/products/docker-de
 In VS Code, start Docker, then run **Terminal → Run Task… → Preview docs** and open http://localhost:4000/fusion-workshop/. It builds with GitHub's own Pages builder, so the result matches the published site. The build's "Failed to open TCP connection" warnings are expected: the local build doesn't contact GitHub. The commands are in [.vscode/tasks.json](.vscode/tasks.json).
 
 ## Test the skills in Fusion
-[`tests/fusion/`](tests/fusion/) holds tests for the Fusion facts the skills rely on: reading a model's units and the Fusion version, measuring a board along its grain, and telling whether a part is tied to the layout. They run inside Fusion, in Fusion's own Python, through the Fusion MCP Server, so they need nothing beyond Fusion with the server turned on (Preferences → General → API → "Fusion MCP Server").
+[`tests/fusion/`](tests/fusion/) holds tests for the Fusion facts the skills rely on: reading a model's units and the Fusion version, rounding, measuring a board along its grain, telling whether a part is tied to the layout, and writing the parts list. They run inside Fusion, in Fusion's own Python, through the Fusion MCP Server, so they need nothing beyond Fusion with the server turned on (Preferences → General → API → "Fusion MCP Server").
 
 Ask Claude, in a session in this repo, to run them. Each file is one step, run as its own call to the server's `script` tool, in this order:
 
@@ -22,6 +22,9 @@ Ask Claude, in a session in this repo, to run them. Each file is one step, run a
 | 4 | `cleanup.py` | Empties the scratch design. |
 | 5 | `test_layout_build.py`, `test_layout_move.py`, then `test_layout_check.py` (read-only) | Builds one part per placement case, moves the layout, then compares what moved with the layout test. |
 | 6 | `cleanup.py` | Empties it again. |
+| 7 | `test_rounding.py` (read-only) | Rounds sizes the shop way, in inches and millimetres, `standard` and `fine`. |
+| 8 | `test_parts_build.py`, then `test_parts_check.py` | Builds parts, a subassembly, hardware and a reference shape, then compares the parts list with hand-worked rows. The check sets the units, so it isn't read-only. |
+| 9 | `cleanup.py` | Empties it again. |
 
 Fusion runs a script from a string, with no file path, so each call is a short runner that loads `common.py` and then the step's file:
 

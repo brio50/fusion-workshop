@@ -15,7 +15,7 @@ Every fact carries its source:
 - **[Claude Code docs]:** Anthropic's Claude Code documentation (code.claude.com/docs). Authoritative for the Claude Code version named.
 
 ## Licence
-Fusion showed a Personal licence (`licensing`: `licenseTypeSummary` Personal, user type Hobbyist), and the server and every call in this skill marked 2026-12-22 worked on it **[observed 2026-12-22]**. That covers R1 for those calls only; check any new kind of call on a Personal licence before relying on it.
+Fusion showed a Personal licence (`licensing`: `licenseTypeSummary` Personal, user type Hobbyist), and the server and every call in this skill marked 2026-12-22 worked on it **[observed 2026-12-22]**. That covers R-1 for those calls only; check any new kind of call on a Personal licence before relying on it.
 
 ## Ground rules
 
@@ -85,27 +85,27 @@ Spec: `docs/workflow/`. Three stages, each with a command: Concept (`concept`), 
 
 ### The project folder
 One folder per stage, in the user's project folder, the folder Claude Code runs in (spec: `docs/workflow/index.md`, "Where things live"):
-- `concept/`: everything the concept comes from: the brief (`brief.md`: Intent, Requirements, Design; R19), sketches, photos, AI art, product specs, measurements. Read the brief first, then the rest.
+- `concept/`: everything the concept comes from: the brief (`brief.md`: Intent, Requirements, Design; R-19), sketches, photos, AI art, product specs, measurements. Read the brief first, then the rest.
 - `prototype/`: the latest check of the design model and its screenshots (see [Writing the check](#writing-the-check)).
 - `production/`: the parts list.
 
 ### Fusion is the only record
 - The live sizes are Fusion's user parameters. There is no `params.toml`, no pull and no push.
 - Read a model from its document, not from `app.activeProduct`: `fd = adsk.fusion.FusionDocument.cast(doc)`, then `fd.design` **[API docs]**. The cast is None for a drawing document, so skip those. On a drawing, `doc.products.itemByProductType('DesignProductType')` raised `RuntimeError: 3 : failed to find product` instead of returning None **[observed 2026-12-22]**.
-- Work only on the project's draft model or design model (R14). If it isn't clear which open document that is, ask the user.
+- Work only on the project's draft model or design model (R-14). If it isn't clear which open document that is, ask the user.
 
 ### Draft model and design model
 - **Draft model:** a new, unsaved Fusion document (`doc.isSaved` is False). Claude may rebuild it from scratch as often as needed.
 - **Design model:** the same model once the user has saved it (`doc.isSaved` is True). Prototype is the gate between the two.
-- Claude never saves (R10). It asks the user to save, and then reads `doc.isSaved` and `doc.dataFile.versionNumber` to see that they did.
-- A design model is changed feature by feature, never wiped and rebuilt: the user's own edits must survive. Before replacing a feature the user may have edited, show them the change and ask (R13).
+- Claude never saves (R-10). It asks the user to save, and then reads `doc.isSaved` and `doc.dataFile.versionNumber` to see that they did.
+- A design model is changed feature by feature, never wiped and rebuilt: the user's own edits must survive. Before replacing a feature the user may have edited, show them the change and ask (R-13).
 - No marker or attribute tells the two apart. `doc.isSaved` does.
 
 ### Units and rounding
 #### Units
 - **Units come from each model.** Read `design.fusionUnitsManager.distanceDisplayUnits`, a `DistanceUnits` value: `InchDistanceUnits` is inches, `MillimeterDistanceUnits` is millimetres. It "gets and sets the default distance units for this design" **[API docs]**. It is the design's setting, not the preference for new designs: set to mm, cm, ft and in in turn, it read back each, while the new-design preference stayed at inches **[observed 2026-12-22]**.
 - Don't match on `defaultLengthUnits`. It followed the design in the same test, but its text depends on the user's abbreviation preference: inches can come back as `inch`, `in` or a symbol **[API docs]**.
-- Tell the user which units the model has (R4). The docs cover inches and millimetres only; for any other unit, tell the user and ask before going on.
+- Tell the user which units the model has (R-4). The docs cover inches and millimetres only; for any other unit, tell the user and ask before going on.
 
 #### Rounding
 - **Rounding comes from the plugin's `rounding` setting,** `standard` or `fine`. The value for this session: **${user_config.rounding}**.
@@ -119,15 +119,16 @@ One folder per stage, in the user's project folder, the folder Claude Code runs 
 | `standard` | 1/16" | 1 mm |
 | `fine` | 1/32" | 0.5 mm |
 
+- Round to the nearest step, a size exactly halfway rounding up: with `standard`, 0.03125" (1/32") becomes 1/16", and 0.5 mm becomes 1 mm. Never round every size up: that makes every part oversize. The reference code is `shop_size()` in `tests/fusion/common.py`, checked by `test_rounding.py` (21 cases) **[observed 2026-12-23]**.
 - Round the sizes Claude enters and the sizes it reports, the parts list included. A size derived from other sizes stays an exact expression in Fusion and is rounded only when shown, so the sizes stay linked.
 
 ### The model
 - Parametric, with Hybrid intent: `design.designType = ParametricDesignType`, then `design.designIntent = DesignIntentTypes.HybridDesignIntentType` **[API docs]**. New documents were already Hybrid **[observed 2026-12-20]**; set it anyway.
 - Hybrid holds components and modeling in one model; Part can't hold components, and Assembly can't model **[API docs: Programming for Design Intent]**.
-- One Fusion design per project, one component per part (R5). The spec is `docs/reference/model-rules.md`; this skill is how to do it through the API.
+- One Fusion design per project, one component per part (R-5). The spec is `docs/reference/model-rules.md`; this skill is how to do it through the API.
 
 ### Key sizes (drivers)
-- The main sizes and the user's size limits are user parameters (R6), a handful. The docs set no limit on the count.
+- The main sizes and the user's size limits are user parameters (R-6), a handful. The docs set no limit on the count.
 - Add each with `design.userParameters.add(name, ValueInput.createByString(expr), units, comment)`. The comment says what the parameter is for **[API docs]**. A count is unitless: `units=''`.
 - Every other size is an expression of the drivers, set on the dimension or feature input, or a plain fixed value.
 
@@ -197,20 +198,20 @@ Steps go in this order, each named for what it does ("Stretcher pattern", not "P
 
 ## Checking a model
 
-Spec: R15. Run it after every change to the design model, and before a draft model becomes the design model. If it fails before that step, the model goes back to Concept to be fixed.
+Spec: R-15. Run it after every change to the design model, and before a draft model becomes the design model. If it fails before that step, the model goes back to Concept to be fixed.
 
 ### What it checks
 - **Rebuild:** report every timeline item whose `healthState` isn't `HealthyFeatureHealthState`, with its `errorOrWarningMessage` **[tools]**.
-- **Constraints:** report every sketch in every component that isn't fully constrained (R7).
-- **Layout:** report every occurrence not tied to the layout, meaning one placed at fixed coordinates (R8). See [The layout test](#the-layout-test).
+- **Constraints:** report every sketch in every component that isn't fully constrained (R-7).
+- **Layout:** report every occurrence not tied to the layout, meaning one placed at fixed coordinates (R-8). See [The layout test](#the-layout-test).
 - **Size limits:** the bounding box of every occurrence except `Reference:` components must sit inside the user's size limit parameters.
-- **The brief's requirements:** each requirement in `concept/brief.md` (R19), high- and low-level (R-1, R-1.1, …), by its id: PASS or FAIL, measured from the model, or NOT CHECKED with the reason (for example, it depends on an unknown). Never mark one as passed from memory.
-- **Screenshots:** take them from the directions that show the change, and look at them. They aren't part of R15, but "report only what was checked" applies.
+- **The brief's requirements:** each requirement in `concept/brief.md` (R-19), high- and low-level (R-1, R-1.1, …), by its id: PASS or FAIL, measured from the model, or NOT CHECKED with the reason (for example, it depends on an unknown). Never mark one as passed from memory.
+- **Screenshots:** take them from the directions that show the change, and look at them. They aren't part of R-15, but "report only what was checked" applies.
 
 Report what failed and what wasn't checked. Report nothing as passed that wasn't run.
 
 ### Writing the check
-Write every check of a design model to the user's project folder (R15); a draft model's checks are only reported. In Prototype, write the first once the user has saved, so the model has a name.
+Write every check of a design model to the user's project folder (R-15); a draft model's checks are only reported. In Prototype, write the first once the user has saved, so the model has a name.
 - `prototype/<model name>-check.md`, `<model name>` being `doc.dataFile.name` **[API docs]**. Replace the last one; tell the user the first time. It gives the date, the model's version number (`doc.dataFile.versionNumber`), the Fusion version, then each check with PASS, FAIL or NOT RUN and what failed, then the screenshots, each linked.
 - Screenshots beside it, `prototype/<model name>-<direction>.png`, such as `-iso-top-right.png`. Save each from a read-only script: set the camera, then `app.activeViewport.saveAsImageFile(path, width, height)`, with an absolute path because scripts run from `/` **[API docs]**. Setting `camera.viewOrientation` and `isFitView`, then `vp.camera = cam`, worked in a read-only script and saved the expected view **[observed 2026-12-22]**. Look at each file with the Read tool before describing it. Remove last time's screenshots that this check didn't replace.
 

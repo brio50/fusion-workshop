@@ -268,3 +268,87 @@ def measure_board(comp, body):
     obb = app().measureManager.getOrientedBoundingBox(body, grain, edge)
     t, w = sorted([obb.width, obb.height])
     return t / I, w / I, obb.length / I
+
+
+# ---------- the parts list ----------
+
+def shop_size(inches, units, rounding):
+    """A size written the shop way, rounded to the plugin's rounding setting.
+
+    units: 'in' gives fractions with a dash ('3/4', '1-1/2', '18'); 'mm' gives millimetres ('19', '18.5').
+    rounding: 'fine' rounds to 1/32" or 0.5 mm; anything else, an unreplaced placeholder included,
+    counts as 'standard': 1/16" or 1 mm. A size exactly halfway between two steps rounds up.
+    """
+    import math
+    fine = rounding == 'fine'
+    if units == 'mm':
+        step = 0.5 if fine else 1.0
+        n = math.floor(inches * 25.4 / step + 0.5 + 1e-9)
+        return '%d' % (n * step) if n * step == int(n * step) else '%.1f' % (n * step)
+    from fractions import Fraction
+    den = 32 if fine else 16
+    n = math.floor(inches * den + 0.5 + 1e-9)
+    whole, rest = divmod(n, den)
+    if rest == 0:
+        return str(whole)
+    f = Fraction(rest, den)
+    return ('%d-' % whole if whole else '') + '%d/%d' % (f.numerator, f.denominator)
+
+
+def design_units(design):
+    """'in' or 'mm' from the design's own units; None for any other unit (the skill then asks)."""
+    D = adsk.fusion.DistanceUnits
+    return {D.InchDistanceUnits: 'in', D.MillimeterDistanceUnits: 'mm'}.get(
+        design.fusionUnitsManager.distanceDisplayUnits)
+
+
+def _under_reference(occ):
+    while occ:
+        if occ.component.name.startswith('Reference:'):
+            return True
+        occ = occ.assemblyContext
+    return False
+
+
+def parts_list(design, rounding, model_version=None, failures=()):
+    """The parts list's rows as the production skill describes them, header first.
+
+    Parts are components with bodies, counted by occurrence and measured by measure_board(); a part
+    with no readable extrusion gets blank sizes (the skill then asks the user). Hardware is the
+    components named 'Hardware: ...', counted. 'Reference: ...' components and everything inside them
+    are left out. failures become 'check' rows straight after the header; a 'source' row ends the list.
+    """
+    units = design_units(design)
+    if units is None:
+        raise ValueError('the design uses units other than inches or millimetres: ask the user')
+    parts, hardware = {}, {}
+    for occ in design.rootComponent.allOccurrences:
+        if _under_reference(occ):
+            continue
+        comp = occ.component
+        if comp.name.startswith('Hardware:'):
+            name = comp.name[len('Hardware:'):].strip()
+            hardware[name] = hardware.get(name, 0) + 1
+        elif comp.bRepBodies.count:
+            parts.setdefault(comp.name, [comp, 0])[1] += 1
+    rows = [['kind', 'name', 'count', 'thickness', 'width', 'length', 'units']]
+    rows += [['check', f, '', '', '', '', ''] for f in failures]
+    for name in sorted(parts):
+        comp, count = parts[name]
+        size = measure_board(comp, comp.bRepBodies.item(0))
+        if size is None:
+            rows.append(['part', name, str(count), '', '', '', ''])
+        else:
+            rows.append(['part', name, str(count)] + [shop_size(v, units, rounding) for v in size] + [units])
+    for name in sorted(hardware):
+        rows.append(['hardware', name, str(hardware[name]), '', '', '', ''])
+    rows.append(['source', app().version, '' if model_version is None else str(model_version), '', '', '', ''])
+    return rows
+
+
+def csv_text(rows):
+    import csv
+    import io
+    out = io.StringIO()
+    csv.writer(out, lineterminator='\n').writerows(rows)
+    return out.getvalue()

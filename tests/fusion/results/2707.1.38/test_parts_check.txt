@@ -1,0 +1,10 @@
+fusion=2707.1.38
+PASS | CSV text | header and plain rows | 7 lines
+PASS | centimetres | refused: the skill asks the user
+PASS | failing check (R-18) | 8 rows match
+PASS | in fine | 7 rows match
+PASS | in standard | 7 rows match
+PASS | mm fine | 7 rows match
+PASS | mm standard | 7 rows match
+PASS | source row (R-17) | ['source', '2707.1.38', '3']
+summary | passed=8 | failed=0

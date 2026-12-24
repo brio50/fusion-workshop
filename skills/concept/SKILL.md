@@ -9,8 +9,8 @@ Spec: `docs/workflow/concept.md`. Read the `core` skill first; its rules apply t
 
 ## Steps
 
-1. **Check Fusion is ready** as the `core` skill says (connection, Z up, no command dialog). If not, stop with plain instructions (R3).
-2. **Read the brief,** `concept/brief.md` (R19; format in `docs/workflow/concept.md`): Intent, Requirements (a nested list of requirements ("shall") and objectives ("should"), numbered as a hierarchy (R-1, R-1.1), then the unknowns) and Design (drivers). Then read every other file in `concept/` with the Read tool and look at every picture, including those the brief embeds.
+1. **Check Fusion is ready** as the `core` skill says (connection, Z up, no command dialog). If not, stop with plain instructions (R-3).
+2. **Read the brief,** `concept/brief.md` (R-19; format in `docs/workflow/concept.md`): Intent, Requirements (a nested list of requirements ("shall") and objectives ("should"), numbered as a hierarchy (R-1, R-1.1), then the unknowns) and Design (drivers). Then read every other file in `concept/` with the Read tool and look at every picture, including those the brief embeds.
    - **No brief:** offer to write it with the user. If they accept, ask one question at a time, in order: what the piece is for and which pictures show it; the requirements (must hold); the objectives (where possible); what is still unknown; the main sizes. Write `concept/brief.md` from the answers, with requirements ("shall") and objectives ("should") as a nested list: `- **[R-1]** …` says what the piece is for, with `- **[R-1.1]** …` and `- **[R-1.2]** …` indented under it for specific sizes and fits (O-1, O-1.1 likewise), show it, and ask the user to confirm it. If they decline, work from what they say.
 3. **Get the inputs.** If any is missing from the brief and the conversation, ask for it and wait; never invent a size:
    - the size limits: the largest width, depth and height the piece may be;
