@@ -1,4 +1,5 @@
 fusion=2707.1.38
+PASS | active unsaved scratch, by its tab name | refused | no saved model named 'Untitled' is open: open it in Fusion, or save it first
 PASS | hidden part left out | bodies=10
 PASS | inches | bodies and kinds | [('Cushion', ('reference', 1)), ('Drawer side', ('part', 2)), ('Hardware: 1/4-20 insert', ('hardware', 3)), ('Knob', ('part', 1)), ('Rail', ('part', 2)), ('Reference: Sofa', ('reference', 1)), ('Shelf', ('part', 1))]
 PASS | inches | positions match Fusion bounding boxes | worst=0.0012 | tolerance=0.0100
@@ -7,7 +8,7 @@ PASS | inches | units label | inches
 PASS | millimetres | bodies and kinds | [('Cushion', ('reference', 1)), ('Drawer side', ('part', 2)), ('Hardware: 1/4-20 insert', ('hardware', 3)), ('Knob', ('part', 1)), ('Rail', ('part', 2)), ('Reference: Sofa', ('reference', 1)), ('Shelf', ('part', 1))]
 PASS | millimetres | positions match Fusion bounding boxes | worst=0.0311 | tolerance=0.2500
 PASS | millimetres | triangles, normals and edges well formed
+PASS | name not open | refused | no saved model named 'fusion_workshop_no_such_model' is open: open it in Fusion, or save it first
 PASS | page data reads back unchanged | bytes=37787 | bodies=11 | triangles=336
 PASS | title escaped in the page
-PASS | unsaved model | refused | the model is not saved yet: the 3D view is named after the saved model
-summary | passed=11 | failed=0
+summary | passed=12 | failed=0

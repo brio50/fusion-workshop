@@ -22,7 +22,10 @@ flowchart TD
   layout -. places .-> parts
 ```
 
-Reference shapes are things the piece is built around but you don't make, such as the sofa a base sits under. They are components named "Reference: ...", see-through and tied to the layout like a part, so they move when the sizes change. The parts list and the size limits leave them out.
+Reference shapes are things the piece is built around but that aren't part of it, such as the sofa a base sits under. They are components named "Reference: ...", see-through and tied to the layout like a part, so they move when the sizes change. The parts list and the size limits leave them out.
+
+## Materials
+Each part has a physical material from Fusion's Material Library, which also gives it its colour. Wood parts get the wood named in the brief, such as Walnut, or plain Wood, which looks like oak, when none is named; hardware gets Steel or Brass. Fusion gives a new part Steel by default, which would make a wood part about 12.5 times too heavy. Reference shapes keep a colour only: they aren't made, so their weight doesn't matter (R-20 in [Requirements](requirements.md)).
 
 ## Build order
 In Fusion's timeline, every step depends only on earlier ones:

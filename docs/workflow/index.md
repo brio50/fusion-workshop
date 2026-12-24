@@ -13,18 +13,18 @@ Each stage's output is the next stage's input.
 |---|---|---|---|
 | **Command** | `/fusion-workshop:concept` | `/fusion-workshop:prototype` | `/fusion-workshop:production` |
 | **Input** | An idea | A draft model | A design model |
-| **You do** | Describe the piece and refine the draft | Save it, then ask for changes | Ask for the parts list |
+| **The designer does** | Describes the piece and refines the draft | Saves it, then asks for changes | Asks for the parts list |
 | **Claude does** | Drafts an unsaved model and rebuilds it freely | Checks it, then edits step by step and checks after every change, writing each check to `prototype/` | Writes the parts list to `production/` as a CSV file |
 | **Output** | A draft model | A design model | A parts list |
 
 ## Where things live
-- **Fusion** holds your model: its parts, its parameters and its units.
-- **Your project folder** has one folder per stage:
-  - `concept/`: everything the concept comes from, such as sketches, photos, AI art, product specs and your measurements;
-  - `prototype/`: the latest check of your design model, with a 3D view you open in a web browser (or, if that can't be written, the screenshots Claude looked at);
+- **Fusion** holds the model: its parts, its parameters and its units.
+- **The project folder** has one folder per stage:
+  - `concept/`: everything the concept comes from, such as sketches, photos, AI art, product specs and the designer's measurements;
+  - `prototype/`: the latest check of the design model, with a 3D view that opens in a web browser (or, if that can't be written, the screenshots Claude looked at);
   - `production/`: the parts list, as a CSV file.
 
 ## What Claude never does
-- Save or close your model without asking.
-- Open a model you didn't ask for.
-- Buy anything or spend your Autodesk AI allowance.
+- Save or close the model without asking.
+- Open a model the designer didn't ask for.
+- Buy anything or spend the designer's Autodesk AI allowance.

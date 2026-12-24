@@ -3,14 +3,14 @@
 This file is for **developers** changing the plugin or its docs. To use the plugin, read the [docs](docs/index.md). Notes for Claude and other agents are in [CLAUDE.md](CLAUDE.md).
 
 ## Preview the docs locally
-The docs in [`docs/`](docs/) are published to GitHub Pages by [.github/workflows/pages.yml](.github/workflows/pages.yml). To check a change before you push it, build and serve the site locally.
+The docs in [`docs/`](docs/) are published to GitHub Pages by [.github/workflows/pages.yml](.github/workflows/pages.yml). To check a change before pushing it, build and serve the site locally.
 
 The one dependency is [Docker Desktop](https://www.docker.com/products/docker-desktop/). It is only for working on the docs; using the plugin doesn't need it.
 
 In VS Code, start Docker, then run **Terminal → Run Task… → Preview docs** and open http://localhost:4000/fusion-workshop/. It builds with GitHub's own Pages builder, so the result matches the published site. The build's "Failed to open TCP connection" warnings are expected: the local build doesn't contact GitHub. The commands are in [.vscode/tasks.json](.vscode/tasks.json).
 
 ## Test the skills in Fusion
-[`tests/fusion/`](tests/fusion/) holds tests for the Fusion facts the skills rely on: reading a model's units and the Fusion version, rounding, measuring a board along its grain, telling whether a part is tied to the layout, and writing the parts list, and the 3D view of a model. They run inside Fusion, in Fusion's own Python, through the Fusion MCP Server, so they need nothing beyond Fusion with the server turned on (Preferences → General → API → "Fusion MCP Server").
+[`tests/fusion/`](tests/fusion/) holds tests for the Fusion facts the skills rely on: reading a model's units and the Fusion version, rounding, measuring a board along its grain, telling whether a part is tied to the layout, writing the parts list, the 3D view of a model, and materials. They run inside Fusion, in Fusion's own Python, through the Fusion MCP Server, so they need nothing beyond Fusion with the server turned on (Preferences → General → API → "Fusion MCP Server").
 
 Ask Claude, in a session in this repo, to run them. Each file is one step, run as its own call to the server's `script` tool, in this order:
 
@@ -25,6 +25,8 @@ Ask Claude, in a session in this repo, to run them. Each file is one step, run a
 | 7 | `test_rounding.py` (read-only) | Rounds sizes the shop way, in inches and millimetres, `coarse`, `standard` and `fine`. |
 | 8 | `test_parts_build.py`, `test_parts_check.py`, then `test_viewer.py` | Builds parts, a subassembly, hardware and a reference shape, then compares the parts list with hand-worked rows, then checks the 3D view of the same model. The checks set the units, so they aren't read-only. |
 | 9 | `cleanup.py` | Empties it again. |
+| 10 | `test_material_build.py`, then `test_material_check.py` (read-only) | Gives parts Walnut, Wood, Brass and Steel, one an appearance first, then compares each material, appearance and density with the library's. |
+| 11 | `cleanup.py` | Empties it again. |
 
 Fusion runs a script from a string, with no file path, so each call is a short runner that loads `common.py` and then the step's file:
 

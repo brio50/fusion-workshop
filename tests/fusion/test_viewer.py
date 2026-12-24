@@ -2,7 +2,7 @@
 
 Checks which bodies it draws and as what kind, their positions against Fusion's own bounding boxes in inches and
 in millimetres, that a hidden part is left out, that the page's data reads back unchanged, and that main() refuses
-an unsaved model. It sets the units and hides a part for a moment, so it isn't read-only; it puts both back.
+the active unsaved scratch design and a name that isn't open: it finds the model by name, not by the active tab. It sets the units and hides a part for a moment, so it isn't read-only; it puts both back.
 """
 import os
 import re
@@ -15,7 +15,7 @@ BODIES = {'Rail': ('part', 2), 'Shelf': ('part', 1), 'Drawer side': ('part', 2),
 
 def _viewer():
     f = os.path.normpath(os.path.join(TEST_DIR, '..', '..', 'skills', 'core', 'viewer.py'))
-    ns = {'__name__': 'fusion_workshop_viewer'}
+    ns = {'__name__': 'fusion_workshop_viewer', '__file__': f}
     exec(compile(open(f).read(), f, 'exec'), ns)
     return ns
 
@@ -84,9 +84,13 @@ def main():
                     'page data reads back unchanged | bytes=%d | bodies=%d | triangles=%d' % (size, bodies, triangles)))
     results.append(('<title>Test &lt;/script&gt; &amp; co: 3D view</title>' in text, 'title escaped in the page'))
 
-    try:
-        v['main'](tempfile.gettempdir())
-        results.append((False, 'unsaved model | expected a refusal'))
-    except Exception as e:
-        results.append(('not saved' in str(e), 'unsaved model | refused | %s' % e))
+    # main() finds the model by its saved file's name among the open documents, never by which one is active.
+    # The scratch design is active and unsaved, so neither its tab name nor a name that isn't open may be drawn.
+    for label, name in (('active unsaved scratch, by its tab name', app().activeDocument.name),
+                        ('name not open', 'fusion_workshop_no_such_model')):
+        try:
+            v['main'](tempfile.gettempdir(), name)
+            results.append((False, label + ' | expected a refusal'))
+        except Exception as e:
+            results.append(('no saved model named' in str(e), label + ' | refused | %s' % e))
     report(results)

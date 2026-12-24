@@ -1,0 +1,23 @@
+fusion=2707.1.38
+PASS | Board default | appearance | Steel - Satin | source=0 (material=0, body=1)
+PASS | Board default | density from mass and volume | 7850 kg/m3 (library: 7850, 7850)
+PASS | Board default | material | Steel
+PASS | Board leather cleared | appearance | Walnut | source=0 (material=0, body=1)
+PASS | Board leather cleared | density from mass and volume | 608 kg/m3 (library: 608, 630)
+PASS | Board leather cleared | material | Walnut
+PASS | Board leather left | appearance | Leather - Weathered | source=1 (material=0, body=1)
+PASS | Board leather left | density from mass and volume | 608 kg/m3 (library: 608, 630)
+PASS | Board leather left | material | Walnut
+PASS | Board walnut | appearance | Walnut | source=0 (material=0, body=1)
+PASS | Board walnut | density from mass and volume | 608 kg/m3 (library: 608, 630)
+PASS | Board walnut | material | Walnut
+PASS | Board wood | appearance | Oak - Semigloss | source=0 (material=0, body=1)
+PASS | Board wood | density from mass and volume | 570 kg/m3 (library: 570.257, 496)
+PASS | Board wood | material | Wood
+PASS | Hardware: brass | appearance | Brass - Polished | source=0 (material=0, body=1)
+PASS | Hardware: brass | density from mass and volume | 8490 kg/m3 (library: 8490, 8490)
+PASS | Hardware: brass | material | Brass
+PASS | Hardware: steel | appearance | Steel - Satin | source=0 (material=0, body=1)
+PASS | Hardware: steel | density from mass and volume | 7850 kg/m3 (library: 7850, 7850)
+PASS | Hardware: steel | material | Steel
+summary | passed=21 | failed=0

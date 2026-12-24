@@ -176,6 +176,19 @@ A board's sketch is its cross-section (thickness × width), extruded along its l
 - **Reference shapes:** a shape the piece is built around but isn't made of, such as the sofa a base sits under, is a component named `Reference: <what>`, such as `Reference: Sofa`. Tie it to the layout like a part, and make its bodies see-through with `body.opacity = 0.35` (0 is transparent, 1 opaque) **[API docs]**. Set in one call, it read back 0.35 in the next, and the saved image showed the body see-through **[observed 2026-12-22]**. Read what is shown from the body in its occurrence, `body.createForAssemblyContext(occ).visibleOpacity`: on the component's own body it raised `InternalValidationError` **[observed 2026-12-22]**. Its sizes come from `concept/` like any other.
 - **Never hold a part with an as-built joint or a rigid group:** a part held that way to a jointed part didn't follow when the layout moved **[observed 2026-12-22]**. Use a joint to the layout or to the part.
 
+### Materials
+Give every part a physical material, not only an appearance (R-20). The material brings its own appearance, so one setting gives the part its colour and Fusion the right weight. A new body's material is `Steel`, Fusion's default, so a wood part left alone weighs as steel, about 12.5 times too much **[observed 2026-12-24]**.
+- **Wood parts:** the wood the brief or the user names, from the `Fusion Material Library`, which has `Walnut`, `Cherry`, `Maple`, `Oak, Red`, `Oak, White`, `Ash`, `Birch`, `Pine` and others **[observed 2026-12-24]**. With none named, `Wood`, which looks like oak. A wood the library doesn't have: use `Wood` and tell the user.
+- **Hardware** (`Hardware: ...`): `Steel` or `Brass`, as the brief or the user says; `Steel` if neither does.
+- **Reference shapes** keep an appearance only, see-through as above; they aren't in the parts list, so their weight doesn't matter.
+- **Set it on each body, then clear any appearance on top of it:**
+  ```python
+  mats = app.materialLibraries.itemByName('Fusion Material Library').materials
+  body.material = mats.itemByName('Walnut')
+  body.appearance = None     # removes an appearance set earlier, so the material's own shows [API docs]
+  ```
+  An appearance set on the body earlier stayed on top of the new material until cleared, though the weight followed the material **[observed 2026-12-24]**. Fusion's API docs say such an appearance reports `appearanceSourceType` `OverrideAppearanceSource`; Fusion 2707.1.38 reported `BodyAppearanceSource`, and `MaterialAppearanceSource` once cleared **[observed 2026-12-24]**. `test_material_*.py` checks each case: material, appearance and its source, and the density from Fusion's own mass and volume; all 21 checks passed **[observed 2026-12-24]**.
+
 ### Timeline order
 Steps go in this order, each named for what it does ("Stretcher pattern", not "Pattern17"):
 1. drivers;
@@ -214,15 +227,15 @@ Report what failed and what wasn't checked. Report nothing as passed that wasn't
 ### Writing the check
 Write every check of a design model to the user's project folder (R-15); a draft model's checks are only reported. In Prototype, write the first once the user has saved, so the model has a name.
 - `prototype/<model name>-check.md`, `<model name>` being `doc.dataFile.name` **[API docs]**. Replace the last one; tell the user the first time. It gives the date, the model's version number (`doc.dataFile.versionNumber`), the Fusion version, then each check with PASS, FAIL or NOT RUN and what failed, then a link to the 3D view, or to the screenshots if there is none.
-- **The 3D view, first:** `prototype/<model name>-3d.html`, one file that opens in any web browser, offline, on any system. The user can turn, zoom and pan it, pick a view, switch between shaded, shaded with edges, hidden line and wireframe, and between perspective and orthographic, and hide the reference shapes. `viewer.py`, in this skill's folder, writes it from inside Fusion with the standard library only. It draws every visible body as Fusion meshes it, in the model's units, coloured by its appearance (wood textures by a table of approximate colours), reference shapes see-through. It changes nothing, so run it read-only, with this skill's folder and the project's `prototype/` folder as absolute paths:
+- **The 3D view, first:** `prototype/<model name>-3d.html`, one file that opens in any web browser, offline, on any system. The user can turn, zoom and pan it, pick a view, switch between shaded, shaded with edges, hidden line and wireframe, and between perspective and orthographic, and hide the reference shapes. `viewer.py`, in this skill's folder, writes it from inside Fusion with the standard library only, filling in the page `viewer.html` beside it. It draws every visible body as Fusion meshes it, in the model's units, coloured by its appearance (wood textures by a table of approximate colours), reference shapes see-through. It changes nothing, so run it read-only, with this skill's folder and the project's `prototype/` folder as absolute paths, and the design model's name (`doc.dataFile.name`). It finds that model among the open documents, so another document may be active:
   ```python
   def run(_context: str):
       f = '<this skill folder>/viewer.py'
-      ns = {'__name__': 'fusion_workshop_viewer'}
+      ns = {'__name__': 'fusion_workshop_viewer', '__file__': f}
       exec(compile(open(f).read(), f, 'exec'), ns)
-      ns['main']('<project folder>/prototype/')
+      ns['main']('<project folder>/prototype/', '<model name>')
   ```
-  It prints one line: the path, bytes, bodies and triangles. Report them. It refuses an unsaved model, units other than inches or millimetres, and a model with no visible body. `test_viewer.py` checks it in Fusion: kinds, positions against Fusion's bounding boxes in inches and millimetres, a hidden part left out, the page's data read back; all 11 checks passed **[observed 2026-12-23]**. You can't see the page drawn, so describe the model from your screenshots, not from the page.
+  It prints one line: the path, bytes, bodies and triangles. Report them. It refuses a name that isn't open as a saved model, a name open more than once (ask the user which), units other than inches or millimetres, and a model with no visible body. `test_viewer.py` checks it in Fusion: kinds, positions against Fusion's bounding boxes in inches and millimetres, a hidden part left out, the page's data read back, and that it refuses the active unsaved document and a name that isn't open; all 12 checks passed **[observed 2026-12-24]**. Run on `reid-sofa-base` with another document active, it drew that model, the same data as the page written on 2026-12-23 **[observed 2026-12-24]**. You can't see the page drawn, so describe the model from your screenshots, not from the page.
 - **Screenshots, only if the 3D view fails:** say why it failed, then save them beside the check as `prototype/<model name>-<direction>.png`, such as `-iso-top-right.png`. Save each from a read-only script: set the camera, then `app.activeViewport.saveAsImageFile(path, width, height)`, with an absolute path because scripts run from `/` **[API docs]**. Setting `camera.viewOrientation` and `isFitView`, then `vp.camera = cam`, worked in a read-only script and saved the expected view **[observed 2026-12-22]**. Look at each file with the Read tool before describing it.
 - Remove last time's 3D view or screenshots that this check didn't replace.
 

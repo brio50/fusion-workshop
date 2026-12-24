@@ -8,7 +8,7 @@ fusion-workshop is a Claude Code plugin for designing woodworking projects in Au
 
 | File | Audience | Purpose | Never put in it |
 |---|---|---|---|
-| `README.md` | **Users** of the plugin | What the plugin is for, its status, and a link to `docs/`. The bare minimum; the docs carry everything else, install steps included. | Setup for developers, tooling, previews, agent notes |
+| `README.md` | **Users** of the plugin | What the plugin is for, Home's workflow diagram (repeated on purpose), and a strong push to read the docs site, linking Setup, Workflow and Reference (owner, 2026-12-24). Its status is in `CHANGELOG.md`. The docs carry everything else, install steps included. | Setup for developers, tooling, previews, agent notes |
 | `CONTRIBUTING.md` | **Developers** changing the plugin or its docs | How to work on the repo: tools, the docs preview, how to check a change. | User instructions (they go in `docs/`), agent-only rules |
 | `CLAUDE.md` (this file) | **Agents** (Claude sessions) working in the repo | Where things live, status, open tasks, working rules and sources. | User or developer instructions; point to the file that has them instead |
 
@@ -27,7 +27,7 @@ The other files:
 - `.claude-plugin/marketplace.json`: a marketplace, also named `fusion-workshop`, listing this repo (`source: "./"`) as its one plugin.
 - `.mcp.json`: declares `autodesk-fusion` at `${FUSION_MCP_URL:-http://127.0.0.1:27182/mcp}`.
 - `skills/core/SKILL.md`: the `core` skill, the rules for any Fusion work.
-- `skills/core/viewer.py`: writes the 3D view of a model, `prototype/<model name>-3d.html`, from inside Fusion (standard library only), loaded with exec as the `core` skill says. The page is plain WebGL, no library. It comes first in `prototype/`; screenshots go there only if it fails (owner, 2026-12-23). `tests/fusion/test_viewer.py` checks it.
+- `skills/core/viewer.py`: writes the 3D view of a model, `prototype/<model name>-3d.html`, from inside Fusion (standard library only), loaded with exec as the `core` skill says, with `__file__` set so it finds `skills/core/viewer.html`, the page it fills in: plain WebGL, no library, its three placeholders (`__TITLE__`, `__INFO__`, `__MESH__`) filled by `str.replace`, no templating engine (owner, 2026-12-24). It comes first in `prototype/`; screenshots go there only if it fails (owner, 2026-12-23). `tests/fusion/test_viewer.py` checks it.
 - `skills/concept/`, `skills/prototype/` and `skills/production/`: the three commands, each a skill that builds on `core`. Their Fusion facts were verified on 2026-12-22; what is left is in Open tasks.
 - `tests/fusion/`: Fusion tests, Python run inside Fusion through the MCP server, one file per step. `common.py` holds the reference code for the layout test (`tied_occurrences`), the grain read (`measure_board`), rounding (`shop_size`) and the parts list (`parts_list`, `csv_text`), loaded before each step. How to run them is in `CONTRIBUTING.md`. Keep the skills' layout test, grain read, rounding and parts list in step with `common.py`.
 - Install: `claude plugin marketplace add brio50/fusion-workshop`, then `claude plugin install fusion-workshop@fusion-workshop --scope project` (as in `docs/setup.md`). One step also works: `claude plugin install fusion-workshop --marketplace brio50/fusion-workshop`.
@@ -70,8 +70,8 @@ The other files:
 
 ### Status
 
-- Status: planning. Version `0.1.0`, unreleased.
-- The first commit was made on 2026-12-22, on `main`, before the skill port; it isn't pushed. Remote `origin` is `https://github.com/brio50/fusion-workshop.git`, a public repo (checked 2026-12-24) with no commits yet. GitHub Pages isn't enabled.
+- Version `0.1.0`, dated 2026-12-24 in `CHANGELOG.md` (owner, 2026-12-24), not yet tagged or pushed. The status is in `CHANGELOG.md`, not `README.md`.
+- The first commit was made on 2026-12-22, on `main`, before the skill port; it isn't pushed. Remote `origin` is `https://github.com/brio50/fusion-workshop.git`, a public repo (checked 2026-12-24) with no commits yet. GitHub Pages is on, built by GitHub Actions (`build_type: workflow`), at `https://brio50.github.io/fusion-workshop/` (checked with `gh api repos/brio50/fusion-workshop/pages`, 2026-12-24); nothing is deployed yet.
 - Checked on 2026-12-20, and again on 2026-12-22 before the first commit:
   - `claude plugin validate .` and `claude plugin validate .claude-plugin/marketplace.json` passed (Claude Code 2.1.330).
   - The docs built without errors through the task commands. After the docs cleanup on 2026-12-22, in a headless browser: all 11 pages loaded with the theme's CSS, all 11 internal links and the `#units-and-rounding` anchor resolved, the sidebar sections expanded, search returned results, tables rendered, all 5 Mermaid diagrams rendered with no errors, and Home's diagram links opened the stage pages.
@@ -81,31 +81,40 @@ The other files:
   - `Application.version` returned `2707.1.38`.
   - The grain read passed all 10 cases in `tests/fusion/test_grain_*.py`. A board sketched on its face reads with the extrusion as its length, as the docs say.
   - The layout test passed all 25 checks in `tests/fusion/test_layout_*.py`, checked against which parts really moved with the layout. As-built joints and rigid groups don't make a part follow, so they don't count as ties. Mirrored copies have no API link to their source, so a mirrored copy is reported as not tied.
-- Checked on 2026-12-23 in the same Fusion: rounding passed 32 of 32 cases (`test_rounding.py`), and the parts list 10 of 10 (`test_parts_*.py`): inches and millimetres, `coarse`, `standard` and `fine`, rounding up. The 3D view passed 11 of 11 (`test_viewer.py`), and was written for `../fusion-workshop-sofa-base`'s design model (35 bodies, about 415 KB). Nobody but the owner has seen a page drawn: Claude can't render WebGL here; a fake-browser test in Node (session scratchpad, not in the repo) found every view framing the whole model.
+- Checked on 2026-12-23 in the same Fusion: rounding passed 32 of 32 cases (`test_rounding.py`), and the parts list 10 of 10 (`test_parts_*.py`): inches and millimetres, `coarse`, `standard` and `fine`, rounding up. The 3D view passed 11 of 11 (`test_viewer.py`; 12 of 12 on 2026-12-24, after it stopped reading the active document), and was written for `../fusion-workshop-sofa-base`'s design model (35 bodies, about 415 KB). Nobody but the owner has seen a page drawn: Claude can't render WebGL here; a fake-browser test in Node (session scratchpad, not in the repo) found every view framing the whole model.
   - `${user_config.rounding}` is substituted into skill text, in the plugin installed from its marketplace too, when a value is saved. With none saved it is left unreplaced, and `claude plugin install` saves none ("1 userConfig option not yet set").
+- The local run of 2026-12-23 in `../fusion-workshop-sofa-base` went through Concept, Prototype, a part-by-part comparison with the old design `reid-sofa-frame`, and Production; its design model is `reid-sofa-base`, and its outputs are committed there. It led to these fixes, checked on 2026-12-24 in Fusion 2707.1.38:
+  - The 3D view finds the design model by name among the open documents instead of drawing the active one: `test_viewer.py` passed 12 of 12, and on `reid-sofa-base`, with another document active, it wrote the same data as before.
+  - The 3D view's page moved from a Python string to `skills/core/viewer.html`; the page written is byte-for-byte the same.
+  - Materials: every body in `reid-sofa-base` was Steel, Fusion's default, so weights were about 12.5 times too heavy. The core skill now gives each part a library material (R-20), and `test_material_*.py` passed 21 of 21. `reid-sofa-base` itself still has Steel under a Walnut appearance until it's next edited.
+  - The problems from the run that aren't fixed become GitHub issues (Open tasks, step 2).
 - Not yet tested: installing the plugin from GitHub, and the Pages workflow on GitHub.
 
 ## Open tasks
 
-Remove each item when it's done. In order: nothing is pushed until step 1 is done (owner, 2026-12-23).
+Remove each item when it's done, in order. The GitHub issues are opened before this branch is merged to `main` (owner, 2026-12-24).
 
-1. **Fix what the local run showed,** here on `verify-in-fusion`, with tests where possible. The run in `../fusion-workshop-sofa-base` went through Concept, Prototype, the part-by-part comparison with the old design `reid-sofa-frame`, and Production on 2026-12-23; its design model is `reid-sofa-base`, and its outputs are committed there. Fixed so far: the 3D view (`skills/core/viewer.py`). The other plugin problems from the run aren't written down yet: go through them with the owner, one at a time. Found on 2026-12-24:
-   - `viewer.py` writes the 3D view of `app.activeDocument`, not the project's design model, so with another document active it writes the wrong model. The core skill says to read a model from its document.
-   - The wood's physical material reads Steel, as Fusion's material library has no walnut material, so any weight Fusion reports is wrong. Ask the owner whether the plugin should handle this.
-2. **Still to verify, left from the 2026-12-22 checks:** units changed through Fusion's Document Settings → Units dialog (only the API setter was used; needs a person at the dialog). The layout and grain tests ran only through the API, not with sizes changed in Fusion's own dialogs. The owner can do both during step 1.
-3. **A GitHub issue and pull request for each branch,** once step 1 is done and the owner approves pushing.
-4. **Push and turn on Pages:** in the repo's Settings → Pages, set the source to GitHub Actions. Then check the first workflow run and `https://brio50.github.io/fusion-workshop/`.
-5. **Test installing** with both install forms, from GitHub. Then move `fusion-workshop-sofa-base` from the local marketplace to the GitHub one, and update its README's install step. Remove the local-clone line from `docs/setup.md`.
-6. **Release 0.1.0:** rename `[Unreleased]` to `[0.1.0] - <date>`, update the link at the bottom of `CHANGELOG.md`, and tag `v0.1.0`.
+1. **Push,** once the owner approves: `main` first, so the empty repo takes it as its default branch, then `verify-in-fusion`. Pages is already on (2026-12-24). Then check the first workflow run.
+2. **Open the GitHub issues, before merging** (owner, 2026-12-24), then clear this list:
+   - Verify in Fusion's own dialogs, left from the 2026-12-22 checks: units changed through Document Settings → Units (only the API setter was used), and the layout and grain tests with sizes changed in Fusion's dialogs (only through the API so far). Needs a person at the dialog.
+   - The Production outputs not built yet, one issue each: the cut list, drawings and assembly steps.
+   - The problems from the 2026-12-23 run that aren't fixed yet, as the owner lists them.
+3. **Pull request** from `verify-in-fusion` to `main`, merged only once step 2 is done. Merging deploys the docs: then check `https://brio50.github.io/fusion-workshop/`.
+4. **Test installing** with both install forms, from GitHub. Then move `fusion-workshop-sofa-base` from the local marketplace to the GitHub one, and update its README's install step. Remove the local-clone line from `docs/setup.md`.
+5. **Release 0.1.0:** `CHANGELOG.md` already has `[0.1.0] - 2026-12-24` and its link (owner, 2026-12-24). Left: tag `v0.1.0`, and update the date if the release is later.
 
 ## Working rules
+
+### Writing
+
+- Third person in everything written in this repo (owner, 2026-12-24): the reader of the docs and README is "the designer", whoever designs the piece with Claude (the builder may be someone else, "the shop"), never "you", "one" or "the woodworker". Claude is "Claude". This covers the files people read (README, docs, CONTRIBUTING, CHANGELOG); the skills are instructions to Claude, so there "you" is Claude and "the user" is the designer.
 
 ### Before reporting a change
 
 1. A plugin or skill change: `claude plugin validate .` must pass.
 2. A change to a skill's Fusion facts, the layout test, the grain read, rounding or the parts list: run the matching tests in `tests/fusion/` (see `CONTRIBUTING.md`), after a Fusion update too, and report their PASS and FAIL lines. They run only in the scratch design that `open_scratch.py` creates. They write `tests/fusion/results/<Fusion version>/`; on a new Fusion version, `diff -r` it against the last one, and once it passes, update the version named in the core skill's "The Fusion version".
 3. A docs change: run the docs preview, then look at the changed pages. Tables must render as tables and diagrams as diagrams.
-4. Keep `CHANGELOG.md` in step. Until 0.1.0 is released, `[Unreleased]` has only `Added` and describes the plugin as it is now: rewrite the list instead of adding history entries.
+4. Keep `CHANGELOG.md` in step. Until `v0.1.0` is tagged, `[0.1.0]` has only `Added` and describes the plugin as it is now: rewrite the list instead of adding history entries. Its headings match `../fusion-workshop-sofa-base/CHANGELOG.md` (owner, 2026-12-24).
 5. Update these notes and `CONTRIBUTING.md` if the layout changed, and strike done items from Open tasks.
 
 ### Git

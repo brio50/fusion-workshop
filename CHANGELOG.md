@@ -5,9 +5,7 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
-
-The first release will be 0.1.0.
+## [0.1.0] - 2026-12-24
 
 ### Added
 
@@ -20,12 +18,12 @@ The first release will be 0.1.0.
   - The project folder, one folder per stage: `concept/` (everything the concept comes from), `prototype/` (the latest check) and `production/` (the parts list).
   - The stages (Concept, Prototype, Production) and their outputs: the draft model (unsaved), the design model (saved) and the parts list. Fusion is the only record; Claude may rebuild a draft model but changes a design model step by step, and never saves.
   - Units from each model, and the `rounding` setting: coarse (1/8" or 2 mm), standard (1/16" or 1 mm) or fine (1/32" or 0.5 mm).
-  - How a model is organised: a Parametric design with Hybrid intent, main sizes as user parameters, fully constrained sketches, one component per part, copies by joints, rows by patterns, hardware (`Hardware: ...`) and see-through reference shapes (`Reference: ...`), and the timeline order.
+  - How a model is organised: a Parametric design with Hybrid intent, main sizes as user parameters, fully constrained sketches, one component per part, copies by joints, rows by patterns, hardware (`Hardware: ...`) and see-through reference shapes (`Reference: ...`), a physical material from Fusion's library for each part (the brief's wood, or Wood; Steel or Brass for hardware), and the timeline order.
   - Script conventions, and the check after every change and before a draft model becomes the design model: rebuild errors, constraints, layout, size limits, the brief's requirements, and screenshots. Each check of a design model is written to `prototype/<model name>-check.md`, with a 3D view of the model, `prototype/<model name>-3d.html`, or its screenshots if the view can't be written.
 - **The three commands,** each a skill that builds on `core`: `/fusion-workshop:concept` works from the project's brief (`concept/brief.md`: intent, requirements, design), writing it with the user by asking questions if there is none, then drafts and rebuilds the draft model; `/fusion-workshop:prototype` moves it to the design model once it passes the check and the user saves it, then changes it step by step; `/fusion-workshop:production` writes the parts list to `production/<model name>-parts.csv`. Claude can run any of them itself.
-- **The 3D view:** `skills/core/viewer.py` writes one HTML file from inside Fusion, standard library only, that opens in any web browser, offline: turn, zoom and pan; Iso, Front, Side, Top and Bottom views; shaded, shaded with edges, hidden line and wireframe; perspective or orthographic; reference shapes see-through and switchable; colours from the model's appearances.
+- **The 3D view:** `skills/core/viewer.py` writes one HTML file from inside Fusion, standard library only, that opens in any web browser, offline: turn, zoom and pan; Iso, Front, Side, Top and Bottom views; shaded, shaded with edges, hidden line and wireframe; perspective or orthographic; reference shapes see-through and switchable; colours from the model's appearances; a link to the plugin's repo. It draws the design model named in the call, whichever document is active, and its page is `skills/core/viewer.html`.
 - **The `rounding` setting:** a plugin option, `coarse`, `standard` (default) or `fine`. Sizes round up to the next step.
-- **Fusion tests** in `tests/fusion/`, run inside Fusion through the server: units, rounding, the grain read, the layout test, the parts list and the 3D view.
+- **Fusion tests** in `tests/fusion/`, run inside Fusion through the server: units, rounding, the grain read, the layout test, the parts list, the 3D view and materials.
 - **Docs:** the user-facing specification in `docs/`, published as the plugin's homepage.
 
-[Unreleased]: https://github.com/brio50/fusion-workshop/commits/main
+[0.1.0]: https://github.com/brio50/fusion-workshop/releases/tag/v0.1.0
