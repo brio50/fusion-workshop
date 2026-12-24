@@ -108,14 +108,15 @@ One folder per stage, in the user's project folder, the folder Claude Code runs 
 - Tell the user which units the model has (R-4). The docs cover inches and millimetres only; for any other unit, tell the user and ask before going on.
 
 #### Rounding
-- **Rounding comes from the plugin's `rounding` setting,** `standard` or `fine`. The value for this session: **${user_config.rounding}**.
+- **Rounding comes from the plugin's `rounding` setting,** `coarse`, `standard` or `fine`. The value for this session: **${user_config.rounding}**.
 - Claude Code writes the saved value into this skill's text when it loads the skill **[Claude Code docs, plugins reference, 2.1.330]**. This plugin, installed from its marketplace, showed `fine` when that was saved. With no value saved, it showed the placeholder unreplaced: the manifest's `default` is not filled in **[observed 2026-12-22, Claude Code 2.1.330]**.
 - Installing doesn't save a value: `claude plugin install` reported "1 userConfig option not yet set", and nothing was written to `pluginConfigs` **[observed 2026-12-22]**. The user sets it with `/plugin configure`, in `/config`, or with `--config rounding=fine` when installing.
-- Anything other than `standard` or `fine`, an unreplaced placeholder included, counts as `standard`; say so, and say how to set it.
+- Anything other than `coarse`, `standard` or `fine`, an unreplaced placeholder included, counts as `standard`; say so, and say how to set it.
 - The value reaches only skill text that Claude Code loads (the Skill tool or a command). This file opened with the Read tool shows the placeholder. `CLAUDE_PLUGIN_OPTION_ROUNDING` goes only to hook processes, not to the Bash tool **[Claude Code docs]**.
 
 | `rounding` | Inches | Millimetres |
 |---|---|---|
+| `coarse` | 1/8" | 2 mm |
 | `standard` | 1/16" | 1 mm |
 | `fine` | 1/32" | 0.5 mm |
 

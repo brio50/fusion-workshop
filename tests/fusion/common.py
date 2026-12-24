@@ -273,24 +273,26 @@ def measure_board(comp, body):
 # ---------- the parts list ----------
 
 SNAP = 1e-4  # in steps: 1/10000 of a step
+ROUNDING = {'coarse': (8, 2.0), 'standard': (16, 1.0), 'fine': (32, 0.5)}  # setting: (1/inch denominator, mm step)
 
 
 def shop_size(inches, units, rounding):
     """A size written the shop way, rounded up to the plugin's rounding setting.
 
     units: 'in' gives fractions with a dash ('3/4', '1-1/2', '18'); 'mm' gives millimetres ('19', '18.5').
-    rounding: 'fine' rounds up to the next 1/32" or 0.5 mm; anything else, an unreplaced placeholder
-    included, counts as 'standard': the next 1/16" or 1 mm. A size already on a step stays; within
-    SNAP of a step counts as on it, so float noise (0.7500000001") doesn't add a step.
+    rounding: 'coarse' rounds up to the next 1/8" or 2 mm, 'fine' to the next 1/32" or 0.5 mm; anything
+    else, an unreplaced placeholder included, counts as 'standard': the next 1/16" or 1 mm. A size
+    already on a step stays; within SNAP of a step counts as on it, so float noise (0.7500000001")
+    doesn't add a step.
     """
     import math
-    fine = rounding == 'fine'
+    rounding = rounding if rounding in ROUNDING else 'standard'
     if units == 'mm':
-        step = 0.5 if fine else 1.0
+        step = ROUNDING[rounding][1]
         n = math.ceil(inches * 25.4 / step - SNAP)
         return '%d' % (n * step) if n * step == int(n * step) else '%.1f' % (n * step)
     from fractions import Fraction
-    den = 32 if fine else 16
+    den = ROUNDING[rounding][0]
     n = math.ceil(inches * den - SNAP)
     whole, rest = divmod(n, den)
     if rest == 0:

@@ -22,7 +22,7 @@ Ask Claude, in a session in this repo, to run them. Each file is one step, run a
 | 4 | `cleanup.py` | Empties the scratch design. |
 | 5 | `test_layout_build.py`, `test_layout_move.py`, then `test_layout_check.py` (read-only) | Builds one part per placement case, moves the layout, then compares what moved with the layout test. |
 | 6 | `cleanup.py` | Empties it again. |
-| 7 | `test_rounding.py` (read-only) | Rounds sizes the shop way, in inches and millimetres, `standard` and `fine`. |
+| 7 | `test_rounding.py` (read-only) | Rounds sizes the shop way, in inches and millimetres, `coarse`, `standard` and `fine`. |
 | 8 | `test_parts_build.py`, then `test_parts_check.py` | Builds parts, a subassembly, hardware and a reference shape, then compares the parts list with hand-worked rows. The check sets the units, so it isn't read-only. |
 | 9 | `cleanup.py` | Empties it again. |
 

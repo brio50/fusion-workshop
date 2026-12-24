@@ -26,7 +26,7 @@ Spec: `docs/workflow/production.md`. Read the `core` skill first; its rules appl
 - Components whose names start with `Reference:` are left out, with everything inside them.
 - If the user chose to write the list despite a failing check: one row per failure, `kind` `check`, with what failed in `name`, placed straight after the header so it is seen first.
 - Last, one row with `kind` `source`, the Fusion version the list was made from in `name` (`adsk.core.Application.get().version` **[API docs]**, which returned `2707.1.38` **[observed 2026-12-22]**), and the model's version number in `count`, so the list can be traced (R-17).
-- The reference code is `parts_list()`, `shop_size()` and `csv_text()` in `tests/fusion/common.py`. `test_parts_build.py` and `test_parts_check.py` check it against hand-worked rows, in inches and millimetres, `standard` and `fine`: parts, a subassembly, a part with no extrusion, hardware, a nested reference shape, the `check` and `source` rows, and centimetres refused. All 8 cases passed in Fusion 2707.1.38 **[observed 2026-12-23]**.
+- The reference code is `parts_list()`, `shop_size()` and `csv_text()` in `tests/fusion/common.py`. `test_parts_build.py` and `test_parts_check.py` check it against hand-worked rows, in inches and millimetres, `coarse`, `standard` and `fine`: parts, a subassembly, a part with no extrusion, hardware, a nested reference shape, the `check` and `source` rows, and centimetres refused. All 8 cases passed in Fusion 2707.1.38 **[observed 2026-12-23]**.
 
 ## Measuring a board
 

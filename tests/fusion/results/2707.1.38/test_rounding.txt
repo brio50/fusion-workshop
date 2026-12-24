@@ -1,26 +1,34 @@
 fusion=2707.1.38
 PASS | 0.03125 in standard | got 1/16 | expected 1/16
+PASS | 0.0625 in coarse | got 1/8 | expected 1/8
+PASS | 0.5 mm coarse | got 14 | expected 14
 PASS | 0.5 mm fine | got 13 | expected 13
+PASS | 0.7086614173228347 mm coarse | got 18 | expected 18
 PASS | 0.7086614173228347 mm standard | got 18 | expected 18
 PASS | 0.7283464566929134 mm standard | got 19 | expected 19
 PASS | 0.7381889763779528 mm fine | got 19 | expected 19
 PASS | 0.7499999 in standard | got 3/4 | expected 3/4
 PASS | 0.75 in ${user_config.rounding} | got 3/4 | expected 3/4
+PASS | 0.75 in coarse | got 3/4 | expected 3/4
 PASS | 0.75 in standard | got 3/4 | expected 3/4
+PASS | 0.75 mm coarse | got 20 | expected 20
 PASS | 0.75 mm fine | got 19.5 | expected 19.5
 PASS | 0.75 mm standard | got 20 | expected 20
 PASS | 0.7500001 in standard | got 3/4 | expected 3/4
+PASS | 0.76 in coarse | got 7/8 | expected 7/8
 PASS | 0.76 in standard | got 13/16 | expected 13/16
 PASS | 0.765625 in fine | got 25/32 | expected 25/32
 PASS | 0.78125 in fine | got 25/32 | expected 25/32
 PASS | 0.78125 in standard | got 13/16 | expected 13/16
 PASS | 1.5 in standard | got 1-1/2 | expected 1-1/2
+PASS | 17.0625 in coarse | got 17-1/8 | expected 17-1/8
 PASS | 17.5 in standard | got 17-1/2 | expected 17-1/2
 PASS | 17.53 in fine | got 17-17/32 | expected 17-17/32
 PASS | 17.53 mm fine | got 445.5 | expected 445.5
 PASS | 17.53 mm standard | got 446 | expected 446
 PASS | 18 in standard | got 18 | expected 18
+PASS | 3.53 in coarse | got 3-5/8 | expected 3-5/8
 PASS | 3.53 in fine | got 3-17/32 | expected 3-17/32
 PASS | 3.53 in nonsense | got 3-9/16 | expected 3-9/16
 PASS | 3.53 in standard | got 3-9/16 | expected 3-9/16
-summary | passed=24 | failed=0
+summary | passed=32 | failed=0
