@@ -29,6 +29,10 @@ A draft model, still unsaved. Once saved, it's the design model: the one Claude 
   - each requirement in the brief holds.
 - Writes each check to `prototype/<model name>-check.md`, replacing the last one, with a 3D view of the model beside it, `prototype/<model name>-3d.html`. It opens in any web browser, offline, and can be turned, zoomed and panned (by mouse, the buttons or the arrow keys), set to a standard view, switched between shaded, hidden line and wireframe, and between perspective and orthographic, and each component can be shown or hidden. The check also says where to change the sizes. If the 3D view can't be written, Claude says why and puts the screenshots it looked at there instead. If the project uses git, its history shows how each change checked out.
 
+The example project's 3D view, live in the browser:
+
+[![The example project's 3D view: the walnut base under a see-through sofa, with the components list and the view controls](../assets/images/reid-sofa-3d-viewer.png)](https://brio50.github.io/fusion-workshop-sofa-base/prototype/reid-sofa-base-3d.html)
+
 ## How a model handles changes
 - **Parameters:** the main sizes are Fusion parameters. Every other size is a formula of them, such as `width - 2 * inset`, or a fixed detail such as a 1/2" overhang. Change a parameter and everything follows.
 - **Repeated parts:** four identical legs are one part used four times, so a change to one changes all four, and the parts list says "Leg ×4".

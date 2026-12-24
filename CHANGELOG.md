@@ -5,6 +5,17 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.2] - 2026-12-24
+
+### Added
+
+- The docs show the example project's 3D view as a screenshot that opens it live in the browser, and the README links to it (`index.md`, `prototype.md`, `README.md`, `reid-sofa-3d-viewer.png`).
+- A merge to main tags the newest version in the changelog and makes its release (`tag.yml`).
+
+### Changed
+
+- The docs leave out the theme's "This site uses Just the Docs" line (`nav_footer_custom.html`).
+
 ## [0.1.1] - 2026-12-24
 
 ### Added
@@ -31,5 +42,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Tests that run inside Fusion.
 - Docs, published as the plugin's homepage.
 
+[0.1.2]: https://github.com/brio50/fusion-workshop/releases/tag/0.1.2
 [0.1.1]: https://github.com/brio50/fusion-workshop/releases/tag/0.1.1
 [0.1.0]: https://github.com/brio50/fusion-workshop/releases/tag/0.1.0
