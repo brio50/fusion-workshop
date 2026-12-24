@@ -1,0 +1,12 @@
+fusion=2707.1.38
+PASS | Chamfered rail | T=0.7500 W=3.5000 L=30.0000 | expected [0.75, 3.5, 30]
+PASS | Dadoed shelf | T=0.7500 W=10.0000 L=30.0000 | expected [0.75, 10, 30]
+PASS | Dowel | T=1.0000 W=1.0000 L=36.0000 | expected [1, 1, 36]
+PASS | Drawer front | T=0.7500 W=6.0000 L=18.0000 | expected [0.75, 6, 18]
+PASS | Face panel | T=12.0000 W=20.0000 L=0.7500 | expected [12, 20, 0.75]
+PASS | Knob | expected no readable extrusion | got=None
+PASS | Rail | T=0.7500 W=3.5000 L=30.0000 | expected [0.75, 3.5, 30]
+PASS | Rotated | T=0.7500 W=4.0000 L=12.0000 | expected [0.75, 4, 12]
+PASS | Short wide | T=0.7500 W=10.0000 L=6.0000 | expected [0.75, 10, 6]
+PASS | Two sided | T=0.7500 W=2.0000 L=10.0000 | expected [0.75, 2, 10]
+summary | passed=10 | failed=0

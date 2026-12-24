@@ -1,0 +1,15 @@
+fusion=2707.1.38
+PASS | Application.version is a dotted number | version=2707.1.38
+PASS | defaultLengthUnits follows the design for cm | text=cm
+PASS | defaultLengthUnits follows the design for ft | text=ft
+PASS | defaultLengthUnits follows the design for in | text=in
+PASS | defaultLengthUnits follows the design for mm | text=mm
+PASS | distanceDisplayUnits reads back cm | read=1
+PASS | distanceDisplayUnits reads back ft | read=4
+PASS | distanceDisplayUnits reads back in | read=3
+PASS | distanceDisplayUnits reads back mm | read=0
+PASS | new-design preference unchanged after setting cm | pref=3
+PASS | new-design preference unchanged after setting ft | pref=3
+PASS | new-design preference unchanged after setting in | pref=3
+PASS | new-design preference unchanged after setting mm | pref=3
+summary | passed=13 | failed=0

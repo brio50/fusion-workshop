@@ -1,0 +1,27 @@
+fusion=2707.1.38
+PASS | Batten:1 | moved=False | tied=False | why=none | expected moves=False tied=False
+PASS | Bracket:1 | moved=True | tied=True | why=joint Bracket to Leg to tied Leg:1 | expected moves=True tied=True
+PASS | Cap:1 | moved=False | tied=False | why=none | expected moves=False tied=False
+PASS | Fixed sub:1+Kid:1 | moved=True | tied=True | why=joint Kid to layout to Layout | expected moves=True tied=True
+PASS | Ghost:1 | moved=False | tied=False | why=none | expected moves=False tied=False
+PASS | Leg:1 | moved=True | tied=True | why=joint Leg 1 to layout to Layout | expected moves=True tied=True
+PASS | Leg:2 | moved=True | tied=True | why=joint Leg 2 to layout to Layout | expected moves=True tied=True
+PASS | Lid:1 | moved=False | tied=False | why=none | expected moves=False tied=False
+PASS | Loose top:1 | moved=False | tied=True | why=sketch Loose top profile projects from Layout | expected moves=False tied=True
+PASS | Loose top:1 | the check reports it | sketch Loose top profile not fully constrained or unhealthy; feature Loose top extrude state 1
+PASS | Loose:1 | moved=False | tied=False | why=none | expected moves=False tied=False
+PASS | Plank:1 | moved=False | tied=False | why=none | expected moves=False tied=False
+PASS | Post:1 | moved=True | tied=True | why=joint Post to joint origin to Layout via joint origin Post origin | expected moves=True tied=True
+PASS | Rail:1 | moved=True | tied=True | why=joint Rail to layout to Layout | expected moves=True tied=True
+PASS | Rung:1 | moved=False | tied=False | why=none | expected moves=False tied=False
+PASS | Slat:1 | moved=True | tied=True | why=joint Slat to layout to Layout | expected moves=True tied=True
+PASS | Slat:2 | moved=True | tied=True | why=pattern Slat pattern of Slat:1 | expected moves=True tied=True
+PASS | Slat:3 | moved=True | tied=True | why=pattern Slat pattern of Slat:1 | expected moves=True tied=True
+PASS | Spoke:1 | moved=True | tied=True | why=joint Spoke to layout to Layout | expected moves=True tied=True
+PASS | Spoke:2 | moved=True | tied=True | why=pattern Spoke pattern of Spoke:1 | expected moves=True tied=True
+PASS | Spoke:3 | moved=True | tied=True | why=pattern Spoke pattern of Spoke:1 | expected moves=True tied=True
+PASS | Sub:1+Child:1 | moved=True | tied=True | why=inside tied Sub:1 | expected moves=True tied=True
+PASS | Top:1 | moved=True | tied=True | why=sketch Top profile projects from Layout | expected moves=True tied=True
+PASS | Wing(Mirror):1 | moved=True | tied=False | why=none | expected moves=True tied=False
+PASS | Wing:1 | moved=True | tied=True | why=joint Wing to layout to Layout | expected moves=True tied=True
+summary | passed=25 | failed=0

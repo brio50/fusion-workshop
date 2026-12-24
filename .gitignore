@@ -2,3 +2,4 @@
 _site/
 # draw.io backup files
 *.bkp
+temp/
