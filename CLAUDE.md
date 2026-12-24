@@ -27,6 +27,7 @@ The other files:
 - `.claude-plugin/marketplace.json`: a marketplace, also named `fusion-workshop`, listing this repo (`source: "./"`) as its one plugin.
 - `.mcp.json`: declares `autodesk-fusion` at `${FUSION_MCP_URL:-http://127.0.0.1:27182/mcp}`.
 - `skills/core/SKILL.md`: the `core` skill, the rules for any Fusion work.
+- `skills/core/viewer.py`: writes the 3D view of a model, `prototype/<model name>-3d.html`, from inside Fusion (standard library only), loaded with exec as the `core` skill says. The page is plain WebGL, no library. It comes first in `prototype/`; screenshots go there only if it fails (owner, 2026-12-23). `tests/fusion/test_viewer.py` checks it.
 - `skills/concept/`, `skills/prototype/` and `skills/production/`: the three commands, each a skill that builds on `core`. Their Fusion facts were verified on 2026-12-22; what is left is in Open tasks.
 - `tests/fusion/`: Fusion tests, Python run inside Fusion through the MCP server, one file per step. `common.py` holds the reference code for the layout test (`tied_occurrences`), the grain read (`measure_board`), rounding (`shop_size`) and the parts list (`parts_list`, `csv_text`), loaded before each step. How to run them is in `CONTRIBUTING.md`. Keep the skills' layout test, grain read, rounding and parts list in step with `common.py`.
 - Install: `claude plugin marketplace add brio50/fusion-workshop`, then `claude plugin install fusion-workshop@fusion-workshop --scope project` (as in `docs/setup.md`). One step also works: `claude plugin install fusion-workshop --marketplace brio50/fusion-workshop`.
@@ -80,7 +81,7 @@ The other files:
   - `Application.version` returned `2707.1.38`.
   - The grain read passed all 10 cases in `tests/fusion/test_grain_*.py`. A board sketched on its face reads with the extrusion as its length, as the docs say.
   - The layout test passed all 25 checks in `tests/fusion/test_layout_*.py`, checked against which parts really moved with the layout. As-built joints and rigid groups don't make a part follow, so they don't count as ties. Mirrored copies have no API link to their source, so a mirrored copy is reported as not tied.
-- Checked on 2026-12-23 in the same Fusion: rounding passed 32 of 32 cases (`test_rounding.py`), and the parts list 10 of 10 (`test_parts_*.py`): inches and millimetres, `coarse`, `standard` and `fine`, rounding up.
+- Checked on 2026-12-23 in the same Fusion: rounding passed 32 of 32 cases (`test_rounding.py`), and the parts list 10 of 10 (`test_parts_*.py`): inches and millimetres, `coarse`, `standard` and `fine`, rounding up. The 3D view passed 11 of 11 (`test_viewer.py`), and was written for `../reid-sofa-frame`'s design model (35 bodies, about 415 KB). Nobody but the owner has seen a page drawn: Claude can't render WebGL here; a fake-browser test in Node (session scratchpad, not in the repo) found every view framing the whole model.
   - `${user_config.rounding}` is substituted into skill text, in the plugin installed from its marketplace too, when a value is saved. With none saved it is left unreplaced, and `claude plugin install` saves none ("1 userConfig option not yet set").
 - Not yet tested: installing the plugin from GitHub, and the Pages workflow on GitHub.
 

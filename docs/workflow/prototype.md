@@ -27,7 +27,7 @@ A draft model, still unsaved. Once you've saved it, it's your design model: the 
   - every part is tied to the layout;
   - the piece fits your size limits;
   - each requirement in your brief holds.
-- Writes each check to `prototype/<model name>-check.md`, with the screenshots it looked at beside it, replacing the last one. If your project uses git, its history shows how each change checked out.
+- Writes each check to `prototype/<model name>-check.md`, replacing the last one, with a 3D view of the model beside it, `prototype/<model name>-3d.html`. Open it in any web browser, offline: turn, zoom and pan it, pick a view, and switch between shaded, hidden line and wireframe, and between perspective and orthographic. If the 3D view can't be written, Claude says why and puts the screenshots it looked at there instead. If your project uses git, its history shows how each change checked out.
 
 ## How your model handles changes
 - **Parameters:** the main sizes are Fusion parameters. Every other size is a formula of them, such as `width - 2 * inset`, or a fixed detail such as a 1/2" overhang. Change a parameter and everything follows.

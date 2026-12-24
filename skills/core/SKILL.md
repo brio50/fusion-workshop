@@ -86,7 +86,7 @@ Spec: `docs/workflow/`. Three stages, each with a command: Concept (`concept`), 
 ### The project folder
 One folder per stage, in the user's project folder, the folder Claude Code runs in (spec: `docs/workflow/index.md`, "Where things live"):
 - `concept/`: everything the concept comes from: the brief (`brief.md`: Intent, Requirements, Design; R-19), sketches, photos, AI art, product specs, measurements. Read the brief first, then the rest.
-- `prototype/`: the latest check of the design model and its screenshots (see [Writing the check](#writing-the-check)).
+- `prototype/`: the latest check of the design model and its 3D view, or its screenshots if the view can't be written (see [Writing the check](#writing-the-check)).
 - `production/`: the parts list.
 
 ### Fusion is the only record
@@ -207,14 +207,24 @@ Spec: R-15. Run it after every change to the design model, and before a draft mo
 - **Layout:** report every occurrence not tied to the layout, meaning one placed at fixed coordinates (R-8). See [The layout test](#the-layout-test).
 - **Size limits:** the bounding box of every occurrence except `Reference:` components must sit inside the user's size limit parameters.
 - **The brief's requirements:** each requirement in `concept/brief.md` (R-19), high- and low-level (R-1, R-1.1, …), by its id: PASS or FAIL, measured from the model, or NOT CHECKED with the reason (for example, it depends on an unknown). Never mark one as passed from memory.
-- **Screenshots:** take them from the directions that show the change, and look at them. They aren't part of R-15, but "report only what was checked" applies.
+- **Screenshots:** take them from the directions that show the change, and look at them. They aren't part of R-15, but "report only what was checked" applies. They are for you: save them in the session's scratchpad, not in `prototype/`, unless the 3D view can't be written (see [Writing the check](#writing-the-check)).
 
 Report what failed and what wasn't checked. Report nothing as passed that wasn't run.
 
 ### Writing the check
 Write every check of a design model to the user's project folder (R-15); a draft model's checks are only reported. In Prototype, write the first once the user has saved, so the model has a name.
-- `prototype/<model name>-check.md`, `<model name>` being `doc.dataFile.name` **[API docs]**. Replace the last one; tell the user the first time. It gives the date, the model's version number (`doc.dataFile.versionNumber`), the Fusion version, then each check with PASS, FAIL or NOT RUN and what failed, then the screenshots, each linked.
-- Screenshots beside it, `prototype/<model name>-<direction>.png`, such as `-iso-top-right.png`. Save each from a read-only script: set the camera, then `app.activeViewport.saveAsImageFile(path, width, height)`, with an absolute path because scripts run from `/` **[API docs]**. Setting `camera.viewOrientation` and `isFitView`, then `vp.camera = cam`, worked in a read-only script and saved the expected view **[observed 2026-12-22]**. Look at each file with the Read tool before describing it. Remove last time's screenshots that this check didn't replace.
+- `prototype/<model name>-check.md`, `<model name>` being `doc.dataFile.name` **[API docs]**. Replace the last one; tell the user the first time. It gives the date, the model's version number (`doc.dataFile.versionNumber`), the Fusion version, then each check with PASS, FAIL or NOT RUN and what failed, then a link to the 3D view, or to the screenshots if there is none.
+- **The 3D view, first:** `prototype/<model name>-3d.html`, one file that opens in any web browser, offline, on any system. The user can turn, zoom and pan it, pick a view, switch between shaded, shaded with edges, hidden line and wireframe, and between perspective and orthographic, and hide the reference shapes. `viewer.py`, in this skill's folder, writes it from inside Fusion with the standard library only. It draws every visible body as Fusion meshes it, in the model's units, coloured by its appearance (wood textures by a table of approximate colours), reference shapes see-through. It changes nothing, so run it read-only, with this skill's folder and the project's `prototype/` folder as absolute paths:
+  ```python
+  def run(_context: str):
+      f = '<this skill folder>/viewer.py'
+      ns = {'__name__': 'fusion_workshop_viewer'}
+      exec(compile(open(f).read(), f, 'exec'), ns)
+      ns['main']('<project folder>/prototype/')
+  ```
+  It prints one line: the path, bytes, bodies and triangles. Report them. It refuses an unsaved model, units other than inches or millimetres, and a model with no visible body. `test_viewer.py` checks it in Fusion: kinds, positions against Fusion's bounding boxes in inches and millimetres, a hidden part left out, the page's data read back; all 11 checks passed **[observed 2026-12-23]**. You can't see the page drawn, so describe the model from your screenshots, not from the page.
+- **Screenshots, only if the 3D view fails:** say why it failed, then save them beside the check as `prototype/<model name>-<direction>.png`, such as `-iso-top-right.png`. Save each from a read-only script: set the camera, then `app.activeViewport.saveAsImageFile(path, width, height)`, with an absolute path because scripts run from `/` **[API docs]**. Setting `camera.viewOrientation` and `isFitView`, then `vp.camera = cam`, worked in a read-only script and saved the expected view **[observed 2026-12-22]**. Look at each file with the Read tool before describing it.
+- Remove last time's 3D view or screenshots that this check didn't replace.
 
 ### The layout test
 The layout is the root component's sketches. An occurrence is tied when any of these holds. Repeat the test until nothing changes, because a part can be tied through another part. The reference code is `tied_occurrences()` in the repo's `tests/fusion/common.py`.

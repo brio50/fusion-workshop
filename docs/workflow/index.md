@@ -21,7 +21,7 @@ Each stage's output is the next stage's input.
 - **Fusion** holds your model: its parts, its parameters and its units.
 - **Your project folder** has one folder per stage:
   - `concept/`: everything the concept comes from, such as sketches, photos, AI art, product specs and your measurements;
-  - `prototype/`: the latest check of your design model, with the screenshots Claude looked at;
+  - `prototype/`: the latest check of your design model, with a 3D view you open in a web browser (or, if that can't be written, the screenshots Claude looked at);
   - `production/`: the parts list, as a CSV file.
 
 ## What Claude never does
