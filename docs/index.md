@@ -28,4 +28,4 @@ What you do and what Claude does at each stage: [Concept](workflow/concept.md), 
 Start with [Setup](setup.md).
 
 ## Example
-[reid-sofa-frame](https://github.com/brio50/reid-sofa-frame): a walnut leg base for an 86" sofa.
+[fusion-workshop-sofa-base](https://github.com/brio50/fusion-workshop-sofa-base): a walnut leg base for an 86" sofa.

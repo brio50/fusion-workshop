@@ -14,7 +14,7 @@ fusion-workshop is a Claude Code plugin for designing woodworking projects in Au
 
 The other files:
 - `docs/` is the users' full documentation, published as the plugin's homepage.
-- `CHANGELOG.md` records releases of the plugin and its skills, not repo plumbing (workflows, tasks). It follows Keep a Changelog 1.1.0 and SemVer, in the same shape as `../reid-sofa-frame/CHANGELOG.md`.
+- `CHANGELOG.md` records releases of the plugin and its skills, not repo plumbing (workflows, tasks). It follows Keep a Changelog 1.1.0 and SemVer, in the same shape as `../fusion-workshop-sofa-base/CHANGELOG.md`.
 - All markdown uses nested sections (`##` → `###` → `####`), not long runs of sibling headings.
 
 ## Project
@@ -31,7 +31,7 @@ The other files:
 - `skills/concept/`, `skills/prototype/` and `skills/production/`: the three commands, each a skill that builds on `core`. Their Fusion facts were verified on 2026-12-22; what is left is in Open tasks.
 - `tests/fusion/`: Fusion tests, Python run inside Fusion through the MCP server, one file per step. `common.py` holds the reference code for the layout test (`tied_occurrences`), the grain read (`measure_board`), rounding (`shop_size`) and the parts list (`parts_list`, `csv_text`), loaded before each step. How to run them is in `CONTRIBUTING.md`. Keep the skills' layout test, grain read, rounding and parts list in step with `common.py`.
 - Install: `claude plugin marketplace add brio50/fusion-workshop`, then `claude plugin install fusion-workshop@fusion-workshop --scope project` (as in `docs/setup.md`). One step also works: `claude plugin install fusion-workshop --marketplace brio50/fusion-workshop`.
-- `../reid-sofa-frame` uses this plugin, installed at project scope from a local marketplace, and builds its own `fusion-mcp` skill on `core`. A change to `core` or the manifests reaches it.
+- `../fusion-workshop-sofa-base` (GitHub `brio50/fusion-workshop-sofa-base`, public) is the plugin's first example project. It uses this plugin, installed at project scope from a local marketplace, so a change to `core` or the manifests reaches it.
 
 #### The docs site
 
@@ -41,7 +41,7 @@ The other files:
   - Three stages, each one command: `/fusion-workshop:concept`, `prototype` and `production`. Each stage page says what the user does and what Claude does. One design model, no variants.
   - Checking is automatic, after every change, so there is no check command.
   - Terms (2026-12-22): Concept, Prototype and Production are the stages. Their outputs are the draft model (unsaved), the design model (saved) and the parts list. Say "model", not "design", in the docs, except for Fusion's own names (a Fusion design, Document Settings). The Prototype stage is the gate: Claude may rebuild a draft model from scratch, but edits the design model step by step and keeps the user's own edits. Claude never saves; the user does.
-  - The brief (owner, 2026-12-22): `concept/brief.md`, with three headings: Intent (purpose and embedded pictures), Requirements (a nested list of requirements ("shall") and objectives ("should"), numbered as a hierarchy (R-1, R-1.1), then the unknowns; owner, 2026-12-23: not "demands" and "wishes"; no source column: "shall" makes a requirement, "should" an objective; ids are a hierarchy, R-1 high-level with R-1.1, R-1.2 indented under it). and Design (drivers; parts and reference shapes if known). Claude offers to write it by asking questions one at a time. The check reports each requirement. The format came from reid-sofa-frame's brief and Pahl & Beitz's requirements list.
+  - The brief (owner, 2026-12-22): `concept/brief.md`, with three headings: Intent (purpose and embedded pictures), Requirements (a nested list of requirements ("shall") and objectives ("should"), numbered as a hierarchy (R-1, R-1.1), then the unknowns; owner, 2026-12-23: not "demands" and "wishes"; no source column: "shall" makes a requirement, "should" an objective; ids are a hierarchy, R-1 high-level with R-1.1, R-1.2 indented under it). and Design (drivers; parts and reference shapes if known). Claude offers to write it by asking questions one at a time. The check reports each requirement. The format came from fusion-workshop-sofa-base's brief and Pahl & Beitz's requirements list.
   - The plugin's own requirements (owner, 2026-12-23), `docs/reference/requirements.md`, are not a brief: one flat table of Id, Description and Verification (the tests in `tests/fusion/` that cover each), R-# with "shall", O-# with "should", not tiered.
   - The project folder has one folder per stage (owner, 2026-12-22): `concept/` holds everything the concept comes from (sketches, photos, AI art, product specs, measurements); `prototype/` holds the latest check of the design model, `<model name>-check.md`, with its screenshots, replaced on each check; `production/` holds the parts list. It replaced `shop/`.
   - Production writes the parts list to the project's `production/` folder as a CSV file. A cut list, drawings and assembly steps are shown on Home as not built yet. Falls short, or a later change, goes back to the Prototype stage.
@@ -71,7 +71,7 @@ The other files:
 ### Status
 
 - Status: planning. Version `0.1.0`, unreleased.
-- The first commit was made on 2026-12-22, on `main`, before the skill port; it isn't pushed. Remote `origin` is `https://github.com/brio50/fusion-workshop.git`, a private repo with no commits yet. GitHub Pages isn't enabled.
+- The first commit was made on 2026-12-22, on `main`, before the skill port; it isn't pushed. Remote `origin` is `https://github.com/brio50/fusion-workshop.git`, a public repo (checked 2026-12-24) with no commits yet. GitHub Pages isn't enabled.
 - Checked on 2026-12-20, and again on 2026-12-22 before the first commit:
   - `claude plugin validate .` and `claude plugin validate .claude-plugin/marketplace.json` passed (Claude Code 2.1.330).
   - The docs built without errors through the task commands. After the docs cleanup on 2026-12-22, in a headless browser: all 11 pages loaded with the theme's CSS, all 11 internal links and the `#units-and-rounding` anchor resolved, the sidebar sections expanded, search returned results, tables rendered, all 5 Mermaid diagrams rendered with no errors, and Home's diagram links opened the stage pages.
@@ -81,7 +81,7 @@ The other files:
   - `Application.version` returned `2707.1.38`.
   - The grain read passed all 10 cases in `tests/fusion/test_grain_*.py`. A board sketched on its face reads with the extrusion as its length, as the docs say.
   - The layout test passed all 25 checks in `tests/fusion/test_layout_*.py`, checked against which parts really moved with the layout. As-built joints and rigid groups don't make a part follow, so they don't count as ties. Mirrored copies have no API link to their source, so a mirrored copy is reported as not tied.
-- Checked on 2026-12-23 in the same Fusion: rounding passed 32 of 32 cases (`test_rounding.py`), and the parts list 10 of 10 (`test_parts_*.py`): inches and millimetres, `coarse`, `standard` and `fine`, rounding up. The 3D view passed 11 of 11 (`test_viewer.py`), and was written for `../reid-sofa-frame`'s design model (35 bodies, about 415 KB). Nobody but the owner has seen a page drawn: Claude can't render WebGL here; a fake-browser test in Node (session scratchpad, not in the repo) found every view framing the whole model.
+- Checked on 2026-12-23 in the same Fusion: rounding passed 32 of 32 cases (`test_rounding.py`), and the parts list 10 of 10 (`test_parts_*.py`): inches and millimetres, `coarse`, `standard` and `fine`, rounding up. The 3D view passed 11 of 11 (`test_viewer.py`), and was written for `../fusion-workshop-sofa-base`'s design model (35 bodies, about 415 KB). Nobody but the owner has seen a page drawn: Claude can't render WebGL here; a fake-browser test in Node (session scratchpad, not in the repo) found every view framing the whole model.
   - `${user_config.rounding}` is substituted into skill text, in the plugin installed from its marketplace too, when a value is saved. With none saved it is left unreplaced, and `claude plugin install` saves none ("1 userConfig option not yet set").
 - Not yet tested: installing the plugin from GitHub, and the Pages workflow on GitHub.
 
@@ -89,13 +89,14 @@ The other files:
 
 Remove each item when it's done. In order: nothing is pushed until step 1 is done (owner, 2026-12-23).
 
-1. **Fix what the local run showed,** here on `verify-in-fusion`, with tests where possible. The run in `../reid-sofa-frame` (branch `migrate-to-fusion-workshop`) went through Concept, Prototype, the part-by-part comparison with the old design `reid-sofa-frame`, and Production on 2026-12-23; its design model is `reid-sofa-frame-demo`, and its outputs are committed there. Fixed so far: the 3D view (`skills/core/viewer.py`). The other plugin problems from the run aren't written down yet: go through them with the owner, one at a time.
+1. **Fix what the local run showed,** here on `verify-in-fusion`, with tests where possible. The run in `../fusion-workshop-sofa-base` went through Concept, Prototype, the part-by-part comparison with the old design `reid-sofa-frame`, and Production on 2026-12-23; its design model is `reid-sofa-base`, and its outputs are committed there. Fixed so far: the 3D view (`skills/core/viewer.py`). The other plugin problems from the run aren't written down yet: go through them with the owner, one at a time. Found on 2026-12-24:
+   - `viewer.py` writes the 3D view of `app.activeDocument`, not the project's design model, so with another document active it writes the wrong model. The core skill says to read a model from its document.
+   - The wood's physical material reads Steel, as Fusion's material library has no walnut material, so any weight Fusion reports is wrong. Ask the owner whether the plugin should handle this.
 2. **Still to verify, left from the 2026-12-22 checks:** units changed through Fusion's Document Settings → Units dialog (only the API setter was used; needs a person at the dialog). The layout and grain tests ran only through the API, not with sizes changed in Fusion's own dialogs. The owner can do both during step 1.
 3. **A GitHub issue and pull request for each branch,** once step 1 is done and the owner approves pushing.
-4. **Make the repo public** at that push (decided 2026-12-23): GitHub Pages on a private repo needs a paid GitHub plan, and while it's private, the docs' links to this repo and to `reid-sofa-frame` fail for other readers.
-5. **Push and turn on Pages:** in the repo's Settings → Pages, set the source to GitHub Actions. Then check the first workflow run and `https://brio50.github.io/fusion-workshop/`.
-6. **Test installing** with both install forms, from GitHub. Then move `reid-sofa-frame` from the local marketplace to the GitHub one, and update its README's install step.
-7. **Release 0.1.0:** rename `[Unreleased]` to `[0.1.0] - <date>`, update the link at the bottom of `CHANGELOG.md`, and tag `v0.1.0`.
+4. **Push and turn on Pages:** in the repo's Settings → Pages, set the source to GitHub Actions. Then check the first workflow run and `https://brio50.github.io/fusion-workshop/`.
+5. **Test installing** with both install forms, from GitHub. Then move `fusion-workshop-sofa-base` from the local marketplace to the GitHub one, and update its README's install step. Remove the local-clone line from `docs/setup.md`.
+6. **Release 0.1.0:** rename `[Unreleased]` to `[0.1.0] - <date>`, update the link at the bottom of `CHANGELOG.md`, and tag `v0.1.0`.
 
 ## Working rules
 
@@ -130,4 +131,3 @@ Every fact gets a named source and its credibility, as in the `core` skill's tag
 | `${user_config.KEY}` is substituted in skill and agent content; `CLAUDE_PLUGIN_OPTION_<KEY>` goes only to hook processes, not the Bash tool | code.claude.com/docs `plugins-reference` (User configuration, Environment variables), read 2026-12-22; a test plugin run with `claude -p --plugin-dir`, Claude Code 2.1.330 | Anthropic. Authoritative; the test is observed |
 | `pluginConfigs` is keyed by plugin ID, user or managed scope only | code.claude.com/docs `settings-reference#pluginconfigs`, read 2026-12-22 | Anthropic. Authoritative |
 | Fusion API calls (units, version, extrude faces, oriented bounding box, joints, patterns, `project2`) | Fusion's API documentation through the server's `apiDocumentation` query, and tests in Fusion 2707.1.38 (2026-12-22) | Autodesk. Authoritative; the tests are observed |
-| GitHub Pages on a private repo needs a paid plan | GitHub Docs on Pages availability; not re-checked this session | GitHub. Authoritative, but re-check before relying on it |

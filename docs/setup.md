@@ -25,6 +25,8 @@ claude plugin marketplace add brio50/fusion-workshop
 claude plugin install fusion-workshop@fusion-workshop --scope project
 ```
 
+Until the plugin is published, add the marketplace from a local clone instead: `claude plugin marketplace add <path to your fusion-workshop clone>`.
+
 ## Units and rounding
 Units come from each model, so they can differ by project. Rounding is a plugin setting, so it applies to all your projects: Claude Code keeps plugin settings per user, not per project.
 
