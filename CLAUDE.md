@@ -78,25 +78,7 @@ Kept deliberately simple. Ask before changing one or adding back anything droppe
 
 ## Open tasks
 
-### List the plugin in Anthropic's directory
-
-The directory is submitted to at `claude.ai/directory/manage`, as a plugin bundle. Until the owner's organization is Verified, it refuses:
-
-- **The Fusion connection:** `.mcp.json` points at Fusion's server on the designer's own computer, and the directory asks for a fixed public address.
-- **The 3D view and other files that aren't the plugin's text:** `viewer.py`, `viewer.js`, the tests, the docs site's code, this file and `.vscode/tasks.json`.
-
-1. The owner asks for Verified status, on the portal's Submissions page under Help and appeals → Request verified. It needs a paid plan and a proven domain; whether `github.io` counts isn't known.
-2. Once Verified, validate again in the portal and work through what it reports: `claude plugin validate` checks less than the portal does.
-
-The plugin stays at the repo's root (owner's decision): one `.claude-plugin/`, one README, one license. Moving it to a subfolder is only for a finding that remains once Verified. Until it is listed, the plugin installs from its own GitHub marketplace, which needs no approval.
-
-### Bring the sofa base to the newest release
-
-In `../fusion-workshop-sofa-base`, once the release is on `main`:
-
-1. Update the installed plugin there: `claude plugin update fusion-workshop@fusion-workshop --scope project`, then restart Claude Code.
-2. With `reid-sofa-base` open in Fusion, run its check again and write its 3D view again.
-3. Set the version in its README's "Made with" line, and finish its changelog.
+None.
 
 ## Working rules
 
