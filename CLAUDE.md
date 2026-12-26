@@ -54,7 +54,13 @@ Kept deliberately simple. Ask before changing one or adding back anything droppe
 - The User Guide says what the designer needs, and links to the Developer Guide's section for the details. Requirement ids (R-#) appear in the User Guide only in those links.
 - **References** is built from `docs/_data/references.yml`. Cite an entry from any page with `{% include cite.html key="Krenisky26" %}`, which prints its number and key, such as [5, Krenisky26], linked to the entry. Every entry has an author, title, type, publisher, date and URL. BibTeX isn't possible: GitHub's Pages builder doesn't allow jekyll-scholar.
 - A page that moves keeps its old address with `redirect_from` in its front matter (jekyll-redirect-from).
-- Use only what just-the-docs offers: no `_includes/`, custom CSS or JS, toggles or icons unless the owner asks. Two includes: `_includes/cite.html` prints a citation, and `_includes/nav_footer_custom.html` holds only a comment: the theme prints its "This site uses Just the Docs" line when that file is empty, and the owner wants it hidden. No `_config.yml` setting does this in v0.12.0. Images go in `docs/assets/images/`. Navigation is front matter (`title`, `parent`, `nav_order`). Link pages by their `.md` path.
+- Use only what just-the-docs offers: no `_includes/`, custom CSS or JS, toggles or icons unless the owner asks. The owner asked for these, all through the theme's own hooks:
+  - `_includes/cite.html` prints a citation.
+  - `_includes/nav_footer_custom.html` holds only a comment: the theme prints its "This site uses Just the Docs" line when that file is empty, and the owner wants it hidden. No `_config.yml` setting does this in v0.12.0.
+  - `_includes/js/custom.js` and `_sass/custom/custom.scss`: the "On this page" list, on pages with two or more headings. On the right in a wide window, under the title in a narrow one.
+  - `_includes/head_custom.html` loads the theme's dark colours when the computer is in dark mode; `_includes/mermaid_config.js` does the same for the diagrams.
+  - `_includes/footer_custom.html`: the privacy notice Google Analytics' terms require. It stays as long as `ga_tracking` is in `_config.yml`.
+- Images go in `docs/assets/images/`. Navigation is front matter (`title`, `parent`, `nav_order`). Link pages by their `.md` path.
 - Mermaid is the theme's own; diagrams are `flowchart TD` with no layout config.
 - Leave a blank line between a heading and a table, or kramdown prints the table as text.
 - **Home's diagram,** `docs/assets/images/workflow.drawio.svg`, is the one exception: drawn in draw.io because Mermaid couldn't lay it out symmetrically. It is both the picture and the editable drawing. The owner restyled it; edit that file in draw.io Desktop, never regenerate it. Export with `drawio -x -f svg -e -b 10 --embed-svg-fonts false`.

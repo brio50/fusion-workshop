@@ -1,0 +1,38 @@
+// "On this page": the list of a page's headings (built by _includes/js/custom.js).
+// Under the page title in a narrow window; on the right, always in view, in a wide one.
+$page-toc-width: 14rem;
+$page-toc-gap: Max(0px, calc((100% - #{$nav-width + $content-width + $page-toc-width}) / 2));
+
+@media (min-width: 75rem) {
+  .side-bar {
+    width: calc(#{$page-toc-gap} + #{$nav-width});
+  }
+
+  .side-bar + .main {
+    margin-left: calc(#{$page-toc-gap} + #{$nav-width});
+    margin-right: calc(#{$page-toc-gap} + #{$page-toc-width});
+  }
+
+  .main-content .page-toc {
+    position: fixed;
+    top: $header-height;
+    right: $page-toc-gap;
+    bottom: 0;
+    width: $page-toc-width;
+    padding: $gutter-spacing $sp-4;
+    overflow-y: auto;
+    font-size: $font-size-4;
+
+    ul {
+      padding-left: 0;
+    }
+
+    li::before {
+      content: none;
+    }
+  }
+}
+
+.main-content .page-toc .page-toc-h3 {
+  margin-left: $sp-4;
+}

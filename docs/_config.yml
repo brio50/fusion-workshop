@@ -2,9 +2,9 @@ title: fusion-workshop
 description: A Claude Code plugin for designing woodworking projects in Autodesk Fusion.
 remote_theme: just-the-docs/just-the-docs@v0.12.0
 plugins:
-  - jekyll-remote-theme
   - jekyll-redirect-from
 search_enabled: true
+ga_tracking: G-1XGW3XLVP1
 mermaid:
   version: "13.0.0"
 aux_links:

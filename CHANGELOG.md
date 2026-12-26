@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- The docs list each page's headings under "On this page".
+- The docs follow the computer's light or dark setting.
+- The docs use Google Analytics, with a notice at the foot of every page.
+
 ### Changed
 
 - The docs are sorted by reader: a User Guide, a Developer Guide and a References page. Old page addresses redirect to the new ones.
