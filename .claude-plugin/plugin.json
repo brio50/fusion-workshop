@@ -10,6 +10,8 @@
   "repository": "https://github.com/brio50/fusion-workshop",
   "documentationUrl": "https://brio50.github.io/fusion-workshop/",
   "supportUrl": "https://github.com/brio50/fusion-workshop/issues",
+  "privacyPolicyUrl": "https://brio50.github.io/fusion-workshop/legal.html#privacy",
+  "icon": "./.claude-plugin/icon.png",
   "license": "MIT",
   "keywords": [
     "fusion",

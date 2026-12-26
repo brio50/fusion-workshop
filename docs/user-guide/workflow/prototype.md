@@ -50,4 +50,4 @@ Prototype is the phase for changing the model by hand: Claude edits step by step
 Edits made directly in Fusion should keep sketches fully constrained and parts tied to the layout; Claude's check reports any that aren't. The details are in the Developer Guide's Model Rules: [sketches](../../developer-guide/model-rules.md#sketches), [repeated parts](../../developer-guide/model-rules.md#repeated-parts) and [materials](../../developer-guide/model-rules.md#materials).
 
 ## Output
-A design model, saved and ready for the shop, and its latest check in `prototype/`. Next: [Production](production.md).
+A design model, saved and ready for the shop, and its latest check in `prototype/`.

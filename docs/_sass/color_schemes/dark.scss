@@ -1,0 +1,22 @@
+// Dark colours, from the plugin's icon: dark walnut, oak for links and the blade's red.
+// Replaces the theme's own "dark" scheme, so it sets everything that one sets.
+$color-scheme: dark;
+$body-background-color: #211913;
+$body-heading-color: #f8f2e9;
+$body-text-color: #dccfbf;
+$link-color: #e8ae6c;
+$nav-child-link-color: #dccfbf;
+$sidebar-color: #19130e;
+$base-button-color: #33271e;
+$btn-primary-color: #b8231a;
+$code-background-color: #0d1117; // the background of github-dark, below
+$code-linenumber-color: #e6edf3;
+$feedback-color: #3a2c21;
+$table-background-color: #2a2019;
+$search-background-color: #2a2019;
+$search-result-preview-color: #dccfbf;
+$border-color: #46362a;
+$nav-link-color: #f8f2e9;
+$nav-current-color: #ff7d6e;
+
+@import "./vendor/accessible-pygments/github-dark";

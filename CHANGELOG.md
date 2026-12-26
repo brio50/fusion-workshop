@@ -5,30 +5,24 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.1.3] - 2026-12-26
 
 ### Added
 
-- The docs list each page's headings under "On this page".
-- The docs follow the computer's light or dark setting.
-- The docs use Google Analytics, with a notice at the foot of every page.
-
-### Changed
-
-- The docs are sorted by reader: a User Guide, a Developer Guide and a References page. Old page addresses redirect to the new ones.
+- An icon for the plugin's directory listing, and the listing's privacy link (`icon.png`, `plugin.json`).
+- The docs use Google Analytics, disclosed with the license on a new Legal page (`legal.md`).
 - Fusion Notes, a new page, lists how Fusion was seen to behave and the rule each observation led to (`fusion-notes.md`).
-- The Prototype page says how to edit the model in Fusion (`prototype.md`).
-
-## [0.1.3] - 2026-12-24
-
-### Added
-
-- An icon for the plugin's directory listing (`icon.png`).
+- The docs list each page's headings under "On this page", and end each page with Back and Next links.
+- The docs have light and dark colours from the icon: white, brown and red, or dark walnut. They follow the computer's setting, and a bulb button switches them.
+- The docs show the plugin's icon beside the site's title and in the browser tab.
 
 ### Changed
 
 - The Fusion MCP Server's address is a plugin setting, `fusion_mcp_url`, in place of the `FUSION_MCP_URL` environment variable, as Anthropic's plugin directory requires (`.mcp.json`, `plugin.json`).
+- The docs are sorted by reader: a User Guide, a Developer Guide and a References page. Old page addresses redirect to the new ones.
+- The docs sidebar starts with every section open, and the top bar stays in view while scrolling.
 - Setup gives the install steps from GitHub only (`setup.md`).
+- The Prototype page says how to edit the model in Fusion (`prototype.md`).
 
 ## [0.1.2] - 2026-12-24
 

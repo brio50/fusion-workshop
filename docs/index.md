@@ -3,13 +3,15 @@ title: Home
 nav_order: 1
 ---
 
-# fusion-workshop
-
 A Claude Code plugin for woodworking in Autodesk Fusion. The designer describes a piece; Claude models it in Fusion and writes a parts list for the shop.
 
 ## How It Works
 
-![How it works: an idea goes through Concept, Prototype and Production to a parts list](assets/images/workflow.drawio.svg)
+{::nomarkdown}
+<div class="workflow" role="img" aria-label="How it works: an idea goes through Concept, Prototype and Production to a parts list">
+{% include_relative assets/images/workflow.drawio.svg %}
+</div>
+{:/}
 
 What the designer does and what Claude does at each phase: [Concept](user-guide/workflow/concept.md), [Prototype](user-guide/workflow/prototype.md) and [Production](user-guide/workflow/production.md).
 
