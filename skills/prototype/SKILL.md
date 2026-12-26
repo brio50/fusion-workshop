@@ -5,7 +5,7 @@ description: Prototype phase of fusion-workshop. Moves a draft model to the desi
 
 # Prototype
 
-Spec: `docs/workflow/prototype.md`. Read the `core` skill first; its rules apply to everything here. Command: `/fusion-workshop:prototype`. Input: a draft model. Output: a design model, saved and ready for the shop, and its latest check in `prototype/`. You may run this phase yourself when the draft model is ready (R-12), but you never save.
+Spec: `docs/user-guide/workflow/prototype.md`. Read the `core` skill first; its rules apply to everything here. Command: `/fusion-workshop:prototype`. Input: a draft model. Output: a design model, saved and ready for the shop, and its latest check in `prototype/`. You may run this phase yourself when the draft model is ready (R-12), but you never save.
 
 ## A. Moving a draft model to the design model
 

@@ -1,12 +1,13 @@
 ---
 title: Requirements
-parent: Reference
+parent: Developer Guide
 nav_order: 1
+redirect_from: /reference/requirements.html
 ---
 
 # Requirements
 
-What the first release must do: the plugin's own requirements, not those in a project's brief. Requirements (R-#) say what the plugin **shall** do; objectives (O-#) what it **should** do, where possible. A release is checked against this list; anything not on it isn't promised. Verification names the tests in `tests/fusion/` that cover each one (see the repo's CONTRIBUTING.md); "none yet" means nothing tests it so far.
+What the first release must do: the plugin's own requirements, not those in a project's brief. Requirements (R-#) say what the plugin **shall** do; objectives (O-#) what it **should** do, where possible. A release is checked against this list; anything not on it isn't promised. Verification names the tests in `tests/fusion/` that cover each one (see [CONTRIBUTING.md](https://github.com/brio50/fusion-workshop/blob/main/CONTRIBUTING.md)); "none yet" means nothing tests it so far.
 
 | Id | Description | Verification |
 |---|---|---|

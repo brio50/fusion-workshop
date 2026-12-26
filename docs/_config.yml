@@ -3,6 +3,7 @@ description: A Claude Code plugin for designing woodworking projects in Autodesk
 remote_theme: just-the-docs/just-the-docs@v0.12.0
 plugins:
   - jekyll-remote-theme
+  - jekyll-redirect-from
 search_enabled: true
 mermaid:
   version: "13.0.0"

@@ -1,15 +1,16 @@
 ---
-title: Model rules
-parent: Reference
+title: Model Rules
+parent: Developer Guide
 nav_order: 2
+redirect_from: /reference/model-rules.html
 ---
 
-# Model rules
+# Model Rules
 
-How the plugin builds and changes a design, so that it resizes without breaking. The rules follow Autodesk's own guidance; see [Sources](sources.md). The `core` skill carries out these rules, and Claude's check after every change verifies them (R-7 to R-9 and R-15 in [Requirements](requirements.md)).
+How the plugin builds and changes a design, so that it resizes without breaking. The rules follow Autodesk's own guidance, cited where it applies and listed in [References](../references.md). The `core` skill carries out these rules, and Claude's check after every change verifies them (R-7 to R-9 and R-15 in [Requirements](requirements.md)).
 
-## One design
-A project is one Fusion design. Each part is a component inside it, so the parts all share the same parameters. There are no separate part files.
+## One Design
+A project is one Fusion design. Each part is a component inside it, so the parts all share the same parameters. There are no separate part files {% include cite.html key="ADSK-Intent" %}. Fusion lists components in a bill of materials {% include cite.html key="ADSK-Components" %}.
 
 ```mermaid
 flowchart TD
@@ -27,8 +28,8 @@ Reference shapes are things the piece is built around but that aren't part of it
 ## Materials
 Each part has a physical material from Fusion's Material Library, which also gives it its colour. Wood parts get the wood named in the brief, such as Walnut, or plain Wood, which looks like oak, when none is named; hardware gets Steel or Brass. Fusion gives a new part Steel by default, which would make a wood part about 12.5 times too heavy. Reference shapes keep a colour only: they aren't made, so their weight doesn't matter (R-20 in [Requirements](requirements.md)).
 
-## Build order
-In Fusion's timeline, every step depends only on earlier ones:
+## Build Order
+In Fusion's timeline, every step is named for what it does {% include cite.html key="McGarry26" %} and depends only on earlier ones:
 
 ```mermaid
 flowchart TD
@@ -36,7 +37,7 @@ flowchart TD
 ```
 
 ## Sketches
-Every sketch is fully constrained: its shape and position are completely fixed by rules and sizes, so nothing can drift.
+Every sketch is fully constrained: its shape and position are completely fixed by rules and sizes, so nothing can drift {% include cite.html key="ADSK-Sketch" %}. The rules come before the sizes, and most sizes derive from a few main ones {% include cite.html key="Krenisky26" %}; centring is done with rules, and sizes are linked to parameters {% include cite.html key="ADSK-Exam20" %}. A rebuild warning is never ignored {% include cite.html key="Strater17" %}.
 
 ```mermaid
 flowchart TD
@@ -47,7 +48,7 @@ flowchart TD
 
 A board is sketched as its cross-section, thickness by width, then pulled out along its length. That direction is the grain, so the parts list gives each board's length along the grain.
 
-## Repeated parts
+## Repeated Parts
 A repeated part is one component used several times.
 
 ```mermaid
@@ -61,4 +62,10 @@ flowchart TD
 
 Left and right parts that differ, such as a pair of sides with dados facing in, are two parts, each tied to the layout.
 
-Nothing is placed at fixed coordinates; every part is tied to the layout, so it moves when the sizes change.
+Nothing is placed at fixed coordinates; every part is tied to the layout, so it moves when the sizes change {% include cite.html key="McGarry26" %}.
+
+## Choices Without a Source
+These are the project's own decisions, not Autodesk guidance:
+- One design, with no separate part files.
+- Units from each model, and rounding as one plugin setting for all projects.
+- The parts list as a CSV file.

@@ -1,6 +1,8 @@
 ---
 title: Setup
-nav_order: 2
+parent: User Guide
+nav_order: 1
+redirect_from: /setup.html
 ---
 
 # Setup
@@ -10,12 +12,12 @@ nav_order: 2
 - **Claude Code:** the terminal, desktop app or VS Code extension.
 - **Git (optional):** without it, Fusion's version history is the only record.
 
-## Set up Fusion once
+## Set Up Fusion Once
 1. Preferences → General → API: turn on **Fusion MCP Server**.
 2. Preferences → General: set **Default modeling orientation** to **Z up**.
 3. Keep a design open while working; Claude can only reach Fusion then.
 
-## Add the plugin to a project
+## Add the Plugin to a Project
 In the project folder:
 
 ```bash
@@ -23,7 +25,7 @@ claude plugin marketplace add brio50/fusion-workshop
 claude plugin install fusion-workshop@fusion-workshop --scope project
 ```
 
-## Units and rounding
+## Units and Rounding
 Units come from each model, so they can differ by project. Rounding is a plugin setting, so it applies to all of the designer's projects: Claude Code keeps plugin settings per user, not per project.
 
 - **Units:** inches or millimetres, from the model's own setting (Document Settings → Units in Fusion's browser). Set them before saving the draft model as the design model, in the [Prototype](workflow/prototype.md) phase.
@@ -35,6 +37,6 @@ Units come from each model, so they can differ by project. Rounding is a plugin 
 | `standard` (default) | 1/16" | 1 mm |
 | `fine` | 1/32" | 0.5 mm |
 
-Claude reads the model's units and uses the matching column: with `standard`, an inch model rounds up to the next 1/16" and a metric model to the next 1 mm. Sizes always round up, never down: 3.53" becomes 3-9/16". A size already on a step, such as 3/4", stays. The sizes Claude enters and the sizes it reports, the parts list included, are rounded. A size the model works out from other sizes, such as a leg spacing that follows from the width, stays exact in Fusion and is rounded only when shown, so the sizes stay linked.
+Claude reads the model's units and uses the matching column: with `standard`, an inch model rounds up to the next 1/16" and a metric model to the next 1 mm. Sizes always round up, never down: 3.53" becomes 3-9/16". A size already on a step, such as 3/4", stays. The sizes Claude enters and the sizes it reports, the parts list included, are rounded. A size the model works out from other sizes, such as a leg spacing that follows from the width, stays exact in Fusion and is rounded only when shown, so the sizes stay linked. The exact rule is R-4 in the Developer Guide's [Requirements](../developer-guide/requirements.md).
 
 Next: [Workflow](workflow/index.md).

@@ -85,10 +85,10 @@ Lines that began or ended with a quote came back mangled **[observed 2026-12-19]
 
 ## Phases and models
 
-Spec: `docs/workflow/`. Three phases, each with a command: Concept (`concept`), Prototype (`prototype`) and Production (`production`). Their outputs are the draft model (unsaved), the design model (saved) and the parts list. Say "model" to the user, not "design", except for Fusion's own names.
+Spec: `docs/user-guide/workflow/`. Three phases, each with a command: Concept (`concept`), Prototype (`prototype`) and Production (`production`). Their outputs are the draft model (unsaved), the design model (saved) and the parts list. Say "model" to the user, not "design", except for Fusion's own names.
 
 ### The project folder
-One folder per phase, in the user's project folder, the folder Claude Code runs in (spec: `docs/workflow/index.md`, "Where things live"):
+One folder per phase, in the user's project folder, the folder Claude Code runs in (spec: `docs/user-guide/workflow/index.md`, "Where Things Live"):
 - `concept/`: everything the concept comes from: the brief (`brief.md`: Intent, Requirements, Design; R-19), sketches, photos, AI art, product specs, measurements. Read the brief first, then the rest.
 - `prototype/`: the latest check of the design model and its 3D view, or its screenshots if the view can't be written (see [Writing the check](#writing-the-check)).
 - `production/`: the parts list.
@@ -132,7 +132,7 @@ One folder per phase, in the user's project folder, the folder Claude Code runs 
 ### The model
 - Parametric, with Hybrid intent: `design.designType = ParametricDesignType`, then `design.designIntent = DesignIntentTypes.HybridDesignIntentType` **[API docs]**. New documents were already Hybrid **[observed 2026-12-20]**; set it anyway.
 - Hybrid holds components and modeling in one model; Part can't hold components, and Assembly can't model **[API docs: Programming for Design Intent]**.
-- One Fusion design per project, one component per part (R-5). The spec is `docs/reference/model-rules.md`; this skill is how to do it through the API.
+- One Fusion design per project, one component per part (R-5). The spec is `docs/developer-guide/model-rules.md`; this skill is how to do it through the API.
 
 ### Key sizes (drivers)
 - The main sizes and the user's size limits are user parameters (R-6), a handful. The docs set no limit on the count.
