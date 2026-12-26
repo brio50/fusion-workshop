@@ -30,7 +30,7 @@ import adsk.fusion
 # Display colours for wood appearances, which are textures with no flat colour in Fusion. Approximate.
 WOODS = {'walnut': (0.42, 0.27, 0.19), 'cherry': (0.62, 0.36, 0.24), 'oak': (0.70, 0.55, 0.36),
          'maple': (0.85, 0.74, 0.56), 'pine': (0.86, 0.71, 0.48), 'ash': (0.80, 0.70, 0.54),
-         'birch': (0.87, 0.77, 0.60), 'mahogany': (0.50, 0.25, 0.17)}
+         'birch': (0.87, 0.77, 0.60), 'mahogany': (0.50, 0.25, 0.17), 'bamboo': (0.85, 0.71, 0.48)}
 DEFAULT = {'part': (0.70, 0.55, 0.38), 'hardware': (0.60, 0.63, 0.65), 'reference': (0.75, 0.75, 0.75)}
 # Appearance properties that hold a flat colour, in the order they are tried. Seen in Fusion 2707.1.38:
 # "Leather - Green" has opaque_albedo, "Steel - Satin" has metal_f0, "Walnut" has neither.

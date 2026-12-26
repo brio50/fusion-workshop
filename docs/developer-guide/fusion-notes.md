@@ -18,6 +18,8 @@ All were seen in Fusion 2707.1.38; another version may differ.
 | A part jointed to the layout, or in a pattern that is, followed when the layout moved. | Uses joints and patterns for every copy. |
 | A rectangular pattern repeats its first count in the second direction unless told otherwise. | Always sets the second count to 1. |
 | A new part's material is Steel, about 12.5 times too heavy for wood. | Gives every part a material. |
+| Maple, Birch, Ash and a few other wood materials look plain grey. | Keeps the material and sets the nearest wood's look on top. |
+| Clearing a part's appearance when none was set on it shows the warning "This appearance cannot be deleted". | Clears an appearance only when one was set on the part. |
 | A position read in the same script as a change can be out of date. | Reads positions in a separate call. |
 | A script that fails is undone. | Fixes the script and runs it again, with nothing to clean up. The check also uses this: it tries every parameter, then fails on purpose. |
 | After such an undo, the document still counts as modified, though nothing in it changed. | Tells the designer there is nothing to save. |

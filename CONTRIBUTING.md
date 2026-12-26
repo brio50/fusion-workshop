@@ -34,7 +34,7 @@ Ask Claude, in a session in this repo, to run them. Each file is one step, run a
 | 7 | `test_rounding.py` (read-only) | Rounds sizes the shop way, in inches and millimetres, `coarse`, `standard` and `fine`. |
 | 8 | `test_parts_build.py`, `test_parts_check.py`, then `test_viewer.py` | Builds parts, a subassembly, hardware and a reference shape, then compares the parts list with hand-worked rows, then checks the 3D view of the same model. The checks set the units, so they aren't read-only. |
 | 9 | `cleanup.py` | Empties it again. |
-| 10 | `test_material_build.py`, then `test_material_check.py` (read-only) | Gives parts Walnut, Wood, Brass and Steel, one an appearance first, then compares each material, appearance and density with the library's. |
+| 10 | `test_material_build.py`, then `test_material_check.py` (read-only) | Gives parts Walnut, Wood, Maple, Brass and Steel, some with an appearance set before or after, then compares each material, appearance and density with the library's. |
 | 11 | `cleanup.py` | Empties it again. |
 | 12 | `test_drive_build.py`, `test_drive_try.py`, then `test_drive_check.py` (read-only) | Builds a part whose parameters do and don't drive it, tries each one, then checks that Fusion undid the tries. `test_drive_try.py` always ends with an error; "undo on purpose" means it passed. |
 | 13 | `cleanup.py` | Empties it again. |

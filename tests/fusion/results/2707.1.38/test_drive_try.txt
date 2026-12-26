@@ -1,4 +1,5 @@
 fusion=2707.1.38
+PASS | a hundredth of a millimetre, and one body more, are changes
 PASS | bays + 1 | changed= | failed=
 PASS | bays + 1 | put back
 PASS | bays - 1 | changed= | failed=
@@ -8,6 +9,7 @@ PASS | count + 1 | put back
 PASS | count - 1 | changed= | failed=Row
 PASS | count - 1 | put back
 PASS | every change was tried
+PASS | float noise at a rounding edge, and another order, are no change
 PASS | hole + 1 mm | changed=Block | failed=
 PASS | hole + 1 mm | put back
 PASS | idle + 1 mm | changed= | failed=
@@ -16,4 +18,4 @@ PASS | size + 1 mm | changed=Block | failed=
 PASS | size + 1 mm | put back
 PASS | tall + 1 mm | changed=Block | failed=
 PASS | tall + 1 mm | put back
-summary | passed=17 | failed=0
+summary | passed=19 | failed=0

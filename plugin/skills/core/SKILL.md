@@ -186,17 +186,21 @@ A board's sketch is its cross-section (thickness × width), extruded along its l
 - **Never hold a part with an as-built joint or a rigid group:** a part held that way to a jointed part didn't follow when the layout moved **[observed 2026-12-22]**. Use a joint to the layout or to the part.
 
 ### Materials
-Give every part a physical material, not only an appearance (R-20). The material brings its own appearance, so one setting gives the part its colour and Fusion the right weight. A new body's material is `Steel`, Fusion's default, so a wood part left alone weighs as steel, about 12.5 times too much **[observed 2026-12-24]**.
+Give every part a physical material, not only an appearance (R-20). The material gives Fusion the right weight, and most bring their own look. A new body's material is `Steel`, Fusion's default, so a wood part left alone weighs as steel, about 12.5 times too much **[observed 2026-12-24]**.
 - **Wood parts:** the wood the brief or the user names, from the `Fusion Material Library`, which has `Walnut`, `Cherry`, `Maple`, `Oak, Red`, `Oak, White`, `Ash`, `Birch`, `Pine` and others **[observed 2026-12-24]**. With none named, `Wood`, which looks like oak. A wood the library doesn't have: use `Wood` and tell the user.
+- **Woods with no look of their own:** `Maple`, `Birch`, `Ash`, `Redwood`, `MDF Medium Density Fiberboard` and the `Plywood` and `Softwood` materials come in a plain grey, `Surface - Matte` **[observed 2026-12-26]**. Keep the material, for its weight, and set the nearest wood from the `Fusion Appearance Library` on top of it: `Bamboo Light - Semigloss` for maple, birch and ash (pale, no knots), `Pine` for the softwoods, or `Oak`, `Cherry`, `Mahogany` or `Walnut`. Tell the user which.
 - **Hardware** (`Hardware: ...`): `Steel` or `Brass`, as the brief or the user says; `Steel` if neither does.
 - **Reference shapes** keep an appearance only, see-through as above; they aren't in the parts list, so their weight doesn't matter.
-- **Set it on each body, then clear any appearance on top of it:**
+- **Set it on each body, then clear an appearance set earlier, only if there is one:**
   ```python
   mats = app.materialLibraries.itemByName('Fusion Material Library').materials
   body.material = mats.itemByName('Walnut')
-  body.appearance = None     # removes an appearance set earlier, so the material's own shows [API docs]
+  if body.appearanceSourceType != adsk.core.AppearanceSourceTypes.MaterialAppearanceSource:
+      body.appearance = None     # removes the appearance set earlier, so the material's own shows [API docs]
+  # Only for a wood with no look of its own, such as Maple:
+  # body.appearance = app.materialLibraries.itemByName('Fusion Appearance Library').appearances.itemByName('Bamboo Light - Semigloss')
   ```
-  An appearance set on the body earlier stayed on top of the new material until cleared, though the weight followed the material **[observed 2026-12-24]**. Fusion's API docs say such an appearance reports `appearanceSourceType` `OverrideAppearanceSource`; Fusion 2707.1.38 reported `BodyAppearanceSource`, and `MaterialAppearanceSource` once cleared **[observed 2026-12-24]**. `test_material_*.py` checks each case: material, appearance and its source, and the density from Fusion's own mass and volume; all 21 checks passed **[observed 2026-12-24]**.
+  Clearing without that check, on a part with nothing to clear, shows the user a warning: "This appearance cannot be deleted because it is linked with an applied Physical Material". Setting the material, clearing an appearance set earlier, and setting one on top showed none **[observed 2026-12-26]**. An appearance set on the body earlier stayed on top of the new material until cleared, though the weight followed the material **[observed 2026-12-24]**. Fusion's API docs say such an appearance reports `appearanceSourceType` `OverrideAppearanceSource`; Fusion 2707.1.38 reported `BodyAppearanceSource`, and `MaterialAppearanceSource` once cleared **[observed 2026-12-24]**. `test_material_*.py` checks each case: material, appearance and its source, and the density from Fusion's own mass and volume; all 27 checks passed **[observed 2026-12-26]**.
 
 ### Timeline order
 Steps go in this order, each named for what it does ("Stretcher pattern", not "Pattern17"):
@@ -256,7 +260,7 @@ Write every check of a design model to the user's project folder (R-15); a draft
 Change each user parameter a little, read the model, and put it back; then raise, so Fusion undoes everything. The reference code is `try_parameters()` in the repo's `tests/fusion/common.py`.
 1. Record every body's volume, centre of mass and box, by component. The centre of mass shows a hole that moved inside its part. Go by component, not occurrence: a pattern that shrinks and grows again names its copies anew.
 2. For each parameter, add 1 mm or 1 degree; for a count, add one, then take one away, but not below one. Record which components changed and which timeline items aren't healthy. Reading in the same script is the exception here, because the undo leaves nothing to read later: jointed and patterned copies did show their new positions **[observed 2026-12-26]**. If a parameter seems to change nothing, check what uses it before reporting that.
-3. Set the exact original expression back and compare. A model that didn't come back is a failure even when every item is healthy.
+3. Set the exact original expression back and compare within a small tolerance, 0.0001 cm. Don't compare rounded numbers: a door edge at 1/16" came back the same and still rounded two ways **[observed 2026-12-26]**. A model that didn't come back is a failure even when every item is healthy.
 4. Print the report, then `raise Exception('undo on purpose')`. The call comes back as failed; that is meant.
 5. In a separate read-only call, confirm that every expression, the timeline's health and the bodies are as before. If not, stop and tell the user.
 

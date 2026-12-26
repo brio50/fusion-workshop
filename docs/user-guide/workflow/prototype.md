@@ -51,7 +51,7 @@ Prototype is the phase for changing the model by hand: Claude edits step by step
 - **Repeated parts:** four identical legs are one part used four times, so a change to one changes all four, and the parts list says "Leg ×4".
 - **The layout:** every part is tied to the layout, so it moves when the sizes change.
 - **Hardware:** screws, inserts and brackets are components named "Hardware: ...", such as "Hardware: 1/4-20 insert", so the parts list counts them. They are left out of the size limits, so a bolt can reach into what it holds.
-- **Materials:** each part has a Fusion material, such as Walnut, which sets both its colour and its weight.
+- **Materials:** each part has a Fusion material, such as Walnut, which sets its weight and, for most woods, its colour. Fusion has no colour for some, such as Maple; Claude gives those the look of the nearest wood and says which.
 - **Reference shapes:** things the piece is built around but that aren't part of it, such as the sofa a base sits under, are components named "Reference: ...", such as "Reference: Sofa". They are see-through, tied to the layout like any part, and left out of the parts list and the size limits.
 
 Edits made directly in Fusion should keep sketches fully constrained and parts tied to the layout; Claude's check reports any that aren't. The details are in the Developer Guide's Model Rules: [sketches](../../developer-guide/model-rules.md#sketches), [repeated parts](../../developer-guide/model-rules.md#repeated-parts) and [materials](../../developer-guide/model-rules.md#materials).

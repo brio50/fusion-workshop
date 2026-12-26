@@ -23,7 +23,7 @@ fusion-workshop is a Claude Code plugin for designing woodworking projects in Au
 - `plugin/`: the plugin, everything a designer installs and nothing else. Its own `README.md` says what it runs and connects to, as Anthropic's directory asks, and its `LICENSE.md` is a copy of the root's.
 - `plugin/.claude-plugin/plugin.json`: the plugin `fusion-workshop`, its version, and its homepage `https://brio50.github.io/fusion-workshop/`.
 - `.claude-plugin/marketplace.json`: a marketplace, also named `fusion-workshop`, listing `plugin/` (`source: "./plugin"`) as its one plugin.
-- `plugin/.mcp.json`: declares `autodesk-fusion` at the plugin setting `fusion_mcp_url`, whose default is `http://127.0.0.1:27182/mcp`. Anthropic's directory refuses a literal `http://` address here, but accepts a setting.
+- `plugin/.mcp.json`: declares `autodesk-fusion` at the plugin setting `fusion_mcp_url`, whose default is `http://127.0.0.1:27182/mcp`. Anthropic's directory refuses a literal `http://` address here, and accepts a setting only from an organization it has Verified.
 - `plugin/skills/core/SKILL.md`: the rules for any Fusion work. `concept/`, `prototype/` and `production/` beside it: the three commands, each building on `core`.
 - `plugin/skills/core/viewer.py`: writes the 3D view, `prototype/<model name>-3d.html`, from inside Fusion (standard library only). It is loaded with `exec` and `__file__` set, so it finds the page beside it: `viewer.html` (layout), `viewer.css` (styles) and `viewer.js` (the plain WebGL viewer). It puts the CSS and JS inline and fills the placeholders (`__TITLE__`, `__INFO__`, `__MESH__`) with `str.replace`, so the page written is one offline file. No templating engine, no framework. Screenshots go in `prototype/` only if the view fails.
 - `tests/fusion/`: tests run inside Fusion through the MCP server, one file per step. `common.py` holds the reference code for the layout test, the parameter test, the grain read, rounding and the parts list; keep the skills in step with it.
@@ -43,7 +43,7 @@ Kept deliberately simple. Ask before changing one or adding back anything droppe
 - **The plugin's own requirements,** `docs/developer-guide/requirements.md`, are not a brief: one flat table of Id, Description and Verification, R-# "shall", O-# "should".
 - **The project folder:** `concept/` (everything the concept comes from), `prototype/` (the latest check, `<model name>-check.md`, replaced each time), `production/` (the parts list).
 - **The parts list,** `production/<model name>-parts.csv`: columns `kind`, `name`, `count`, `thickness`, `width`, `length`, `units`. Inches as dashed fractions (`3/4`, `1-1/2`), never decimals; metric in millimetres. Length is the extrusion direction; with none readable, Claude asks. Hardware is `Hardware: ...` components; reference shapes (`Reference: ...`) are see-through, tied to the layout, and left out of the list and the size limits. On a failing check the list is written only if the user says so, starting with `check` rows (R-18). A final `source` row gives the Fusion version (R-17).
-- **Units** come from each Fusion design. **Rounding** is one plugin setting, `rounding`: `coarse` (1/8" or 2 mm), `standard` (1/16" or 1 mm) or `fine` (1/32" or 0.5 mm), always rounding up. It can't be per project: Claude Code keeps plugin settings in user or managed settings only.
+- **Units** come from each Fusion design. **Rounding** is one plugin setting, `rounding`, typed as free text because the directory refuses `options` on a setting a skill reads: `coarse` (1/8" or 2 mm), `standard` (1/16" or 1 mm) or `fine` (1/32" or 0.5 mm), always rounding up. It can't be per project: Claude Code keeps plugin settings in user or managed settings only.
 - **Fusion is the only record** of the design: no TOML files, no pull or push.
 - **Not built yet,** shown on Home as such: cut list, drawings, assembly steps (issues #2 to #4).
 - **Dropped:** joinery, species, stock, milling sizes, a parameter limit, per-value source notes, mirrored parts (handed parts are two components, each jointed to the layout), and chamfers or roundovers made by Claude.
@@ -79,7 +79,24 @@ Kept deliberately simple. Ask before changing one or adding back anything droppe
 
 ## Open tasks
 
-None.
+### List the plugin in Anthropic's directory
+
+The directory is submitted to at `claude.ai/directory/manage`, as a plugin bundle with the plugin path `plugin`. Two things stop it while the owner's organization isn't Verified. The owner decides how to go on:
+
+1. **The Fusion connection:** `plugin/.mcp.json` points at Fusion's server on the designer's own computer, and the directory asks for a fixed public address. No change to the plugin meets that except dropping the file and having the designer add the server by hand.
+2. **The 3D view:** `viewer.py`, `viewer.js`, `viewer.css` and `viewer.html` count as scripts or restricted files. Meeting that means dropping the 3D view.
+
+- **The way that keeps both:** the owner asks for Verified status, on the portal's Submissions page under Help and appeals → Request verified. It needs a paid plan and a proven domain; whether `github.io` counts isn't known.
+- **After a decision,** validate again in the portal with the plugin path `plugin`, and work through what it reports: `claude plugin validate` checks less than the portal does.
+- Until it is listed, the plugin installs from its own GitHub marketplace, which needs no approval.
+
+### Bring the sofa base to the newest release
+
+In `../fusion-workshop-sofa-base`, once the release is on `main`:
+
+1. Update the installed plugin there: `claude plugin update fusion-workshop@fusion-workshop --scope project`, then restart Claude Code.
+2. With `reid-sofa-base` open in Fusion, run its check again and write its 3D view again.
+3. Set the version in its README's "Made with" line, and finish its changelog.
 
 ## Working rules
 
@@ -122,6 +139,7 @@ Every fact gets a named source and its credibility, as in the `core` skill's tag
 | just-the-docs options: `remote_theme`, `mermaid.version`, `color_scheme`, `aux_links`, and the `_includes/` hooks | just-the-docs v0.12.0 source | The theme's maintainers. Authoritative for that version |
 | `${user_config.KEY}` is substituted in skill content; with no value saved it is left unreplaced | code.claude.com/docs `plugins-reference`, read 2026-12-22; a test plugin, Claude Code 2.1.330 | Anthropic. Authoritative; the test is observed |
 | The directory's rule for MCP server addresses | claude.com/docs `plugins/pre-submission-checklist`, read 2026-12-24 | Anthropic. Authoritative |
+| From an organization that isn't Verified, the directory accepts no scripts (`viewer.py`, `viewer.js`, `tests/fusion/`), and only MCP servers with a fixed public address | The developer portal's validation report, 2026-12-26; its public checklist doesn't say so | Anthropic. Authoritative |
 | A setting's `default` fills `${user_config.KEY}` in `.mcp.json` when nothing is saved | `claude mcp list` with the plugin loaded, Claude Code 2.1.330 | Observed |
 | `pluginConfigs` is keyed by plugin ID, user or managed scope only | code.claude.com/docs `settings-reference#pluginconfigs`, read 2026-12-22 | Anthropic. Authoritative |
 | Fusion API calls (units, version, extrude faces, oriented bounding box, joints, patterns, `project2`) | Fusion's API documentation through the server's `apiDocumentation` query, and tests in Fusion 2707.1.38 | Autodesk. Authoritative; the tests are observed |

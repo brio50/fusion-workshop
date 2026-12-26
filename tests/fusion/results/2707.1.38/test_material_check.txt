@@ -8,6 +8,12 @@ PASS | Board leather cleared | material | Walnut
 PASS | Board leather left | appearance | Leather - Weathered | source=1 (material=0, body=1)
 PASS | Board leather left | density from mass and volume | 608 kg/m3 (library: 608, 630)
 PASS | Board leather left | material | Walnut
+PASS | Board maple as bamboo | appearance | Bamboo Light - Semigloss | source=1 (material=0, body=1)
+PASS | Board maple as bamboo | density from mass and volume | 705 kg/m3 (library: 705, 570)
+PASS | Board maple as bamboo | material | Maple
+PASS | Board maple | appearance | Surface - Matte | source=0 (material=0, body=1)
+PASS | Board maple | density from mass and volume | 705 kg/m3 (library: 705, 570)
+PASS | Board maple | material | Maple
 PASS | Board walnut | appearance | Walnut | source=0 (material=0, body=1)
 PASS | Board walnut | density from mass and volume | 608 kg/m3 (library: 608, 630)
 PASS | Board walnut | material | Walnut
@@ -20,4 +26,4 @@ PASS | Hardware: brass | material | Brass
 PASS | Hardware: steel | appearance | Steel - Satin | source=0 (material=0, body=1)
 PASS | Hardware: steel | density from mass and volume | 7850 kg/m3 (library: 7850, 7850)
 PASS | Hardware: steel | material | Steel
-summary | passed=21 | failed=0
+summary | passed=27 | failed=0
