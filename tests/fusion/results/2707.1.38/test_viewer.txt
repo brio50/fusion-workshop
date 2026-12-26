@@ -11,7 +11,7 @@ PASS | millimetres | positions match Fusion bounding boxes | worst=0.0311 | tole
 PASS | millimetres | triangles, normals and edges well formed
 PASS | name not open | refused | no saved model named 'fusion_workshop_no_such_model' is open: open it in Fusion, or save it first
 PASS | opacity as Fusion shows it | [('Cushion', 1.0), ('Drawer side', 1.0), ('Hardware: 1/4-20 insert', 1.0), ('Knob', 1.0), ('Rail', 1.0), ('Reference: Sofa', 0.35), ('Shelf', 1.0)]
-PASS | page data reads back unchanged | bytes=73078 | bodies=11 | triangles=336
+PASS | page data reads back unchanged | bytes=73071 | bodies=11 | triangles=336
 PASS | title escaped in the page
 PASS | two drawer side occurrences told apart | ['Drawer:1/Drawer side:1', 'Drawer:1/Drawer side:2']
 summary | passed=15 | failed=0

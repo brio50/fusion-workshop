@@ -235,7 +235,7 @@ def own_bodies_box(occ):
 # ---------- the parameter test (skills/core/SKILL.md, "The parameter test") ----------
 
 def model_shape(design):
-    """Every body's volume, centre of mass and box in cm, sorted, by component name.
+    """Every body's volume, centre of mass and box in cm, by component name. Compare two with changed_components().
 
     By component, not by occurrence: a pattern that shrinks and grows again names its copies anew.
     The centre of mass shows a hole that moves inside a body whose box and volume stay the same.
@@ -245,9 +245,29 @@ def model_shape(design):
     for name, bodies in [(root.name, root.bRepBodies)] + [(o.component.name, o.bRepBodies) for o in root.allOccurrences]:
         for b in bodies:
             p, box = b.physicalProperties, b.boundingBox
-            out.setdefault(name, []).append([round(v, 4) + 0.0 for v in (
-                p.volume, *p.centerOfMass.asArray(), *box.minPoint.asArray(), *box.maxPoint.asArray())])
-    return {name: sorted(rows) for name, rows in out.items()}
+            out.setdefault(name, []).append([p.volume, *p.centerOfMass.asArray(),
+                                             *box.minPoint.asArray(), *box.maxPoint.asArray()])
+    return out
+
+
+def same_bodies(a, b, tolerance=1e-4):
+    """Whether two lists of bodies match in any order, every number within the tolerance (cm or cm^3).
+
+    Rounding instead of a tolerance raises a false alarm: a door edge at 1/16", 0.15875 cm, came back within
+    1e-14 cm, and still rounded once to 0.1587 and once to 0.1588 [observed 2026-12-26].
+    """
+    left = list(b)
+    for row in a:
+        match = next((r for r in left if all(abs(u - v) < tolerance for u, v in zip(row, r))), None)
+        if match is None:
+            return False
+        left.remove(match)
+    return not left
+
+
+def changed_components(a, b):
+    """The names of the components whose bodies differ between two model_shape() results, sorted."""
+    return sorted(n for n in set(a) | set(b) if not same_bodies(a.get(n, []), b.get(n, [])))
 
 
 def try_parameters(design):
@@ -268,8 +288,8 @@ def try_parameters(design):
             now = model_shape(design)
             failed = [tl.item(i).name for i in range(tl.count) if tl.item(i).healthState != HEALTHY]
             p.expression = expr
-            changed = sorted(n for n in set(base) | set(now) if base.get(n) != now.get(n))
-            rows.append((p.name, step, changed, failed, p.expression == expr and model_shape(design) == base))
+            back = p.expression == expr and not changed_components(base, model_shape(design))
+            rows.append((p.name, step, changed_components(base, now), failed, back))
     return rows
 
 

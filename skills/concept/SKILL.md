@@ -1,6 +1,6 @@
 ---
 name: concept
-description: Concept phase of fusion-workshop. Drafts a new, unsaved Fusion model of a woodworking piece from the project's brief (concept/brief.md: intent, requirements, design) and everything else in its concept/ folder, or writes the brief with the user first, and rebuilds it from scratch while the user refines it. Use when the user describes a piece to build or asks for changes to a draft model.
+description: "Concept phase of fusion-workshop. Drafts a new, unsaved Fusion model of a woodworking piece from the project's brief (concept/brief.md: intent, requirements, design) and everything else in its concept/ folder, or writes the brief with the user first, and rebuilds it from scratch while the user refines it. Use when the user describes a piece to build or asks for changes to a draft model."
 ---
 
 # Concept

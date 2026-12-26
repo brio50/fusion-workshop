@@ -1,6 +1,6 @@
 {
   "name": "fusion-workshop",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Design woodworking projects in Autodesk Fusion: parametric, fully constrained models you resize by changing a few parameters, and a parts list.",
   "author": {
     "name": "brio50",
@@ -23,12 +23,7 @@
     "rounding": {
       "type": "string",
       "title": "Rounding",
-      "description": "How finely Claude rounds up the sizes it enters and reports: coarse is the next 1/8\" or 2 mm, standard the next 1/16\" or 1 mm, fine the next 1/32\" or 0.5 mm.",
-      "options": [
-        "coarse",
-        "standard",
-        "fine"
-      ],
+      "description": "How finely Claude rounds up the sizes it enters and reports. Type coarse, standard or fine: coarse is the next 1/8\" or 2 mm, standard the next 1/16\" or 1 mm, fine the next 1/32\" or 0.5 mm.",
       "default": "standard"
     },
     "fusion_mcp_url": {

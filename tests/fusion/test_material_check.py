@@ -2,7 +2,8 @@
 
 For each part: its physical material; its appearance and where Fusion says it comes from; and its density worked out
 from Fusion's own mass and volume, against the library material's. An appearance set before the material and left
-stays on top of it; cleared, the material's own shows. The part left alone shows Fusion's default.
+stays on top of it; cleared, the material's own shows; one set after the material shows, and the weight stays the
+material's. The part left alone shows Fusion's default.
 """
 
 # Fusion's default physical material for a new body, which weighs wood as steel. Seen in Fusion 2707.1.38.
@@ -18,12 +19,12 @@ def main():
     S = adsk.core.AppearanceSourceTypes
     by_name = {o.component.name: o for o in design.rootComponent.occurrences}
     results = []
-    for name, material, appearance, clear in get(design, 'material_cases'):
+    for name, material, appearance, clear, after in get(design, 'material_cases'):
         body = by_name[name].component.bRepBodies.item(0)
         want = material or DEFAULT
         lib = materials.itemByName(want)
-        left = appearance and not clear
-        want_appearance = appearance if left else lib.appearance.name
+        left = after or (None if clear else appearance)
+        want_appearance = left or lib.appearance.name
         want_source = S.BodyAppearanceSource if left else S.MaterialAppearanceSource
         pp = body.physicalProperties
         density = pp.mass / pp.volume * 1e6          # kg per cm^3, to kg per m^3
