@@ -50,3 +50,10 @@
   published: Autodesk University, class MFG121944
   date: 2017
   url: https://static.au-uw2-prd.autodesk.com/Class_Handout_MFG121944_Fusion_360_Sketching_Tips_to_Get_the_Most_Out_of_Your_Sketch_Jeff_Strater.pdf
+- key: Anthropic26
+  author: Anthropic
+  title: "Claude for Manufacturing: One backend, one interface"
+  type: Claude Code plugin, version 1.0.3
+  published: GitHub, anthropics/claude-plugins-official
+  date: undated, read 2026-12-26
+  url: https://github.com/anthropics/claude-plugins-official/blob/c9308d8f85c0dd11919e9c9620743e5246980241/plugins/claude-for-manufacturing/skills/design-space-explore/reference/cad-adapter.md

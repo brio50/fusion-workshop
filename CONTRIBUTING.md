@@ -19,7 +19,7 @@ npx eslint@10.17.0 skills/
 ```
 
 ## Test the skills in Fusion
-[`tests/fusion/`](tests/fusion/) holds tests for the Fusion facts the skills rely on: reading a model's units and the Fusion version, rounding, measuring a board along its grain, telling whether a part is tied to the layout, writing the parts list, the 3D view of a model, and materials. They run inside Fusion, in Fusion's own Python, through the Fusion MCP Server, so they need nothing beyond Fusion with the server turned on (Preferences → General → API → "Fusion MCP Server").
+[`tests/fusion/`](tests/fusion/) holds tests for the Fusion facts the skills rely on: reading a model's units and the Fusion version, rounding, measuring a board along its grain, telling whether a part is tied to the layout, trying a model's parameters, writing the parts list, the 3D view of a model, and materials. They run inside Fusion, in Fusion's own Python, through the Fusion MCP Server, so they need nothing beyond Fusion with the server turned on (Preferences → General → API → "Fusion MCP Server").
 
 Ask Claude, in a session in this repo, to run them. Each file is one step, run as its own call to the server's `script` tool, in this order:
 
@@ -36,6 +36,8 @@ Ask Claude, in a session in this repo, to run them. Each file is one step, run a
 | 9 | `cleanup.py` | Empties it again. |
 | 10 | `test_material_build.py`, then `test_material_check.py` (read-only) | Gives parts Walnut, Wood, Brass and Steel, one an appearance first, then compares each material, appearance and density with the library's. |
 | 11 | `cleanup.py` | Empties it again. |
+| 12 | `test_drive_build.py`, `test_drive_try.py`, then `test_drive_check.py` (read-only) | Builds a part whose parameters do and don't drive it, tries each one, then checks that Fusion undid the tries. `test_drive_try.py` always ends with an error; "undo on purpose" means it passed. |
+| 13 | `cleanup.py` | Empties it again. |
 
 Fusion runs a script from a string, with no file path, so each call is a short runner that loads `common.py` and then the step's file:
 

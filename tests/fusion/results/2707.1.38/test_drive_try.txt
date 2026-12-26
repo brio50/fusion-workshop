@@ -1,0 +1,19 @@
+fusion=2707.1.38
+PASS | bays + 1 | changed= | failed=
+PASS | bays + 1 | put back
+PASS | bays - 1 | changed= | failed=
+PASS | bays - 1 | put back
+PASS | count + 1 | changed= | failed=
+PASS | count + 1 | put back
+PASS | count - 1 | changed= | failed=Row
+PASS | count - 1 | put back
+PASS | every change was tried
+PASS | hole + 1 mm | changed=Block | failed=
+PASS | hole + 1 mm | put back
+PASS | idle + 1 mm | changed= | failed=
+PASS | idle + 1 mm | put back
+PASS | size + 1 mm | changed=Block | failed=
+PASS | size + 1 mm | put back
+PASS | tall + 1 mm | changed=Block | failed=
+PASS | tall + 1 mm | put back
+summary | passed=17 | failed=0

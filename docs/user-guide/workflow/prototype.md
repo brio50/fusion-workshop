@@ -25,6 +25,7 @@ A draft model, still unsaved. Once saved, it's the design model: the one Claude 
 - Edits it step by step instead of rebuilding it, and shows the designer any edits they made in Fusion before replacing them.
 - After every change, checks that:
   - the model rebuilt without errors;
+  - every parameter changes the model without breaking it: Claude tries each one, and Fusion undoes the tries;
   - every sketch is fully constrained;
   - every part is tied to the layout;
   - the piece fits its size limits;

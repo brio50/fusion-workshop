@@ -232,6 +232,47 @@ def own_bodies_box(occ):
     return box
 
 
+# ---------- the parameter test (skills/core/SKILL.md, "The parameter test") ----------
+
+def model_shape(design):
+    """Every body's volume, centre of mass and box in cm, sorted, by component name.
+
+    By component, not by occurrence: a pattern that shrinks and grows again names its copies anew.
+    The centre of mass shows a hole that moves inside a body whose box and volume stay the same.
+    """
+    root = design.rootComponent
+    out = {}
+    for name, bodies in [(root.name, root.bRepBodies)] + [(o.component.name, o.bRepBodies) for o in root.allOccurrences]:
+        for b in bodies:
+            p, box = b.physicalProperties, b.boundingBox
+            out.setdefault(name, []).append([round(v, 4) + 0.0 for v in (
+                p.volume, *p.centerOfMass.asArray(), *box.minPoint.asArray(), *box.maxPoint.asArray())])
+    return {name: sorted(rows) for name, rows in out.items()}
+
+
+def try_parameters(design):
+    """Change each user parameter a little, and put it back. The caller must raise afterwards, so Fusion undoes it all.
+
+    Lengths and angles go up by 1 mm or 1 degree; a count goes up and down by one, but not below one.
+    Returns a list of (name, change, components that changed, timeline items that failed, whether putting the
+    parameter back also put the model back). After a failure it may not: a sketch can solve the other way round.
+    """
+    tl = design.timeline
+    rows = []
+    for p in design.userParameters:
+        expr = p.expression
+        steps = {'': ['+ 1', '- 1'] if p.value >= 2 else ['+ 1'], 'deg': ['+ 1 deg']}.get(p.unit, ['+ 1 mm'])
+        for step in steps:
+            base = model_shape(design)
+            p.expression = '(' + expr + ') ' + step
+            now = model_shape(design)
+            failed = [tl.item(i).name for i in range(tl.count) if tl.item(i).healthState != HEALTHY]
+            p.expression = expr
+            changed = sorted(n for n in set(base) | set(now) if base.get(n) != now.get(n))
+            rows.append((p.name, step, changed, failed, p.expression == expr and model_shape(design) == base))
+    return rows
+
+
 # ---------- the grain read (skills/production/SKILL.md, "Measuring a board") ----------
 
 def creating_extrude(comp, body):

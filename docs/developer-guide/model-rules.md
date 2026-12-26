@@ -48,6 +48,9 @@ flowchart TD
 
 A board is sketched as its cross-section, thickness by width, then pulled out along its length. That direction is the grain, so the parts list gives each board's length along the grain.
 
+## Parameters
+Every main size does something: changing it changes the model, and changing it back restores it. A parameter can look as if it sets a size that is really typed into a sketch, so Claude's check tries each one, as Anthropic's own Fusion plugin does {% include cite.html key="Anthropic26" %}, and leaves the model as it was. A size limit is the exception: it can be there only to be checked against.
+
 ## Repeated Parts
 A repeated part is one component used several times.
 
@@ -59,6 +62,8 @@ flowchart TD
   row -- yes --> pattern["Pattern"]
   row -- no --> joints["Copies joined<br>to the layout"]
 ```
+
+A row is measured from its end, never its centre: from the centre, the distance is zero when the count is one, and Fusion can't solve it.
 
 Left and right parts that differ, such as a pair of sides with dados facing in, are two parts, each tied to the layout.
 

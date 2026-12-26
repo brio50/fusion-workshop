@@ -12,6 +12,7 @@ Every fact carries its source:
 - **[tools]:** the server's own tool descriptions.
 - **[Autodesk Help]:** Autodesk's help pages.
 - **[observed]:** seen in Fusion 2707.1.38 on the date given, and not documented. Re-check after a Fusion update.
+- **[Anthropic]:** seen by Anthropic in the same Fusion server, listed in its `claude-for-manufacturing` plugin 1.0.3 (`skills/design-space-explore/reference/cad-adapter.md`). Not seen in this plugin's own tests.
 - **[Claude Code docs]:** Anthropic's Claude Code documentation (code.claude.com/docs). Authoritative for the Claude Code version named.
 
 ## Licence
@@ -61,7 +62,8 @@ The tool list can change between Fusion versions. If a call is rejected, read th
 
 ### `fusion_mcp_execute`
 - **`script`:**
-  - Python by default. It needs `def run(_context: str):`, and `print()` output comes back **[tools]**.
+  - Python by default. It needs `def run(_context: str):`, and `print()` output comes back **[tools]**. Define `run`, never call it: the server calls it, so a script that also does runs twice **[observed 2026-12-26]**.
+  - Keep each call under about 25 seconds and split longer work: a call that reaches 60 seconds is lost **[Anthropic]**.
   - Output is capped at 1 MiB. On failure, text printed before the error still returns, with `success: false` **[tools]**.
   - Use `readOnly: true` for every inspection. It's enforced, it works while a dialog is open, and it forbids `executeTextCommand` **[tools]**.
 - **`document`:**
@@ -177,6 +179,7 @@ A board's sketch is its cross-section (thickness × width), extruded along its l
   ji = root.joints.createInput(g1, g2); ji.setAsRigidJointMotion(); root.joints.add(ji)
   ```
 - **Rows by pattern:** `rectangularPatternFeatures.createInput(ObjectCollection_of_occurrences, axis, ValueInput('count_driver'), ValueInput('spacing_expr'), SpacingPatternDistanceType)`. **Always set `pi.quantityTwo = ValueInput.createByString('1')`.** It defaults to the first quantity and stacks duplicates **[observed 2026-12-20]**.
+- **Measure a row from its end, never its centre:** the first gap, not the distance from the middle, which is zero at a count of one. Fusion can't solve a zero distance, and once the count was set back the sketch solved the other way round: a row of two stretchers returned with one outside the frame, every timeline item healthy **[observed 2026-12-26]**.
 - **Handed parts are two components:** left and right parts that differ are two parts, each jointed to the layout. Don't use Mirror: it isn't part of 0.1.0, and Fusion gives no API link from a mirrored copy back to its source **[observed 2026-12-22]**.
 - **Never place by transform:** a copy positioned with `transform2` didn't hold its position **[observed 2026-12-20]**.
 - **Reference shapes:** a shape the piece is built around but isn't made of, such as the sofa a base sits under, is a component named `Reference: <what>`, such as `Reference: Sofa`. Tie it to the layout like a part, and make its bodies see-through with `body.opacity = 0.35` (0 is transparent, 1 opaque) **[API docs]**. Set in one call, it read back 0.35 in the next, and the saved image showed the body see-through **[observed 2026-12-22]**. Read what is shown from the body in its occurrence, `body.createForAssemblyContext(occ).visibleOpacity`: on the component's own body it raised `InternalValidationError` **[observed 2026-12-22]**. Its sizes come from `concept/` like any other. Give it the look the brief names, such as green leather, from the `Fusion Appearance Library`; if none matches, use the nearest and say which. If the brief doesn't say, ask.
@@ -215,6 +218,7 @@ Steps go in this order, each named for what it does ("Stretcher pattern", not "P
 - Fusion runs MCP scripts from a string, with no `__file__` and a working directory of `/` **[observed 2026-12-19]**. Pass paths in explicitly.
 - Read positions and bounding boxes in a separate read-only call after a change. In the same script, a new occurrence's `boundingBox` read as zeros, and a before-and-after comparison came out wrong **[observed 2026-12-22]**.
 - A script that raises is undone: a user parameter and a part added before the error were gone afterwards **[observed 2026-12-24]**. After a failure, fix the script and run it again; there is nothing to clean up.
+- **List the bodies and sketches before and after each change,** in separate read-only calls, by component (R-21). Anything new or missing that the change didn't mean: stop, tell the user what it is, and ask them to restart Fusion before going on. Fusion can keep an earlier script and run it again with every later call until it restarts; read-only calls then fail with "cannot modify" **[Anthropic]**.
 - `root.allJoints` is a `JointVector`, and `project2` returns a vector too: use `len()` and `[i]`, not `.count` or `.item()` **[observed 2026-12-24]**.
 - The Fusion version is `adsk.core.Application.get().version` **[API docs]**. It returned `2707.1.38` **[observed 2026-12-22]**.
 
@@ -224,6 +228,7 @@ Spec: R-15. Run it after every change to the design model, and before a draft mo
 
 ### What it checks
 - **Rebuild:** report every timeline item whose `healthState` isn't `HealthyFeatureHealthState`, with its `errorOrWarningMessage` **[tools]**.
+- **Parameters:** report every user parameter that breaks the rebuild, doesn't restore the model when set back, or changes nothing (R-9). See [The parameter test](#the-parameter-test).
 - **Constraints:** report every sketch in every component that isn't fully constrained (R-7).
 - **Layout:** report every occurrence not tied to the layout, meaning one placed at fixed coordinates (R-8). See [The layout test](#the-layout-test).
 - **Size limits:** the bounding box of the parts must sit inside the size limits the user gave. Hardware and `Reference:` components are left out: a bolt may reach into the sofa it holds (owner's decision, 2026-12-23: "4\" for wood, not hardware"). A limit the user didn't give isn't checked: report it as NOT RUN, never invent one.
@@ -246,6 +251,18 @@ Write every check of a design model to the user's project folder (R-15); a draft
   It prints one line: the path, bytes, bodies and triangles. Report them. It refuses a name that isn't open as a saved model, a name open more than once (ask the user which), units other than inches or millimetres, and a model with no visible body. `test_viewer.py` checks it in Fusion: kinds, positions against Fusion's bounding boxes in inches and millimetres, a hidden part left out, the page's data read back, and that it refuses the active unsaved document and a name that isn't open; all 12 checks passed **[observed 2026-12-24]**. Run on `reid-sofa-base` with another document active, it drew that model, the same data as the page written on 2026-12-23 **[observed 2026-12-24]**. You can't see the page drawn, so describe the model from your screenshots, not from the page.
 - **Screenshots, only if the 3D view fails:** say why it failed, then save them beside the check as `prototype/<model name>-<direction>.png`, such as `-iso-top-right.png`. Save each from a read-only script: set the camera, then `app.activeViewport.saveAsImageFile(path, width, height)`, with an absolute path because scripts run from `/` **[API docs]**. Setting `camera.viewOrientation` and `isFitView`, then `vp.camera = cam`, worked in a read-only script and saved the expected view **[observed 2026-12-22]**. Look at each file with the Read tool before describing it.
 - Remove last time's 3D view or screenshots that this check didn't replace.
+
+### The parameter test
+Change each user parameter a little, read the model, and put it back; then raise, so Fusion undoes everything. The reference code is `try_parameters()` in the repo's `tests/fusion/common.py`.
+1. Record every body's volume, centre of mass and box, by component. The centre of mass shows a hole that moved inside its part. Go by component, not occurrence: a pattern that shrinks and grows again names its copies anew.
+2. For each parameter, add 1 mm or 1 degree; for a count, add one, then take one away, but not below one. Record which components changed and which timeline items aren't healthy. Reading in the same script is the exception here, because the undo leaves nothing to read later: jointed and patterned copies did show their new positions **[observed 2026-12-26]**. If a parameter seems to change nothing, check what uses it before reporting that.
+3. Set the exact original expression back and compare. A model that didn't come back is a failure even when every item is healthy.
+4. Print the report, then `raise Exception('undo on purpose')`. The call comes back as failed; that is meant.
+5. In a separate read-only call, confirm that every expression, the timeline's health and the bodies are as before. If not, stop and tell the user.
+
+- A parameter that changes nothing fails, unless its comment says it is a size limit: then report it as a limit only.
+- The document reads as modified afterwards, though nothing in it changed **[observed 2026-12-26]**. If it had no unsaved changes before, tell the user there is nothing to save. Read `doc.isModified` before this test, for the check file.
+- The first run on a real model, 19 parameters and 90 timeline items, took about 2 seconds, and found the row fault above **[observed 2026-12-26]**. `test_drive_*.py` check the test itself.
 
 ### The layout test
 The layout is the root component's sketches. An occurrence is tied when any of these holds. Repeat the test until nothing changes, because a part can be tied through another part. The reference code is `tied_occurrences()` in the repo's `tests/fusion/common.py`.
