@@ -7,23 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.1.3] - 2026-12-26
 
-### Added
-
-- An icon for the plugin's directory listing, and the listing's privacy link (`icon.png`, `plugin.json`).
-- The docs use Google Analytics, disclosed with the license on a new Legal page (`legal.md`).
-- Fusion Notes, a new page, lists how Fusion was seen to behave and the rule each observation led to (`fusion-notes.md`).
-- The docs list each page's headings under "On this page", and end each page with Back and Next links.
-- The docs have light and dark colours from the icon: white, brown and red, or dark walnut. They follow the computer's setting, and a bulb button switches them.
-- The docs show the plugin's icon beside the site's title and in the browser tab.
-
 ### Changed
 
-- The Fusion MCP Server's address is a plugin setting, `fusion_mcp_url`, in place of the `FUSION_MCP_URL` environment variable, as Anthropic's plugin directory requires (`.mcp.json`, `plugin.json`).
-- The docs are sorted by reader: a User Guide, a Developer Guide and a References page. Old page addresses redirect to the new ones.
-- The docs sidebar starts with every section open, and the top bar stays in view while scrolling.
-- Setup gives the install steps from GitHub only (`setup.md`).
-- The Prototype page says how to edit the model in Fusion (`prototype.md`).
-- Claude never saves a design, even when asked: the designer does (`requirements.md`, `core/SKILL.md`).
+- Ready for Anthropic's plugin directory: an icon, a privacy notice, and the Fusion MCP Server's address as a plugin setting, `fusion_mcp_url`, in place of the `FUSION_MCP_URL` environment variable.
+- The docs are reorganised into a User Guide and a Developer Guide, with a new look in light and dark.
+- Claude never saves a design, even when asked: the designer does.
 
 ## [0.1.2] - 2026-12-24
 
@@ -62,6 +50,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Tests that run inside Fusion.
 - Docs, published as the plugin's homepage.
 
+[0.1.3]: https://github.com/brio50/fusion-workshop/releases/tag/0.1.3
 [0.1.2]: https://github.com/brio50/fusion-workshop/releases/tag/0.1.2
 [0.1.1]: https://github.com/brio50/fusion-workshop/releases/tag/0.1.1
 [0.1.0]: https://github.com/brio50/fusion-workshop/releases/tag/0.1.0
