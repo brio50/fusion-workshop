@@ -1,0 +1,10 @@
+fusion=2707.1.38
+PASS | Block | undone | its box is 3 x 3 x 2 in
+PASS | bays | undone | 2.0000
+PASS | count | undone | 2.0000
+PASS | hole | undone | 2.5400
+PASS | idle | undone | 12.7000
+PASS | size | undone | 7.6200
+PASS | tall | undone | 5.0800
+PASS | timeline | undone | all healthy
+summary | passed=8 | failed=0

@@ -1,0 +1,115 @@
+// "On this page": the list of a page's headings (built by _includes/js/custom.js).
+// Under the page title in a narrow window; on the right, always in view, in a wide one.
+$page-toc-width: $nav-width; // as wide as the sidebar, so the page is centred
+$page-toc-gap: Max(0px, calc((100% - #{$nav-width + $content-width + $page-toc-width}) / 2));
+
+@media (min-width: 75rem) {
+  .side-bar {
+    width: calc(#{$page-toc-gap} + #{$nav-width});
+  }
+
+  .side-bar + .main {
+    margin-left: calc(#{$page-toc-gap} + #{$nav-width});
+    margin-right: calc(#{$page-toc-gap} + #{$page-toc-width});
+  }
+
+  // The top bar reaches over the list, with the Theme button above it.
+  .main-header {
+    margin-right: -$page-toc-width;
+  }
+
+  .aux-nav {
+    flex: none;
+    width: $page-toc-width; // lines the Theme button up with the list's left edge
+  }
+
+  .main-content .page-toc {
+    position: fixed;
+    top: $header-height;
+    right: $page-toc-gap;
+    bottom: 0;
+    width: $page-toc-width;
+    padding: $gutter-spacing $gutter-spacing $gutter-spacing $sp-4;
+    overflow-y: auto;
+    font-size: $font-size-4;
+
+    ul {
+      padding-left: 0;
+    }
+
+    li::before {
+      content: none;
+    }
+  }
+}
+
+.main-content .page-toc .page-toc-h3 {
+  margin-left: $sp-4;
+}
+
+// The top bar (search and GitHub) stays in view, except on phones, where the theme hides it.
+@include mq(md) {
+  html {
+    scroll-padding-top: $header-height; // keeps headings clear of the bar when a link jumps to them
+  }
+
+  .main-header {
+    position: sticky;
+    top: 0;
+    z-index: 2; // above the layer that dims the page during a search
+  }
+}
+
+// Home's drawing shrinks to fit a narrow window.
+.workflow svg {
+  max-width: 100%;
+  height: auto;
+  color-scheme: inherit !important; // the page's light or dark, not the computer's
+}
+
+// The bulb in the top bar, which switches light and dark (built by _includes/header_custom.html).
+.theme-switch {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: $sp-3 $sp-2;
+  color: $link-color;
+  cursor: pointer;
+
+  &:hover {
+    background-color: $feedback-color;
+  }
+}
+
+// Back on the left, Next on the right (built by _includes/js/custom.js).
+.page-turn {
+  display: flex;
+}
+
+.page-turn-next {
+  margin-left: auto;
+}
+
+// The sidebar's links are brown in light mode and white in dark, with the current page in red (color_schemes/).
+#site-nav .nav-list-link {
+  color: $nav-link-color;
+}
+
+#site-nav .nav-list-link.active {
+  color: $nav-current-color;
+}
+
+// A picture with a light and a dark version, marked {: .light-only } and {: .dark-only }: only the page's own shows.
+:root[data-theme="dark"] .light-only,
+:root:not([data-theme="dark"]) .dark-only {
+  display: none;
+}
+
+// Code blocks take the page's colours: the theme gives them its syntax colours' background and a border in the text's colour.
+.highlight {
+  background-color: $code-background-color;
+}
+
+div.highlighter-rouge div.highlight {
+  border-color: $border-color;
+}

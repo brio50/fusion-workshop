@@ -5,6 +5,18 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.3] - 2026-12-26
+
+### Added
+
+- Claude's check tries every parameter, and reports any that changes nothing or breaks the model.
+
+### Changed
+
+- Ready for Anthropic's plugin directory: an icon, a privacy notice, and the Fusion MCP Server's address as a plugin setting, `fusion_mcp_url`, in place of the `FUSION_MCP_URL` environment variable.
+- The docs are reorganised into a User Guide and a Developer Guide, with a new look in light and dark, which the 3D viewer shares.
+- Claude never saves a design, even when asked: the designer does.
+
 ## [0.1.2] - 2026-12-24
 
 ### Added
@@ -42,6 +54,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Tests that run inside Fusion.
 - Docs, published as the plugin's homepage.
 
+[0.1.3]: https://github.com/brio50/fusion-workshop/releases/tag/0.1.3
 [0.1.2]: https://github.com/brio50/fusion-workshop/releases/tag/0.1.2
 [0.1.1]: https://github.com/brio50/fusion-workshop/releases/tag/0.1.1
 [0.1.0]: https://github.com/brio50/fusion-workshop/releases/tag/0.1.0

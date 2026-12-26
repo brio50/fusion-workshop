@@ -1,0 +1,1 @@
+{%- for r in site.data.references -%}{%- if r.key == include.key -%}<a href="{{ '/references.html' | relative_url }}#{{ r.key | downcase }}">[{{ forloop.index }}, {{ r.key }}]</a>{%- endif -%}{%- endfor -%}

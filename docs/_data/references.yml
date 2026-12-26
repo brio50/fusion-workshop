@@ -1,0 +1,59 @@
+# The bibliography on the References page, numbered in this order. To cite an entry from any page:
+#   {% include cite.html key="Krenisky26" %}
+# The number is worked out from the order here, so adding an entry renumbers every citation.
+- key: ADSK-Components
+  author: Autodesk
+  title: Components
+  type: Documentation
+  published: Autodesk Fusion Help
+  date: undated, read 2026-12-26
+  url: https://help.autodesk.com/view/fusion360/ENU/?guid=ASM-COMPONENTS
+- key: ADSK-Sketch
+  author: Autodesk
+  title: Fully define and constrain sketches
+  type: Documentation
+  published: Autodesk Fusion Help
+  date: undated, read 2026-12-26
+  url: https://help.autodesk.com/view/fusion360/ENU/?guid=SKT-FULLY-DEFINE-CONSTRAIN-SKETCH
+- key: ADSK-Intent
+  author: Autodesk
+  title: Programming for Design Intent
+  type: Documentation
+  published: Autodesk Fusion API User's Manual
+  date: undated, read 2026-12-26
+  url: https://help.autodesk.com/cloudhelp/ENU/Fusion-360-API/files/DesignIntent_UM.htm
+- key: ADSK-Exam20
+  author: Autodesk
+  title: "Autodesk Certified Professional in Design for Manufacturing: Exam objectives"
+  type: Exam guide
+  published: Autodesk
+  date: 2020
+  url: https://damassets.autodesk.net/content/dam/autodesk/www/training-and-certification/docs/ACP_Design-for-Manufacturing_Exam-Objectives_121820.pdf
+- key: Krenisky26
+  author: J. Krenisky
+  title: "Sketching and Parametric Basics in Autodesk Fusion: How to Avoid Common Failures and Build Stable Models"
+  type: Blog
+  published: Autodesk Fusion Blog
+  date: "2026-05-19"
+  url: https://www.autodesk.com/products/fusion-360/blog/sketching-basics-in-autodesk-fusion/
+- key: McGarry26
+  author: S. McGarry
+  title: "Intent-Driven Design in Autodesk Fusion: What It Is and How It Changes Your Modeling Workflow"
+  type: Blog
+  published: Autodesk Fusion Blog
+  date: "2026-09-07"
+  url: https://www.autodesk.com/products/fusion-360/blog/intent-driven-design-guide-autodesk-fusion/
+- key: Strater17
+  author: J. Strater and P. Eichmiller
+  title: "Fusion 360 Sketching: Tips to Get the Most Out of Your Sketch"
+  type: Class handout
+  published: Autodesk University, class MFG121944
+  date: 2017
+  url: https://static.au-uw2-prd.autodesk.com/Class_Handout_MFG121944_Fusion_360_Sketching_Tips_to_Get_the_Most_Out_of_Your_Sketch_Jeff_Strater.pdf
+- key: Anthropic26
+  author: Anthropic
+  title: "Claude for Manufacturing: One backend, one interface"
+  type: Claude Code plugin, version 1.0.3
+  published: GitHub, anthropics/claude-plugins-official
+  date: undated, read 2026-12-26
+  url: https://github.com/anthropics/claude-plugins-official/blob/c9308d8f85c0dd11919e9c9620743e5246980241/plugins/claude-for-manufacturing/skills/design-space-explore/reference/cad-adapter.md

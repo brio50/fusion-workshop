@@ -10,11 +10,11 @@ It works through Autodesk's Fusion MCP Server, in three phase workflow: Concept,
 
 **Before a first project, read the [fusion-workshop docs](https://brio50.github.io/fusion-workshop/).** This README is only the outline; the documentation holds this plugin's manual:
 
-- **[Setup](https://brio50.github.io/fusion-workshop/setup.html):** installing the plugin, turning on the Fusion MCP Server, and choosing units and rounding.
+- **[Setup](https://brio50.github.io/fusion-workshop/user-guide/setup.html):** installing the plugin, turning on the Fusion MCP Server, and choosing units and rounding.
 
-- **[Workflow](https://brio50.github.io/fusion-workshop/workflow/):** what the designer does and what Claude does at each workflow phase, from idea to production artifacts.
+- **[Workflow](https://brio50.github.io/fusion-workshop/user-guide/workflow/):** what the designer does and what Claude does at each workflow phase, from idea to production artifacts.
 
-- **[Reference](https://brio50.github.io/fusion-workshop/reference/):** the rules every model follows, the plugin's requirements, and its sources.
+- **[Developer Guide](https://brio50.github.io/fusion-workshop/developer-guide/):** for the curious: the plugin's requirements, the rules every model follows, and how Fusion was seen to behave.
 
 Each phase expects something from the designer, such as a brief, a save in Fusion, or a decision, so a few minutes in the docs first makes a first project go much more smoothly.
 

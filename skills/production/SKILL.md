@@ -5,7 +5,7 @@ description: Production phase of fusion-workshop. Writes a parts list, a CSV fil
 
 # Production
 
-Spec: `docs/workflow/production.md`. Read the `core` skill first; its rules apply to everything here. Command: `/fusion-workshop:production`. Input: a design model, saved. Output: a parts list in `production/`. This phase reads the model and changes nothing in Fusion (use `readOnly: true`).
+Spec: `docs/user-guide/workflow/production.md`. Read the `core` skill first; its rules apply to everything here. Command: `/fusion-workshop:production`. Input: a design model, saved. Output: a parts list in `production/`. This phase reads the model and changes nothing in Fusion (use `readOnly: true`).
 
 ## Steps
 
