@@ -13,14 +13,14 @@ $page-toc-gap: Max(0px, calc((100% - #{$nav-width + $content-width + $page-toc-w
     margin-right: calc(#{$page-toc-gap} + #{$page-toc-width});
   }
 
-  // The top bar reaches over the list, with the GitHub link above it.
+  // The top bar reaches over the list, with the Theme button above it.
   .main-header {
     margin-right: -$page-toc-width;
   }
 
   .aux-nav {
     flex: none;
-    width: $page-toc-width; // lines the GitHub link up with the list's left edge
+    width: $page-toc-width; // lines the Theme button up with the list's left edge
   }
 
   .main-content .page-toc {

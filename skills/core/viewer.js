@@ -1,7 +1,7 @@
 "use strict";
 const data = JSON.parse(document.getElementById('mesh').textContent);
 const canvas = document.getElementById('c');
-const gl = canvas.getContext('webgl', { antialias: true });
+const gl = canvas.getContext('webgl', { antialias: true, alpha: false });
 function fail(msg) { document.body.insertAdjacentHTML('beforeend', '<p style="position:absolute;top:50%;width:100%;text-align:center">' + msg + '</p>'); throw new Error(msg); }
 if (!gl) fail('This browser has WebGL turned off.');
 const big = data.parts.some(p => p.pos.length / 3 > 65535);
@@ -27,8 +27,14 @@ const aP = gl.getAttribLocation(prog, 'p'), aN = gl.getAttribLocation(prog, 'n')
 const uMVP = gl.getUniformLocation(prog, 'mvp'), uColor = gl.getUniformLocation(prog, 'color');
 const uAlpha = gl.getUniformLocation(prog, 'alpha'), uLit = gl.getUniformLocation(prog, 'lit');
 
-const BG = [0.957, 0.949, 0.933], HIDDEN = [0.75, 0.73, 0.70];
-const dark = c => c.map(v => v * 0.45);
+// The drawing's own colours follow the page's: the background and hidden edges from viewer.css, and each part's edges
+// darker than the part on a light page, lighter on a dark one.
+const root = document.documentElement;
+const cssColor = name => window.getComputedStyle(root).getPropertyValue(name).trim().slice(1).match(/../g).map(h => parseInt(h, 16) / 255);
+let BG, HIDDEN, isDark;
+function readTheme() { BG = cssColor('--scene'); HIDDEN = cssColor('--hidden'); isDark = root.dataset.theme === 'dark'; }
+readTheme();
+const edge = c => c.map(v => isDark ? v + (1 - v) * 0.7 : v * 0.45);
 const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
 const IDX = big ? Uint32Array : Uint16Array, IDXTYPE = big ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT;
 const parts = data.parts.map(part => {
@@ -39,7 +45,7 @@ const parts = data.parts.map(part => {
     lo[k] = Math.min(lo[k], v); hi[k] = Math.max(hi[k], v);
   }
   const buf = (target, arr) => { const b = gl.createBuffer(); gl.bindBuffer(target, b); gl.bufferData(target, arr, gl.STATIC_DRAW); return b; };
-  return { name: part.name, path: part.path, occs: part.occs, opacity: part.opacity, color: part.color, show: true, plo, phi, line: dark(part.color), count: part.idx.length, ecount: part.edges.length / 3,
+  return { name: part.name, path: part.path, occs: part.occs, opacity: part.opacity, color: part.color, show: true, plo, phi, count: part.idx.length, ecount: part.edges.length / 3,
            p: buf(gl.ARRAY_BUFFER, new Float32Array(part.pos)), n: buf(gl.ARRAY_BUFFER, new Float32Array(part.nrm)),
            i: buf(gl.ELEMENT_ARRAY_BUFFER, new IDX(part.idx)), e: buf(gl.ARRAY_BUFFER, new Float32Array(part.edges)) };
 });
@@ -158,7 +164,7 @@ function draw() {
     piece.forEach(p => lines(p, HIDDEN));
     gl.depthFunc(gl.LEQUAL); gl.depthMask(true);
   }
-  if (mode !== 'shaded') piece.forEach(p => lines(p, p.line));
+  if (mode !== 'shaded') piece.forEach(p => lines(p, edge(p.color)));
 
   // See-through bodies, at their Fusion opacity: drawn last, so they never hide the rest.
   if (see.length) {
@@ -168,7 +174,7 @@ function draw() {
       see.forEach(p => fill(p, p.color, p.opacity, true));
       gl.disable(gl.BLEND);
     }
-    if (mode !== 'shaded') see.forEach(p => lines(p, p.line));
+    if (mode !== 'shaded') see.forEach(p => lines(p, edge(p.color)));
     gl.depthMask(true);
   }
 }
@@ -259,6 +265,19 @@ resizer.addEventListener('keydown', e => {
 const help = document.getElementById('help');
 document.getElementById('helpbtn').addEventListener('click', () => help.showModal());
 help.addEventListener('click', e => { if (e.target === help) help.close(); });
+
+// Light and dark: the bulb switches them, and the browser remembers the choice if it can. Without a choice, the page
+// follows the computer's setting. The first theme is set in viewer.html.
+const THEME = 'fusion-workshop-theme';
+let chosen = null;
+try { chosen = window.localStorage.getItem(THEME); } catch { /* no storage: the choice lasts until the page closes */ }
+function setTheme(theme) { root.dataset.theme = theme; readTheme(); draw(); }
+document.getElementById('theme-switch').addEventListener('click', () => {
+  chosen = isDark ? 'light' : 'dark';
+  try { window.localStorage.setItem(THEME, chosen); } catch { /* not remembered */ }
+  setTheme(chosen);
+});
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => { if (!chosen) setTheme(e.matches ? 'dark' : 'light'); });
 
 // On a narrow screen the View and Display panels start closed, so the model has room.
 if (window.matchMedia && window.matchMedia('(max-width: 640px)').matches) document.querySelectorAll('.stack details').forEach(el => { el.open = false; });

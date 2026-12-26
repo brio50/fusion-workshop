@@ -6,10 +6,10 @@ document.addEventListener("DOMContentLoaded", function () {
     if (document.querySelector(".language-mermaid")) location.reload();
   }
   const bulb = document.getElementById("theme-switch");
-  const item = document.createElement("li"); // the theme's hook puts the bulb before the GitHub link; this puts it after
+  const item = document.createElement("li"); // in the list, before the GitHub link, so the two line up
   item.className = "aux-nav-list-item";
   item.append(bulb);
-  document.querySelector(".aux-nav-list").append(item);
+  document.querySelector(".aux-nav-list").prepend(item);
   bulb.addEventListener("click", function () {
     const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
     try { localStorage.setItem("fusion-workshop-theme", theme); } catch (e) { /* not remembered */ }
