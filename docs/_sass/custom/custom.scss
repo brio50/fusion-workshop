@@ -90,7 +90,7 @@ $page-toc-gap: Max(0px, calc((100% - #{$nav-width + $content-width + $page-toc-w
   margin-left: auto;
 }
 
-// The sidebar's links are brown in light mode and oak in dark, with the current page in red (color_schemes/).
+// The sidebar's links are brown in light mode and white in dark, with the current page in red (color_schemes/).
 #site-nav .nav-list-link {
   color: $nav-link-color;
 }
