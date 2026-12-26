@@ -1,4 +1,4 @@
-"""Units and version (plugin/skills/core/SKILL.md, "Units"; plugin/skills/production/SKILL.md, the source row).
+"""Units and version (skills/core/SKILL.md, "Units"; skills/production/SKILL.md, the source row).
 
 Sets the scratch design's units to each of mm, cm, ft and in, and checks that
 fusionUnitsManager.distanceDisplayUnits reads each back, that defaultLengthUnits follows the design,

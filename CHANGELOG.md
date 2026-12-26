@@ -16,7 +16,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- The plugin is in its own folder, `plugin/`, so installing it no longer brings the docs and tests.
 - The `rounding` setting is typed, not picked from a list, as Anthropic's plugin directory asks.
 
 ## [0.1.3] - 2026-12-26

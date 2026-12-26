@@ -1,6 +1,6 @@
 # Project notes for Claude
 
-fusion-workshop is a Claude Code plugin for designing woodworking projects in Autodesk Fusion through Autodesk's Fusion MCP Server. `docs/` is the user-facing specification; where a skill and the docs disagree, the docs win. For the Fusion rules, read the `core` skill (`plugin/skills/core/SKILL.md`).
+fusion-workshop is a Claude Code plugin for designing woodworking projects in Autodesk Fusion through Autodesk's Fusion MCP Server. `docs/` is the user-facing specification; where a skill and the docs disagree, the docs win. For the Fusion rules, read the `core` skill (`skills/core/SKILL.md`).
 
 ## One audience per file
 
@@ -20,16 +20,15 @@ fusion-workshop is a Claude Code plugin for designing woodworking projects in Au
 
 ### Where things live
 
-- `plugin/`: the plugin, everything a designer installs and nothing else. Its own `README.md` says what it runs and connects to, as Anthropic's directory asks, and its `LICENSE.md` is a copy of the root's.
-- `plugin/.claude-plugin/plugin.json`: the plugin `fusion-workshop`, its version, and its homepage `https://brio50.github.io/fusion-workshop/`.
-- `.claude-plugin/marketplace.json`: a marketplace, also named `fusion-workshop`, listing `plugin/` (`source: "./plugin"`) as its one plugin.
-- `plugin/.mcp.json`: declares `autodesk-fusion` at the plugin setting `fusion_mcp_url`, whose default is `http://127.0.0.1:27182/mcp`. Anthropic's directory refuses a literal `http://` address here, and accepts a setting only from an organization it has Verified.
-- `plugin/skills/core/SKILL.md`: the rules for any Fusion work. `concept/`, `prototype/` and `production/` beside it: the three commands, each building on `core`.
-- `plugin/skills/core/viewer.py`: writes the 3D view, `prototype/<model name>-3d.html`, from inside Fusion (standard library only). It is loaded with `exec` and `__file__` set, so it finds the page beside it: `viewer.html` (layout), `viewer.css` (styles) and `viewer.js` (the plain WebGL viewer). It puts the CSS and JS inline and fills the placeholders (`__TITLE__`, `__INFO__`, `__MESH__`) with `str.replace`, so the page written is one offline file. No templating engine, no framework. Screenshots go in `prototype/` only if the view fails.
+- `.claude-plugin/plugin.json`: the plugin `fusion-workshop`, its version, and its homepage `https://brio50.github.io/fusion-workshop/`.
+- `.claude-plugin/marketplace.json`: a marketplace, also named `fusion-workshop`, listing this repo (`source: "./"`) as its one plugin.
+- `.mcp.json`: declares `autodesk-fusion` at the plugin setting `fusion_mcp_url`, whose default is `http://127.0.0.1:27182/mcp`. Anthropic's directory refuses a literal `http://` address here, and accepts a setting only from an organization it has Verified.
+- `skills/core/SKILL.md`: the rules for any Fusion work. `skills/concept/`, `skills/prototype/` and `skills/production/`: the three commands, each building on `core`.
+- `skills/core/viewer.py`: writes the 3D view, `prototype/<model name>-3d.html`, from inside Fusion (standard library only). It is loaded with `exec` and `__file__` set, so it finds the page beside it: `viewer.html` (layout), `viewer.css` (styles) and `viewer.js` (the plain WebGL viewer). It puts the CSS and JS inline and fills the placeholders (`__TITLE__`, `__INFO__`, `__MESH__`) with `str.replace`, so the page written is one offline file. No templating engine, no framework. Screenshots go in `prototype/` only if the view fails.
 - `tests/fusion/`: tests run inside Fusion through the MCP server, one file per step. `common.py` holds the reference code for the layout test, the parameter test, the grain read, rounding and the parts list; keep the skills in step with it.
 - `.github/workflows/pages.yml`: builds `docs/` on every push and pull request to `main`, and deploys it on a push to `main`.
 - `.github/workflows/tag.yml`: on a push to `main`, tags it with the newest version in `CHANGELOG.md` if that tag doesn't exist yet, and makes that version's GitHub release with generated notes. `../fusion-workshop-sofa-base` has the same file without the release.
-- `.github/workflows/lint.yml`: on every pull request, ruff checks the Python and ESLint the JavaScript in `plugin/skills/`, with the rules in `eslint.config.mjs`. `tests/fusion/` isn't linted: ruff can't follow its `exec` loading.
+- `.github/workflows/lint.yml`: on every pull request, ruff checks the Python and ESLint the JavaScript in `skills/`, with the rules in `eslint.config.mjs`. `tests/fusion/` isn't linted: ruff can't follow its `exec` loading.
 - `../fusion-workshop-sofa-base` (GitHub `brio50/fusion-workshop-sofa-base`): the first example project. It installs this plugin from the GitHub marketplace, so a change reaches it once it is merged to `main`.
 
 ### Owner decisions
@@ -54,11 +53,11 @@ Kept deliberately simple. Ask before changing one or adding back anything droppe
 - A Jekyll site with just-the-docs (`remote_theme: just-the-docs/just-the-docs@v0.12.0`). Sorted by reader: Home; User Guide (Setup, and Workflow with one page per phase); Developer Guide (Requirements, Model Rules, Fusion Notes); and References. Legal is only in the top bar, not the sidebar (`nav_exclude`). The top bar has the Theme button, then the Legal and GitHub links, each a label and then its icon. The links are from the theme's `aux_links`, with the icon in the label. Each section's title matches its file or folder name. Page titles and headings are in title case.
 - The User Guide says what the designer needs, and links to the Developer Guide's section for the details. Requirement ids (R-#) appear in the User Guide only in those links.
 - **References** is built from `docs/_data/references.yml`. Cite an entry from any page with `{% include cite.html key="Krenisky26" %}`, which prints its number and key, such as [5, Krenisky26], linked to the entry. Every entry has an author, title, type, publisher, date and URL. BibTeX isn't possible: GitHub's Pages builder doesn't allow jekyll-scholar.
-- **Legal,** `docs/legal.md`: the MIT License's text, kept the same as `LICENSE.md` and `plugin/LICENSE.md`, and the notice Google Analytics' terms require. The notice stays as long as `ga_tracking` is in `_config.yml`.
+- **Legal,** `docs/legal.md`: the MIT License's text, kept the same as `LICENSE.md`, and the notice Google Analytics' terms require. The notice stays as long as `ga_tracking` is in `_config.yml`.
 - A page that moves keeps its old address with `redirect_from` in its front matter (jekyll-redirect-from).
 - Use only what just-the-docs offers: no `_includes/`, custom CSS or JS, toggles or icons unless the owner asks. The owner asked for these, all through the theme's own hooks:
   - `_includes/cite.html` prints a citation.
-  - `_includes/title.html` puts the logo before the site's title: the theme's own `logo` setting replaces the title instead. The logo is also the browser tab's icon. It is the plugin's icon, `plugin/.claude-plugin/icon.png`, at 128 px; the 3D view has it at 64 px, inside `viewer.html`. Make both again if the icon changes. Never add an .ico file: Anthropic's directory holds a plugin that has one for a manual review.
+  - `_includes/title.html` puts the logo before the site's title: the theme's own `logo` setting replaces the title instead. The logo is also the browser tab's icon. It is the plugin's icon, `.claude-plugin/icon.png`, at 128 px; the 3D view has it at 64 px, inside `viewer.html`. Make both again if the icon changes. Never add an .ico file: Anthropic's directory holds a plugin that has one for a manual review.
   - `_includes/nav_footer_custom.html` holds only a comment: the theme prints its "This site uses Just the Docs" line when that file is empty, and the owner wants it hidden. No `_config.yml` setting does this in v0.12.0.
   - `_includes/js/custom.js` and `_sass/custom/custom.scss`: the "On this page" list, on pages with two or more headings. On the right in a wide window, under the title in a narrow one. They also add the Back and Next links that end every page, in the sidebar's order, so pages need no "Next:" line of their own, and open every section of the sidebar when a page loads (the theme has no setting for it). The stylesheet keeps the top bar in view while scrolling.
   - `_includes/head_custom.html` sets the browser tab's icon and loads the dark colours when they apply: the computer's setting, or the reader's last choice. `_includes/header_custom.html` is the Theme button that switches them, which `custom.js` puts first in the list; `_includes/mermaid_config.js` does the same for the Mermaid diagrams.
@@ -81,14 +80,15 @@ Kept deliberately simple. Ask before changing one or adding back anything droppe
 
 ### List the plugin in Anthropic's directory
 
-The directory is submitted to at `claude.ai/directory/manage`, as a plugin bundle with the plugin path `plugin`. Two things stop it while the owner's organization isn't Verified. The owner decides how to go on:
+The directory is submitted to at `claude.ai/directory/manage`, as a plugin bundle. Until the owner's organization is Verified, it refuses:
 
-1. **The Fusion connection:** `plugin/.mcp.json` points at Fusion's server on the designer's own computer, and the directory asks for a fixed public address. No change to the plugin meets that except dropping the file and having the designer add the server by hand.
-2. **The 3D view:** `viewer.py`, `viewer.js`, `viewer.css` and `viewer.html` count as scripts or restricted files. Meeting that means dropping the 3D view.
+- **The Fusion connection:** `.mcp.json` points at Fusion's server on the designer's own computer, and the directory asks for a fixed public address.
+- **The 3D view and other files that aren't the plugin's text:** `viewer.py`, `viewer.js`, the tests, the docs site's code, this file and `.vscode/tasks.json`.
 
-- **The way that keeps both:** the owner asks for Verified status, on the portal's Submissions page under Help and appeals → Request verified. It needs a paid plan and a proven domain; whether `github.io` counts isn't known.
-- **After a decision,** validate again in the portal with the plugin path `plugin`, and work through what it reports: `claude plugin validate` checks less than the portal does.
-- Until it is listed, the plugin installs from its own GitHub marketplace, which needs no approval.
+1. The owner asks for Verified status, on the portal's Submissions page under Help and appeals → Request verified. It needs a paid plan and a proven domain; whether `github.io` counts isn't known.
+2. Once Verified, validate again in the portal and work through what it reports: `claude plugin validate` checks less than the portal does.
+
+The plugin stays at the repo's root (owner's decision): one `.claude-plugin/`, one README, one license. Moving it to a subfolder is only for a finding that remains once Verified. Until it is listed, the plugin installs from its own GitHub marketplace, which needs no approval.
 
 ### Bring the sofa base to the newest release
 
@@ -110,7 +110,7 @@ Third person in the files people read (README, docs, CONTRIBUTING, CHANGELOG): t
 
 ### Before reporting a change
 
-1. A plugin or skill change: `claude plugin validate plugin` and `claude plugin validate .` must pass. A change to Python or JavaScript in `plugin/skills/`: `uvx ruff@0.17.8 check plugin/skills/` and `npx eslint@10.17.0 plugin/skills/` must pass, as the pull request check runs them.
+1. A plugin or skill change: `claude plugin validate .` must pass. A change to Python or JavaScript in `skills/`: `uvx ruff@0.17.8 check skills/` and `npx eslint@10.17.0 skills/` must pass, as the pull request check runs them.
 2. A change to a skill's Fusion facts, the layout test, the parameter test, the grain read, rounding or the parts list: run the matching tests in `tests/fusion/` (see `CONTRIBUTING.md`) and report their PASS and FAIL lines. After a Fusion update, rerun them all, `diff -r` the new results folder against the last, and update the version in the core skill's "The Fusion version".
 3. A docs change: run the docs preview and look at the changed pages. Tables must render as tables and diagrams as diagrams.
 4. Add a line to `CHANGELOG.md`, and bump `plugin.json`'s version with each release.
