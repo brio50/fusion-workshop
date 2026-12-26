@@ -1,5 +1,6 @@
 // Light colours, from the plugin's icon: white, the wood's browns and the blade's red.
-// Dark mode is dark.scss.
+// Replaces the theme's own "light" scheme, so it sets everything that one sets. Dark mode is dark.scss.
+$color-scheme: light;
 $body-background-color: #fff;
 $body-heading-color: #3b2618;
 $body-text-color: #4e4138;
@@ -11,6 +12,10 @@ $feedback-color: #eee2d0;
 $table-background-color: #fff;
 $search-background-color: #fff;
 $search-result-preview-color: #4e4138;
+$base-button-color: #f7f7f7;
+$code-background-color: #fff;
 $btn-primary-color: #b8231a;
 $nav-link-color: #3b2618;
 $nav-current-color: #b8231a;
+
+@import "./vendor/accessible-pygments/github-light";
