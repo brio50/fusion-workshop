@@ -22,7 +22,7 @@ fusion-workshop is a Claude Code plugin for designing woodworking projects in Au
 
 - `.claude-plugin/plugin.json`: the plugin `fusion-workshop`, its version, and its homepage `https://brio50.github.io/fusion-workshop/`.
 - `.claude-plugin/marketplace.json`: a marketplace, also named `fusion-workshop`, listing this repo (`source: "./"`) as its one plugin.
-- `.mcp.json`: declares `autodesk-fusion` at `${FUSION_MCP_URL:-http://127.0.0.1:27182/mcp}`.
+- `.mcp.json`: declares `autodesk-fusion` at the plugin setting `fusion_mcp_url`, whose default is `http://127.0.0.1:27182/mcp`. Anthropic's directory refuses a literal `http://` address here, but accepts a setting.
 - `skills/core/SKILL.md`: the rules for any Fusion work. `skills/concept/`, `skills/prototype/` and `skills/production/`: the three commands, each building on `core`.
 - `skills/core/viewer.py`: writes the 3D view, `prototype/<model name>-3d.html`, from inside Fusion (standard library only). It is loaded with `exec` and `__file__` set, so it finds the page beside it: `viewer.html` (layout), `viewer.css` (styles) and `viewer.js` (the plain WebGL viewer). It puts the CSS and JS inline and fills the placeholders (`__TITLE__`, `__INFO__`, `__MESH__`) with `str.replace`, so the page written is one offline file. No templating engine, no framework. Screenshots go in `prototype/` only if the view fails.
 - `tests/fusion/`: tests run inside Fusion through the MCP server, one file per step. `common.py` holds the reference code for the layout test, the grain read, rounding and the parts list; keep the skills in step with it.
@@ -50,7 +50,7 @@ Kept deliberately simple. Ask before changing one or adding back anything droppe
 
 ### The docs site
 
-- A Jekyll site with just-the-docs (`remote_theme: just-the-docs/just-the-docs@v0.12.0`). Pages follow the user's path: Home, Setup, Workflow (one page per phase), Reference. Each section's title matches its file or folder name.
+- A Jekyll site with just-the-docs (`remote_theme: just-the-docs/just-the-docs@v0.12.0`). Pages follow the user's path: Home, Setup, Workflow (one page per phase), Reference, Privacy (the policy `plugin.json` links to; keep it true to what the plugin does). Each section's title matches its file or folder name.
 - Use only what just-the-docs offers: no `_includes/`, custom CSS or JS, toggles or icons unless the owner asks. The one include, `_includes/nav_footer_custom.html`, holds only a comment: the theme prints its "This site uses Just the Docs" line when that file is empty, and the owner wants it hidden. No `_config.yml` setting does this in v0.12.0. Images go in `docs/assets/images/`. Navigation is front matter (`title`, `parent`, `nav_order`). Link pages by their `.md` path.
 - Mermaid is the theme's own; diagrams are `flowchart TD` with no layout config.
 - Leave a blank line between a heading and a table, or kramdown prints the table as text.
@@ -63,7 +63,6 @@ Kept deliberately simple. Ask before changing one or adding back anything droppe
 
 ### Known gaps
 
-- Installing the plugin from GitHub hasn't been tested.
 - Claude can't render WebGL, so only the owner has seen the 3D view drawn.
 
 ## Open tasks
@@ -110,5 +109,7 @@ Every fact gets a named source and its credibility, as in the `core` skill's tag
 | The empty-token 401 and the `PAGES_ENV` path behaviour | The image's `/entrypoint.sh` and the jekyll-github-metadata 2.16.1 and Octokit 4.25.1 source inside it, plus local builds (2026-12-20) | Read from source and observed |
 | just-the-docs options: `remote_theme`, `mermaid.version`, `color_scheme`, `aux_links`, `header_custom.html` | just-the-docs v0.12.0 source | The theme's maintainers. Authoritative for that version |
 | `${user_config.KEY}` is substituted in skill content; with no value saved it is left unreplaced | code.claude.com/docs `plugins-reference`, read 2026-12-22; a test plugin, Claude Code 2.1.330 | Anthropic. Authoritative; the test is observed |
+| The directory's rule for MCP server addresses | claude.com/docs `plugins/pre-submission-checklist`, read 2026-12-24 | Anthropic. Authoritative |
+| A setting's `default` fills `${user_config.KEY}` in `.mcp.json` when nothing is saved | `claude mcp list` with the plugin loaded, Claude Code 2.1.330 | Observed |
 | `pluginConfigs` is keyed by plugin ID, user or managed scope only | code.claude.com/docs `settings-reference#pluginconfigs`, read 2026-12-22 | Anthropic. Authoritative |
 | Fusion API calls (units, version, extrude faces, oriented bounding box, joints, patterns, `project2`) | Fusion's API documentation through the server's `apiDocumentation` query, and tests in Fusion 2707.1.38 | Autodesk. Authoritative; the tests are observed |

@@ -38,9 +38,9 @@ Fusion showed a Personal licence (`licensing`: `licenseTypeSummary` Personal, us
 ## Connecting
 
 ### The server
-- The plugin's `.mcp.json` declares `autodesk-fusion` at `${FUSION_MCP_URL:-http://127.0.0.1:27182/mcp}`.
+- The plugin's `.mcp.json` declares `autodesk-fusion` at the plugin's `fusion_mcp_url` setting, `http://127.0.0.1:27182/mcp` until changed.
 - The default is Fusion's own address **[Autodesk Help]**.
-- A project that needs another address sets `FUSION_MCP_URL` in the `env` block of its `.claude/settings.json`. Not yet tested: an earlier Claude Code (2026-12-19) ignored that block for `.mcp.json`.
+- If Fusion uses another address, the user changes that setting with `/plugin configure`. It applies to all of their projects.
 
 ### When a call fails to connect
 Ask the user to check three things:
