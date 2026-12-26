@@ -11,11 +11,11 @@ In VS Code, start Docker, then run **Terminal → Run Task… → Preview docs**
 
 ## Lint the code
 
-Every pull request into `main` runs [.github/workflows/lint.yml](.github/workflows/lint.yml): [ruff](https://docs.astral.sh/ruff/) checks the Python and [ESLint](https://eslint.org/) the JavaScript in `skills/`, with the rules in [eslint.config.mjs](eslint.config.mjs). To run the same checks before pushing, with [uv](https://docs.astral.sh/uv/) and [Node](https://nodejs.org/) installed:
+Every pull request into `main` runs [.github/workflows/lint.yml](.github/workflows/lint.yml): [ruff](https://docs.astral.sh/ruff/) checks the Python and [ESLint](https://eslint.org/) the JavaScript in `plugin/skills/`, with the rules in [eslint.config.mjs](eslint.config.mjs). To run the same checks before pushing, with [uv](https://docs.astral.sh/uv/) and [Node](https://nodejs.org/) installed:
 
 ```sh
-uvx ruff@0.17.8 check skills/
-npx eslint@10.17.0 skills/
+uvx ruff@0.17.8 check plugin/skills/
+npx eslint@10.17.0 plugin/skills/
 ```
 
 ## Test the skills in Fusion

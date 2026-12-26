@@ -126,7 +126,7 @@ def rigid_joint(owner_comp, occ, target, name):
     return j
 
 
-# ---------- the layout test (skills/core/SKILL.md, "The layout test") ----------
+# ---------- the layout test (plugin/skills/core/SKILL.md, "The layout test") ----------
 
 def _layout_sketch(entity, root):
     se = adsk.fusion.SketchEntity.cast(entity)
@@ -232,7 +232,7 @@ def own_bodies_box(occ):
     return box
 
 
-# ---------- the parameter test (skills/core/SKILL.md, "The parameter test") ----------
+# ---------- the parameter test (plugin/skills/core/SKILL.md, "The parameter test") ----------
 
 def model_shape(design):
     """Every body's volume, centre of mass and box in cm, sorted, by component name.
@@ -273,7 +273,7 @@ def try_parameters(design):
     return rows
 
 
-# ---------- the grain read (skills/production/SKILL.md, "Measuring a board") ----------
+# ---------- the grain read (plugin/skills/production/SKILL.md, "Measuring a board") ----------
 
 def creating_extrude(comp, body):
     for f in comp.features.extrudeFeatures:

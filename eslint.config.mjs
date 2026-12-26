@@ -1,11 +1,11 @@
-// ESLint flat config for the plugin's JavaScript (the 3D view, skills/core/viewer.js), a plain browser script.
-// The core rules are listed here, so no plugin package is needed: `npx eslint@10 skills/` runs it.
+// ESLint flat config for the plugin's JavaScript (the 3D view, plugin/skills/core/viewer.js), a plain browser script.
+// The core rules are listed here, so no plugin package is needed: `npx eslint@10 plugin/skills/` runs it.
 // The page's own names: a script that declares one of the browser's at the top (const top = ...) fails to load
 // at all, so no-redeclare checks them too.
 const readonly = names => Object.fromEntries(names.map(n => [n, 'readonly']));
 
 export default [{
-  files: ['skills/**/*.js'],
+  files: ['plugin/skills/**/*.js'],
   languageOptions: {
     ecmaVersion: 2022,
     sourceType: 'script',

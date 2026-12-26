@@ -1,4 +1,4 @@
-"""The 3D view (skills/core/viewer.py), run on the parts-list model: after test_parts_build.py and test_parts_check.py.
+"""The 3D view (plugin/skills/core/viewer.py), run on the parts-list model: after test_parts_build.py and test_parts_check.py.
 
 Checks which bodies it draws and as what kind, their positions against Fusion's own bounding boxes in inches and
 in millimetres, each body's component path and Fusion opacity, that a hidden part is left out, that the page's data reads back unchanged, and that main() refuses
@@ -14,7 +14,7 @@ BODIES = {'Rail': ('part', 2), 'Shelf': ('part', 1), 'Drawer side': ('part', 2),
 
 
 def _viewer():
-    f = os.path.normpath(os.path.join(TEST_DIR, '..', '..', 'skills', 'core', 'viewer.py'))
+    f = os.path.normpath(os.path.join(TEST_DIR, '..', '..', 'plugin', 'skills', 'core', 'viewer.py'))
     ns = {'__name__': 'fusion_workshop_viewer', '__file__': f}
     exec(compile(open(f).read(), f, 'exec'), ns)
     return ns

@@ -1,4 +1,4 @@
-"""Materials (skills/core/SKILL.md, "Materials"): build one part per case, then run test_material_check.py.
+"""Materials (plugin/skills/core/SKILL.md, "Materials"): build one part per case, then run test_material_check.py.
 
 Each part is a 1" cube. Six get a physical material from Fusion's Material Library; one keeps Fusion's default.
 Two have an appearance set first: on one it is left, to see that the material doesn't replace it; on the other it is
