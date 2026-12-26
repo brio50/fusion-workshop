@@ -8,7 +8,13 @@ redirect_from: /workflow/prototype.html
 
 # Prototype
 
-The designer runs `/fusion-workshop:prototype` once the draft model is right, or says "keep this one". Claude can also move it here itself when the draft model is ready, but only the designer saves it.
+The designer runs this once the draft model is right, or says "keep this one":
+
+```text
+/fusion-workshop:prototype
+```
+
+Claude can also move it here itself when the draft model is ready, but only the designer saves it.
 
 ## Input
 A draft model, still unsaved. Once saved, it's the design model: the one Claude changes carefully.
@@ -36,7 +42,7 @@ A draft model, still unsaved. Once saved, it's the design model: the one Claude 
 
 The example project's 3D view, live in the browser:
 
-[![The example project's 3D view: the walnut base under a see-through sofa, with the components list and the view controls](../../assets/images/reid-sofa-3d-viewer.png)](https://brio50.github.io/fusion-workshop-sofa-base/prototype/reid-sofa-base-3d.html)
+[![The example project's 3D view: the walnut base under a see-through sofa, with the components list and the view controls](../../assets/images/reid-sofa-3d-viewer.png){: .light-only }![The example project's 3D view: the walnut base under a see-through sofa, with the components list and the view controls](../../assets/images/reid-sofa-3d-viewer-dark.png){: .dark-only }](https://brio50.github.io/fusion-workshop-sofa-base/prototype/reid-sofa-base-3d.html)
 
 ## Editing in Fusion
 Prototype is the phase for changing the model by hand: Claude edits step by step, and shows the designer's own edits before replacing any. The safest change is a parameter (Modify → Change Parameters), because the rest of the piece follows.

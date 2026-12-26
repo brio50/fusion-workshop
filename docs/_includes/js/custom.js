@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (document.querySelector(".language-mermaid")) location.reload();
   }
   const bulb = document.getElementById("theme-switch");
-  const item = document.createElement("li"); // in the list, before the GitHub link, so the two line up
+  const item = document.createElement("li"); // first in the list, so that it lines up with the links
   item.className = "aux-nav-list-item";
   item.append(bulb);
   document.querySelector(".aux-nav-list").prepend(item);

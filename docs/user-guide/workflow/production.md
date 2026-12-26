@@ -8,7 +8,11 @@ redirect_from: /workflow/production.html
 
 # Production
 
-The designer runs `/fusion-workshop:production`, or asks for the parts list.
+The designer runs this, or asks for the parts list:
+
+```text
+/fusion-workshop:production
+```
 
 ## Input
 A design model, saved.

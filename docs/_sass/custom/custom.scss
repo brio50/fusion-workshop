@@ -98,3 +98,18 @@ $page-toc-gap: Max(0px, calc((100% - #{$nav-width + $content-width + $page-toc-w
 #site-nav .nav-list-link.active {
   color: $nav-current-color;
 }
+
+// A picture with a light and a dark version, marked {: .light-only } and {: .dark-only }: only the page's own shows.
+:root[data-theme="dark"] .light-only,
+:root:not([data-theme="dark"]) .dark-only {
+  display: none;
+}
+
+// Code blocks take the page's colours: the theme gives them its syntax colours' background and a border in the text's colour.
+.highlight {
+  background-color: $code-background-color;
+}
+
+div.highlighter-rouge div.highlight {
+  border-color: $border-color;
+}

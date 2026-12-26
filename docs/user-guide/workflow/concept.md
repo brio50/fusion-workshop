@@ -8,7 +8,11 @@ redirect_from: /workflow/concept.html
 
 # Concept
 
-The designer runs `/fusion-workshop:concept` in the project folder, or just describes the piece.
+The designer runs this in the project folder, or just describes the piece:
+
+```text
+/fusion-workshop:concept
+```
 
 ## Input
 An idea.

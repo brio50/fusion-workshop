@@ -30,4 +30,4 @@ The first step is [Setup](user-guide/setup.md). The [User Guide](user-guide/inde
 ## Example
 [fusion-workshop-sofa-base](https://github.com/brio50/fusion-workshop-sofa-base): a walnut leg base for an 86" sofa. Its 3D view opens live in the browser:
 
-[![The example project's 3D view: the walnut base under a see-through sofa, with the components list and the view controls](assets/images/reid-sofa-3d-viewer.png)](https://brio50.github.io/fusion-workshop-sofa-base/prototype/reid-sofa-base-3d.html)
+[![The example project's 3D view: the walnut base under a see-through sofa, with the components list and the view controls](assets/images/reid-sofa-3d-viewer.png){: .light-only }![The example project's 3D view: the walnut base under a see-through sofa, with the components list and the view controls](assets/images/reid-sofa-3d-viewer-dark.png){: .dark-only }](https://brio50.github.io/fusion-workshop-sofa-base/prototype/reid-sofa-base-3d.html)
