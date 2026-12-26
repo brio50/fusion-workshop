@@ -10,7 +10,7 @@ redirect_from: /reference/model-rules.html
 How the plugin builds and changes a design, so that it resizes without breaking. The rules follow Autodesk's own guidance, cited where it applies and listed in [References](../references.md). The `core` skill carries out these rules, and Claude's check after every change verifies them (R-7 to R-9 and R-15 in [Requirements](requirements.md)).
 
 ## One Design
-A project is one Fusion design. Each part is a component inside it, so the parts all share the same parameters. There are no separate part files {% include cite.html key="ADSK-Intent" %}. Fusion lists components in a bill of materials {% include cite.html key="ADSK-Components" %}.
+A project is one Fusion design. Each part is a component inside it {% include cite.html key="ADSK-Intent" %}, so the parts all share the same parameters. There are no separate part files. Fusion lists components in a bill of materials {% include cite.html key="ADSK-Components" %}.
 
 ```mermaid
 flowchart TD

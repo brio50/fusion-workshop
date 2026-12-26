@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The docs sidebar starts with every section open, and the top bar stays in view while scrolling.
 - Setup gives the install steps from GitHub only (`setup.md`).
 - The Prototype page says how to edit the model in Fusion (`prototype.md`).
+- Claude never saves a design, even when asked: the designer does (`requirements.md`, `core/SKILL.md`).
 
 ## [0.1.2] - 2026-12-24
 

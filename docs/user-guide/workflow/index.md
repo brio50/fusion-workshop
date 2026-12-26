@@ -27,6 +27,7 @@ Each phase's output is the next phase's input. In every phase, Claude asks one q
   - `production/`: the parts list, as a CSV file.
 
 ## What Claude Never Does
-- Save or close the model without asking.
+- Save the model: the designer does.
+- Close the model without asking.
 - Open a model the designer didn't ask for.
 - Buy anything or spend the designer's Autodesk AI allowance.

@@ -20,7 +20,7 @@ Fusion showed a Personal licence (`licensing`: `licenseTypeSummary` Personal, us
 ## Ground rules
 
 ### The user controls documents and spending
-- Never save a document unless the user asks.
+- Never save a document: the user does (R-10).
 - Never close one with unsaved changes without the user's explicit OK.
 - Never open a document unless the user asks.
 - Never use `purchase` or `editImage`: `editImage` spends the user's monthly AI allowance **[tools]**.
@@ -66,8 +66,8 @@ The tool list can change between Fusion versions. If a call is rejected, read th
   - Use `readOnly: true` for every inspection. It's enforced, it works while a dialog is open, and it forbids `executeTextCommand` **[tools]**.
 - **`document`:**
   - `open` needs a `fileId` from `fusion_mcp_read` `document`/`search`.
-  - `close` closes the active document. With unsaved changes it needs `userConfirmedCloseWithoutSave` or `userConfirmedSaveAndClose`, chosen by the user.
-  - `save` saves the active document **[tools]**.
+  - `close` closes the active document. With unsaved changes it needs `userConfirmedCloseWithoutSave` or `userConfirmedSaveAndClose`. Use only the first, and only when the user says to discard the changes; to keep them, the user saves before you close it.
+  - `save` saves the active document **[tools]**. Never use it.
 - **Never without the user asking:** `purchase`, `editImage`.
 
 ### `fusion_mcp_read`

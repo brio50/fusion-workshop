@@ -20,7 +20,7 @@ What the first release must do: the plugin's own requirements, not those in a pr
 | R-7 | Every sketch shall be fully constrained. | `test_layout_*`: one unconstrained sketch, reported |
 | R-8 | Every part shall be tied to the layout; none shall be placed at fixed coordinates. | `test_layout_*`: 25 checks of the layout test |
 | R-9 | Changing any parameter shall rebuild the model without errors. | `test_layout_*`: moving the layout, then the rebuild check |
-| R-10 | Claude shall never save, close or open a design without asking. | None yet |
+| R-10 | Claude shall never save a design, and shall never close or open one without asking. | None yet |
 | R-11 | Claude shall never buy anything or spend the user's Autodesk AI allowance. | None yet |
 | R-12 | A draft model shall become the design model only after it passes the check (R-15) and the user saves it. The move starts with `/fusion-workshop:prototype`, the user saying so, or Claude itself; Claude may run that command. | None yet |
 | R-13 | Claude shall change the design model step by step, and show the user's own edits in Fusion before replacing them. | None yet |
