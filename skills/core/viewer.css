@@ -1,23 +1,23 @@
-  /* Colours: the docs site's, from docs/_sass/color_schemes/light.scss and dark.scss. viewer.js reads --scene, behind
-     the model, and --hidden for the drawing, so those two stay six-digit hex. The dark --scene is lighter than the page,
-     so that dark wood shows against it. */
-  :root { color-scheme: light; --page: #ffffff; --scene: #ffffff; --hidden: #bfbab3; --ink: #3b2618; --muted: #4e4138; --accent: #b8231a;
+  /* Colours: the docs site's, from docs/_sass/color_schemes/light.scss and dark.scss. viewer.js reads --page and
+     --hidden for the drawing, so those two stay six-digit hex. */
+  :root { color-scheme: light; --page: #ffffff; --hidden: #bfbab3; --ink: #3b2618; --muted: #4e4138; --accent: #b8231a;
           --line: #e4d7c5; --side: #f8f2e9; --side-glass: rgba(248,242,233,0.9); --hover: #eee2d0; --raised: #fff;
           --lift: rgba(255,255,255,0.6); --glass: rgba(255,255,255,0.72); --shadow: rgba(59,38,24,0.10);
           --deep: rgba(59,38,24,0.25); --ring: rgba(0,0,0,0.15); }
-  :root[data-theme="dark"] { color-scheme: dark; --page: #19130e; --scene: #8c7763; --hidden: #b8a691; --ink: #fff; --muted: #dccfbf; --accent: #ff6456;
+  :root[data-theme="dark"] { color-scheme: dark; --page: #19130e; --hidden: #6b5d52; --ink: #fff; --muted: #dccfbf; --accent: #ff6456;
           --line: #46362a; --side: #211913; --side-glass: rgba(33,25,19,0.9); --hover: #3a2c21; --raised: #19130e;
           --lift: rgba(25,19,14,0.5); --glass: rgba(42,32,25,0.8); --shadow: rgba(0,0,0,0.35);
           --deep: rgba(0,0,0,0.5); --ring: rgba(255,255,255,0.35); }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; }
-  body { display: flex; flex-direction: column; background: var(--page); color: var(--ink);
+  body { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) auto; height: 100dvh; background: var(--page); color: var(--ink);
          font: 13px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
   header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 12px 20px; background: var(--page);
-           backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+           border-bottom: 1px solid var(--line); }
   header h1 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+  header h1 img { margin: -8px 8px -8px 0; vertical-align: middle; }
   header p { margin: 0; color: var(--muted); font-size: 12px; }
-  header .tools { margin: -12px 0 -12px auto; align-self: stretch; display: flex; }
+  .tools { display: flex; padding-right: 8px; border-bottom: 1px solid var(--line); }
   .tool { display: flex; align-items: center; gap: 4px; min-height: 46px; padding: 0 12px; border: 0; background: none;
           color: var(--accent); font: inherit; font-size: 12px; text-decoration: none; cursor: pointer; }
   .tool:hover { background: var(--hover); }
@@ -25,7 +25,7 @@
   .round { width: 22px; height: 22px; padding: 0; flex: none; border: 1px solid var(--line); border-radius: 50%; background: var(--raised);
            color: var(--muted); font: inherit; font-size: 12px; font-weight: 600; line-height: 1; cursor: pointer; }
   .round:hover, .round:focus-visible { background: var(--hover); border-color: var(--ink); outline: none; }
-  main { flex: 1; min-height: 0; display: grid; grid-template-columns: var(--nav-w, 240px) 6px 1fr; }
+  main { position: relative; grid-column: 1 / -1; min-height: 0; display: grid; grid-template-columns: var(--nav-w, 240px) 6px 1fr; }
   .viewport { position: relative; min-width: 0; min-height: 0; }
   canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
   .panel { background: var(--glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
@@ -44,7 +44,19 @@
   .navhead { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px;
              margin: 0 -10px 4px; padding: 10px 12px 8px 16px; background: var(--side-glass);
              backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  .navhead { cursor: pointer; }
   .navhead h2 { margin: 0; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  #nav-min { margin-left: auto; padding: 0 2px; border: 0; background: none; color: var(--muted); font: inherit; font-weight: 600; line-height: 22px; cursor: pointer; }
+  #nav-min::after { content: "\2212"; }
+  #nav-min:focus-visible { outline: 2px solid var(--ink); }
+  /* Minimized, the column is a box over the drawing, like View and Display across from it. */
+  main.min { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+  .min #tree, .min #resize, .min #fit { display: none; }
+  .min #nav-min::after { content: "+"; }
+  .min #nav-left { position: absolute; top: 16px; left: 16px; z-index: 1; width: 160px; padding: 0; overflow: hidden; background: var(--glass);
+                   backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+                   border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 8px 28px var(--shadow); }
+  .min .navhead { margin: 0; padding: 6px 10px 6px 12px; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
   .stack { position: absolute; top: 16px; right: 16px; width: 212px; display: grid; gap: 12px; }
   .stack .seg button, .stack .seg span { padding: 5px 2px; font-size: 11px; }
   .stack .panel summary { padding: 10px 12px; }
@@ -61,17 +73,6 @@
   dialog kbd { padding: 0 4px; border: 1px solid var(--line); border-radius: 4px; font: inherit; }
   dialog form { margin: 16px 0 0; text-align: right; }
   dialog .close { padding: 6px 14px; border: 0; border-radius: 8px; background: #b8231a; color: #fff; font: inherit; cursor: pointer; }
-  @media (max-width: 640px) {
-    main { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
-    #nav-left { max-height: 30vh; border-bottom: 1px solid var(--line); }
-    #resize { display: none; }
-    header { padding: 10px 14px; }
-    header .tools { margin: 0 -14px -10px auto; }
-    .tool { min-height: 38px; }
-    .stack { top: 10px; right: 10px; width: 180px; }
-    .dock { bottom: 10px; }
-    .dock > button { width: 28px; }
-  }
   .kids { padding-left: 14px; }
   .row { display: flex; align-items: center; gap: 8px; padding: 3px 6px; border-radius: 6px; font-size: 12px; cursor: pointer; }
   .row:hover { background: var(--hover); }
@@ -104,3 +105,34 @@
   .dock > button:active { background: var(--line); }
   .dock > button:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
   .dock .sep { width: 1px; height: 20px; margin: 0 4px; background: var(--line); }
+  /* Phones, last so that these win over the rules above. Components, View and Display are three boxes over the drawing,
+     in a column when the phone is upright and in a row when it is on its side, as wide as the screen allows. */
+  @media (max-width: 640px), (max-height: 500px) {
+    header { padding: 10px 14px; }
+    main, main.min { display: flex; align-items: flex-start; gap: 10px; padding: 10px; }
+    .viewport, .stack { display: contents; }
+    canvas { position: absolute; inset: 0; }
+    #resize, #fit { display: none; }
+    #nav-left, .min #nav-left, .panel { position: relative; z-index: 1; flex: 1 1 0; width: auto; min-width: 0; }
+    #nav-left, .min #nav-left { top: 0; left: 0; display: flex; flex-direction: column; max-height: 40vh; padding: 0; overflow: hidden;
+                background: var(--glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+                border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 8px 28px var(--shadow); }
+    .navhead, .min .navhead { flex: none; margin: 0; padding: 6px 10px 6px 12px; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+    #tree { overflow: auto; padding: 0 6px 8px; }
+    .dock { bottom: 10px; z-index: 1; }
+    .dock > button { width: 28px; }
+  }
+  @media (max-width: 640px) and (orientation: portrait) {
+    /* Upright, Theme, Help and GitHub are a bar at the bottom. On its side a phone is too short for one more bar. */
+    body { grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); }
+    .tools { grid-row: 3; padding: 0; border-bottom: 0; border-top: 1px solid var(--line); }
+    .tool { flex: 1; justify-content: center; }
+    main, main.min { flex-direction: column; align-items: stretch; padding-bottom: 62px; } /* clear of the bar that moves the view */
+    #nav-left, .min #nav-left { flex: 0 1 auto; min-height: 36px; }
+    .panel { flex: none; }
+  }
+  @media (max-width: 350px) {
+    .dock { gap: 2px; }
+    .dock > button { width: 26px; }
+    .dock .sep { margin: 0 2px; }
+  }
