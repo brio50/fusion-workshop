@@ -9,7 +9,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- A privacy page: what the plugin reads and writes, and where it goes (`privacy.md`).
 - An icon for the plugin's directory listing (`icon.png`).
 
 ### Changed
