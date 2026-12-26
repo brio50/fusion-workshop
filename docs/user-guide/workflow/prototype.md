@@ -40,7 +40,7 @@ A draft model, still unsaved. Once saved, it's the design model: the one Claude 
   The full list of what is checked is R-15 in the Developer Guide's [Requirements](../../developer-guide/requirements.md).
 - Writes each check to `prototype/<model name>-check.md`, replacing the last one, with a 3D view of the model beside it, `prototype/<model name>-3d.html`. It opens in any web browser, offline, and can be turned, zoomed and panned (by mouse, the buttons or the arrow keys), set to a standard view, switched between shaded, hidden line and wireframe, and between perspective and orthographic, and each component can be shown or hidden. The check also says where to change the sizes. If the 3D view can't be written, Claude says why and puts the screenshots it looked at there instead. If the project uses git, its history shows how each change checked out.
 
-The example project's 3D view, live in the browser:
+[Open the example project's 3D view](https://brio50.github.io/fusion-workshop-sofa-base/prototype/reid-sofa-base-3d.html), or select the picture:
 
 [![The example project's 3D view: the walnut base under a see-through sofa, with the components list and the view controls](../../assets/images/reid-sofa-3d-viewer.png){: .light-only }![The example project's 3D view: the walnut base under a see-through sofa, with the components list and the view controls](../../assets/images/reid-sofa-3d-viewer-dark.png){: .dark-only }](https://brio50.github.io/fusion-workshop-sofa-base/prototype/reid-sofa-base-3d.html)
 

@@ -34,8 +34,8 @@ How a board's length follows its grain is in the Developer Guide's [Model Rules]
 
 If the model fails its check, Claude shows what failed and writes the list only if the designer says so. The list then starts with what failed.
 
-## Not Yet
-A cut list, drawings and assembly steps are shown dashed on [Home](../../index.md): they may come in a later release. The first release makes only the parts list.
-
 ## Output
 A parts list, in `production/`. If it falls short, or a change is needed, the model goes back to [Prototype](prototype.md), then Production runs again.
+
+### Future Outputs
+Production makes only the parts list for now. A cut list, drawings and assembly steps, shown dashed on [Home](../../index.md), may come in a later release.
